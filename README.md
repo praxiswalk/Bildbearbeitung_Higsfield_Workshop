@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.2.0 · 27.12.2026 · Chrome-Erweiterung**
+**2.2.1 · 27.12.2026 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -11,6 +11,12 @@ Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten,
 3. In Chrome `chrome://extensions` öffnen und oben rechts den Entwicklermodus einschalten.
 4. **Entpackte Erweiterung laden** anklicken und den Unterordner **Erweiterung** mit der Datei `manifest.json` auswählen. Diesen Ordner am selben Ort lassen.
 5. Über das Puzzleteil **WALK · Bildwerkstatt** öffnen. Unter **Einstellungen → Sicherung einlesen** kannst du eine Bibliothek aus 2.1 importieren. Zuordnungen der Folientypen bitte prüfen. Behalte deine alte Installation als Reserve.
+
+## Referenzbilder übernehmen
+
+Unter **Vorlagen verwalten → Alte Bilder übernehmen** die generator.js aus dem bisherigen Erweiterungsordner auswählen. Auch HTML-Dateien, JSON-Sicherungen oder mehrere PNG-, JPG- und WebP-Bilder sind möglich. WALK sucht lokal nach eingebetteten Bilddaten und führt den Dateiinhalt nicht aus. Namen und Vorschauen prüfen, unerwünschte Bilder abwählen und **Auswahl speichern** anklicken. Bereits vorhandene identische Bilddaten werden übersprungen. Dieser Import ergänzt nur Bilder. Zuordnungen über **Als Standard** setzen. Bilder, die ausschließlich im Speicher der alten Erweiterung liegen, benötigen eine Sicherung mit Bilddaten.
+
+**Ohne Referenzbild** bleibt verfügbar. Wähle **Automatisch** als Folientyp für einen vom Inhalt abhängigen Aufbau. Mit **Ohne Bild als Standard** löst du eine frühere Stilzuordnung für den ausgewählten Folientyp.
 
 ## Arbeiten
 
@@ -24,6 +30,8 @@ Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten,
 In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken. Danach unter `chrome://extensions` bei WALK auf **Neu laden** klicken und die Bildwerkstatt erneut öffnen. Bei ZIP-Installation die Programmdateien im selben Erweiterungsordner aktualisieren.
 
 ## Versionsstand
+
+- **2.2.1 · 27.12.2026** – Lokaler Sammelimport, Stilnamen bearbeiten, direkter Bibliothekszugang und Standard ohne Referenzbild.
 
 - **2.2.0 · 27.12.2026** – Eigenständig installierbare Fassung mit Oberfläche aus 2.1, neu aufgebauten Folientypen und Bereichseditor sowie der bestehenden Higgsfield-Übergabe. Die klassische Oberfläche und privat hinterlegte Bilder sind nicht enthalten. Die alte generator.js konnte nicht vollständig ausgelesen werden. Die frühere Übergabe kann bei bereits befülltem Prompt oder uneindeutigem Uploadfeld weiterhin manuelles Einfügen erfordern.
 - **2.1.0 · 26.12.2026** – Die HTML-Datei im Hauptordner ist ein historisches Update für 1.9 und 2.0. Für die Neuinstallation ist nur der Ordner Erweiterung erforderlich.
