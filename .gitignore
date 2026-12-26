@@ -1,0 +1,10 @@
+WALK-Versionen/
+WALK-Bibliothek*.json
+WALK-Quellkopie*
+*.zip
+*.bak
+*.webp
+*.png
+*.jpg
+*.jpeg
+.env*

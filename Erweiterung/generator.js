@@ -1,0 +1,347 @@
+'use strict';
+const types=[
+['Paarübung','Szene mit zwei Personen links, kurze Fragen rechts.'],
+['Gruppenübung','Gruppe mit klaren Gesten, daneben Auftrag und Ablauf.'],
+['Theorie oder Modell','Das Modell groß darstellen. Achsen, Beziehungen und Begriffe erhalten.'],
+['Studie','Kontext, Befund, Einschränkungen und Quelle aus dem Original übernehmen.'],
+['Vierer-Raster','Vier illustrierte Abschnitte im 2×2-Raster mit Überschriften.'],
+['Tabelle','Spalten und Zeilen beibehalten, Überschriften deutlich absetzen.'],
+['Fallgeschichte','Szenen in Leserichtung mit knappen Bildunterschriften.'],
+['Kapiteleinstieg','Großer Titel links, ruhiges Motiv rechts.'],
+['Pause oder Impuls','Ruhige Fläche links und Landschaft mit Weg rechts.'],
+['Abschluss','Wenige Worte, ruhiges Abschlussmotiv.']
+].map(([n,t])=>[n,'',t]);
+const refs={},picks=[],initial=types.length;
+const state={defaults:{},base:'Ruhiger mehrlagiger Papierschnitt, matte Fasern, kurze Schatten. Terrakotta #CC6534, Goldorange #EBA43C, Türkis #94CACA, Petrol #17646A und Creme #FFF1D3. Herbstlaub nur am Rand, schlichte erwachsene Gesichter und ausdrucksstarke Gesten. Keine erfundenen Logos.'};
+function canSend(){return !!globalThis.chrome?.runtime?.id && !!chrome.tabs?.sendMessage}
+
+// WALK-WORKSPACE-2.2.0
+;(()=>{
+const VERSION='2.2.0',release='2026-12-27';
+const root=document.createElement('div');root.id='walk21';root.innerHTML="<style>\nbody.w21open> :not(#walk21):not(script):not(style){display:none!important}\n#walk21[hidden],#walk21 [hidden],#w21back[hidden]{display:none!important}\n#walk21{background:#f3f6f5;color:#193e4d;font:16px/1.45 system-ui;min-height:100vh;max-width:none;padding-bottom:16px}\n#walk21 *{box-sizing:border-box}\n#walk21 .bar,#w21back{background:#193e4d;color:white;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}\n#walk21 .flex{display:flex;align-items:center;gap:7px;flex-wrap:wrap}\n#walk21 .bar b{margin-right:auto;font-size:19px}\n#walk21 .desk{display:grid;grid-template-columns:205px minmax(290px, .88fr) minmax(350px,1.3fr);gap:14px;max-width:1700px;margin:12px auto;padding:0 12px;align-items:start}\n#walk21 .side,#walk21 .panel{border-radius:13px;background:white;padding:14px;min-width:0}\n#walk21 .side,#walk21 .preview{position:sticky;top:8px}\n#walk21 h2{color:#193e4d;margin:0 0 12px;font-size:21px}\n#walk21 button,#w21back button,#walk21 a{display:inline-block;background:#e5f1ee;color:#114d50;border:0;border-radius:8px;padding:10px 12px;margin:2px 0;font:600 15px/1.32 system-ui;cursor:pointer;width:auto;text-decoration:none}\n#walk21 button:hover,#walk21 button:focus-visible,#walk21 a:hover{outline:2px solid #d67437;filter:none}\n#walk21 .side button{width:100%;text-align:left;padding:13px 10px}\n#walk21 button.sel,#walk21 .primary{background:#10655d;color:white}\n#walk21 button:disabled{opacity:.55;cursor:default}\n#walk21 .danger{background:#fce5d8;color:#8e3219}\n#walk21 input,#walk21 select,#walk21 textarea{background:#fff;color:#173b46;font:16px/1.4 system-ui;width:100%;padding:8px;border:1px solid #91adac;border-radius:7px;resize:vertical;min-width:0}\n#walk21 input[type=checkbox]{width:auto}\n#walk21 label,#walk21 summary{font-weight:650;display:block;margin:8px 0 4px}\n#walk21 summary{cursor:pointer;display:list-item}\n#walk21 small{font-size:14px;display:block;color:#48636a}\n#walk21 details{padding:5px 8px;margin:8px 0;border:1px solid #c9ddda;border-radius:8px}\n#walk21 .drop{border:2px dashed #51968e;background:#edf8f4;color:#12534e;width:100%;padding:17px}\n#walk21 .glass{background:#eef1ee;border-radius:8px;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;margin:10px 0}\n#walk21 .glass img{width:100%;height:100%;max-height:46vh;object-fit:contain}\n#walk21 .glass>div{max-width:100%;overflow:hidden}\n#walk21 .glass canvas{width:100%;display:block}\n#walk21 .hint{padding:9px 12px;border-left:4px solid #c76231;background:#fff2db;color:#60300f;margin:8px 0;overflow-wrap:anywhere}\n#walk21 .tasks{max-height:170px;overflow:auto}\n#walk21 .task{display:flex;gap:5px;align-items:center;padding:5px;border-bottom:1px solid #d8e6e2}\n#walk21 .task span{flex:1;overflow-wrap:anywhere}\n#walk21 .task button{font-size:14px;padding:6px}\n#walk21 dialog{width:min(650px,95vw);max-height:88vh;overflow:auto;padding:20px;border:0;border-radius:16px;color:#193e4d}\n#walk21 dialog::backdrop{background:#142f3da8}\n#walk21 .whelp{position:fixed;z-index:2147483600;background:#153b48;color:white;border-radius:10px;font:500 24px/1.32 system-ui;padding:13px 17px;width:min(460px,92vw);pointer-events:none;box-shadow:0 6px 25px #0003}\n@media(max-width:980px){#walk21 .desk{grid-template-columns:1fr 1fr}#walk21 .side{grid-column:1/-1;position:static}#walk21 .side button{width:auto}#walk21 .side small{display:none}}\n@media(max-width:690px){#walk21 .desk{display:block}#walk21 .panel{margin-top:10px}#walk21 .preview{position:static}}\n</style>\n<div class=\"bar\"><b>WALK　 /　 Bildwerkstatt</b><span>2.2.0 · 27.12.2026</span><button id=\"info\">? Hilfe</button><button id=\"settings\">⚙ Einstellungen</button></div>\n<div class=\"desk\">\n<div class=\"side\"><small>DEINE AUFGABEN</small><button data-nav=\"slide\">▣　Folien-Update mit Referenzbild</button><button data-nav=\"text\">▤　Text oder Tabelle als Bild</button><button data-nav=\"new\">✧　Neues Bild</button><button data-nav=\"correct\">✎　Bild korrigieren</button><button data-nav=\"lib\">▦　Vorlagen verwalten</button><hr><button id=\"classic\">Vierer-Raster</button><small>Zum Diktieren ins Textfeld klicken und Windows + H drücken.</small></div>\n<div class=\"panel\">\n<h2 id=\"heading\"></h2>\n<div id=\"source\"><button class=\"drop\" id=\"filePick\">Original hier ablegen<br>Strg + V oder Bild auswählen</button><input id=\"picFile\" type=\"file\" accept=\"image/png,image/jpeg,image/webp\" hidden><div class=\"flex\"><small id=\"fileName\"></small><button id=\"clear\" hidden>Entfernen</button></div></div>\n<div id=\"textblock\"><label for=\"content\">Text oder Tabelle</label><textarea rows=\"6\" id=\"content\" placeholder=\"Inhalte einfügen. Tabellenspalten mit Tabulator oder | trennen.\"></textarea></div>\n<div id=\"free\"><label for=\"idea\">Deine Bildidee</label><textarea id=\"idea\" rows=\"4\" placeholder=\"Ein paar Wörter reichen. Alle weiteren Felder sind freiwillig.\"></textarea>\n<label><input type=\"checkbox\" id=\"only\"> Nur meinen Text verwenden</label><div id=\"suggestions\"><small>Vorschlag wählen oder frei in die Felder schreiben.</small><div id=\"choices\"></div></div></div>\n<div id=\"stylepanel\"><label for=\"type\">Folientyp</label><select id=\"type\"></select><label for=\"style\">Stilvorlage</label><select id=\"style\"></select><small id=\"stylenote\"></small></div>\n<div id=\"lib\"><button class=\"primary\" id=\"add\">+ Stilbild hinterlegen</button><input hidden type=\"file\" id=\"upload\" accept=\"image/png,image/jpeg,image/webp\"><div class=\"flex\"><button id=\"replace\">Bild ersetzen</button><button id=\"standard\">Als Standard</button><button id=\"delstyle\" class=\"danger\">Stil in Papierkorb</button></div>\n<label for=\"typename\">Neuer Folientyp</label><input id=\"typename\" placeholder=\"z. B. Wissenschaftliches Schaubild\"><label for=\"rules\">Aufbau</label><textarea id=\"rules\" rows=\"2\" placeholder=\"Wie soll die Folie aufgebaut sein?\"></textarea><button id=\"saveType\">Typ mit ausgewähltem Stil speichern</button><button class=\"danger\" id=\"deltype\">Typ in Papierkorb</button><button id=\"trash\">Papierkorb öffnen</button></div>\n<div id=\"editor\">\n<label for=\"wish\">Was soll sich ändern?</label><textarea id=\"wish\" rows=\"2\" placeholder=\"Eine Änderung pro Zeile, z. B. Überschrift dunkelrot\"></textarea><button id=\"take\">Zur Liste hinzufügen</button>\n<details id=\"more\"><summary>Erweiterte Einstellungen</summary><label for=\"output\">Text im Ergebnis</label><select id=\"output\"><option>Wortlaut behalten</option><option>Knapp zusammenfassen</option><option>Ohne Schrift</option></select><label for=\"layout\">Aufbau</label><select id=\"layout\"><option>Gewählter Folientyp</option><option>Nur Farben und Material</option><option>Neue Bildidee entwickeln</option></select><button id=\"advanced\">Vierer-Raster verwenden</button></details>\n</div></div>\n<div class=\"panel preview\">\n<div class=\"flex\"><button data-view=\"orig\">Original</button><button data-view=\"ref\">Stilvorlage</button><button data-view=\"sketch\">Layoutskizze</button></div>\n<div id=\"glass\" class=\"glass\"></div><small id=\"caption\"></small>\n<div id=\"review\"><label id=\"count\"></label><div id=\"tasks\" class=\"tasks\"></div><div class=\"hint\" id=\"summary\"></div>\n<div class=\"flex\"><button class=\"primary\" id=\"send\">An Higgsfield übergeben ↗</button><button id=\"copy\">Prompt kopieren</button></div>\n<details><summary>Prompt prüfen und manuell übertragen</summary><textarea id=\"result\" rows=\"6\" readonly></textarea><a href=\"https://higgsfield.ai/ai/image?model=nano-banana-3\" target=\"_blank\" rel=\"noopener\">Nano Banana 3 öffnen ↗</a><div id=\"images\"></div></details></div>\n<div role=\"status\" id=\"notice\"></div></div></div>\n<dialog id=\"dialog\"><button id=\"close\" style=\"float:right\">Schließen</button><h2 id=\"title\"></h2><div id=\"inner\"></div><p role=\"status\" id=\"feedback\"></p></dialog>\n<div id=\"tooltip\" class=\"whelp\" hidden role=\"tooltip\"></div>".replace(/\b(id|for)="([^"]+)"/g,'$1="w21_$2"');document.body.prepend(root);
+const q=k=>document.getElementById('w21_'+k),all=x=>root.querySelectorAll(x),val=k=>q(k).value.trim(),node=(tag,t='')=>{let e=document.createElement(tag);e.textContent=t;return e},button=(t,fn)=>{let b=node('button',t);b.onclick=fn;return b},date=()=>new Date().toISOString().replace(/[:.]/g,'-');
+function notify(t){if(edit.open)return log(t);const e=q('dialog').open?q('feedback'):q('notice');e.className='hint';e.textContent=t}
+function download(data,name){let link=node('a');link.href=URL.createObjectURL(data);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
+function safe(f){return f&&['image/png','image/webp','image/jpeg'].includes(f.type)}
+async function imageData(f){if(!safe(f))throw Error('PNG, JPG oder WebP wählen.');const data=await new Promise((ok,no)=>{const rd=new FileReader();rd.onload=()=>ok(rd.result);rd.onerror=no;rd.readAsDataURL(f)});let im=new Image();im.src=data;await im.decode();return data}
+const cats=[
+ ['Thema','Verbundenheit','Veränderung','Hoffnung','Abschied','Natur','Fantasy'],
+ ['Verwendung','Buchcover','Webseite','Workshop','Plakat','Social Media','Illustration im Buch'],
+ ['Stimmung','warm und ruhig','zuversichtlich','nachdenklich','geheimnisvoll','humorvoll'],
+ ['Licht','sanftes Morgenlicht','goldene Stunde','diffus','dramatisches Gegenlicht','Studio'],
+ ['Figuren und Änderungen','keine Menschen','ausdrucksstarke Gesten','Gesichtszüge bewahren','Kleidung verändern','weitere Person ergänzen'],
+ ['Bildstil','Fotografie','Papierschnitt','Aquarell','Graphic Novel','Ölmalerei','Minimalismus'],
+ ['Bildformat','16:9','1:1','9:16','3:4','4:3','2:3'],
+ ['Auflösung','1K','2K','4K','1920 × 1080','3840 × 2160']
+];
+cats.forEach(([label,...opts],i)=>{let id='w21_c'+i,l=node('label',label),input=node('input'),dl=node('datalist');l.htmlFor=id;input.id=id;dl.id=id+'opt';input.setAttribute('list',dl.id);input.placeholder='Auswählen oder selbst eintragen';opts.forEach(t=>dl.append(new Option(t,t)));q('choices').append(l,input,dl)});
+let mode='slide',view='orig',originals={},jobs={slide:[],text:[],new:[]},cache,folder,baseLoaded=false,writing=false,prevKey='',libAction=null;
+const empty=()=>({styles:{},kinds:{},defaults:{},removed:[],bin:[],lastType:'',lastStyle:''});
+let data=empty();
+const sid=()=>val('style'),tid=()=>val('type'),plain=()=>mode==='new'&&q('only').checked;
+function kindList(){return Object.assign(Object.fromEntries(types.map((x,i)=>['t'+i,[x[0],x[2]]])),data.kinds)}
+function styleList(){return Object.assign({},refs,data.styles)}
+function available(k){return !data.removed.includes(k)&&!data.bin.some(v=>v.key===k)}
+function fill(id,entries,choice,placeholder){
+ let e=q(id);e.replaceChildren(new Option(placeholder,''));for(const [k,v] of Object.entries(entries))if(available(k))e.add(new Option(v[0]+(id==='style'&&!v[1]?' · Bild fehlt':''),k));
+ if(choice&&[...e.options].some(o=>o.value===choice))e.value=choice
+}
+function defaultFor(k){let i=Number(k.slice(1));return data.defaults[k]??(k&&Number.isInteger(i)?String(state.defaults[i]??picks[i]??''):'')}
+function menus(k=tid(),s=sid()){fill('type',kindList(),k,'Automatisch');fill('style',styleList(),s,'Ohne Referenzbild')}
+function openDb(){return new Promise((ok,no)=>{let r=indexedDB.open('WALK-Bildwerkstatt-2',1);r.onupgradeneeded=()=>r.result.createObjectStore('store');r.onerror=()=>no(r.error);r.onsuccess=()=>ok(r.result)})}
+function read(k){return new Promise((ok,no)=>{let r=cache.transaction('store').objectStore('store').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function write(k,v){return new Promise((ok,no)=>{let tx=cache.transaction('store','readwrite');tx.oncomplete=ok;tx.onabort=()=>no(tx.error);tx.objectStore('store').put(v,k)})}
+function payload(){return JSON.stringify({walkStudio:2,version:VERSION,saved:new Date().toISOString(),data,classic:state})}
+let pending=Promise.resolve();
+async function save(message){
+ if(!cache){notify('Speicher nicht verfügbar. Bitte Sicherung herunterladen.');return}
+ pending=pending.catch(()=>{}).then(async()=>{
+ await write('library',data);if(message)notify(message+' · lokal gespeichert.');
+ if(folder){
+ try{if(await folder.queryPermission({mode:'readwrite'})!=='granted')throw Error();
+ const file=await folder.getFileHandle('WALK-Bibliothek-'+VERSION+'-'+date()+'.json',{create:true});let stream=await file.createWritable();await stream.write(payload());await stream.close();if(message)notify(message+' · lokal und im gewählten Ordner gesichert.')}
+ catch{notify('Lokal gespeichert. Ordnerzugriff fehlt oder Sicherung fehlgeschlagen. Unter Einstellungen erneut verbinden.')}
+ }
+ }).catch(()=>notify('Speichern fehlgeschlagen. Bitte die Bibliothek als JSON sichern.'));return pending
+}
+function rememberChoice(){if(mode==='slide'||mode==='lib'){data.lastType=tid();data.lastStyle=sid();if(cache)write('library',data).catch(()=>notify('Auswahl nicht gespeichert.'))}}
+function getSpec(){
+ const fresh=mode==='new',txt=mode==='text',raw=plain(),src=raw?null:originals[mode],sty=raw?null:styleList()[sid()],type=kindList()[tid()];
+ const images=[],labels=[];let warn='';
+ if(sty&&sty[1]){images.push(sty[1]);labels.push('Stilvorlage')}
+ if(src){images.push(src.url);labels.push('Original')}
+ if(mode==='slide'&&!src)warn='Bitte das Original einfügen.';
+ else if(txt&&!val('content'))warn='Füge einen Text oder eine Tabelle ein.';
+ else if(sty&&!sty[1])warn='Zur gewählten Vorlage fehlt das Bild. In der Bibliothek hinterlegen oder eine andere wählen.';
+ const columns=cats.map((a,i)=>val('c'+i)?a[0]+': '+val('c'+i):'').filter(Boolean);
+ const lines=jobs[mode]||[],draft=val('wish'),changes=lines.concat(draft?[draft]:[]);
+ if(fresh&&!src&&!val('idea')&&(raw||(!columns.length&&!changes.length)))warn='Bitte eine Bildidee eingeben.';
+ const layout=q('layout').selectedIndex,output=q('output').selectedIndex;
+ let prompt=raw?val('idea'):[fresh?'Erzeuge ein einzelnes Bild.':'Erstelle eine randfüllende 16:9-Folie für eine Fortbildung für Erwachsene.',
+ sty?'Bild 1 liefert nur den Stil. Keine fremden Texte, Zahlen oder Logos übernehmen.':fresh?'':state.base,
+ src?'Bild '+images.length+' ist das Original. Nicht erwähnte Inhalte unverändert lassen.':'',
+ txt?'Verwende diese Inhalte. Zahlen, Quellen und Zuordnungen exakt erhalten:\n'+val('content'):'',
+ fresh?[val('idea'),...columns].filter(Boolean).join('\n'):'',
+ !fresh&&layout===0&&type?type[1]:'',
+ layout===1?'Nur Farben und Material übernehmen, Anordnung frei wählen.':layout===2?'Entwickle eine neue visuelle Idee. Fachliche Zusammenhänge erhalten.':'',
+ output===2?'Keine Schrift im Bild.':output===1?'Text knapp zusammenfassen und im Bild abdrucken.':fresh?'Vorhandene Schrift erhalten, sofern nicht anders gewünscht.':'Alle Beschriftungen, Zahlen und Quellen aus der inhaltlichen Vorlage beibehalten, außer bei ausdrücklich verlangten Änderungen.',
+ changes.length?'Änderungen in dieser Reihenfolge beachten. Die Anweisungen selbst nicht abdrucken:\n'+changes.map((t,i)=>(i+1)+'. '+t).join('\n'):''].filter(Boolean).join('\n\n');
+ return {images,labels,warn,prompt}
+}
+function sketch(){
+ const c=node('canvas');c.width=960;c.height=540;let g=c.getContext('2d');
+ function rect(x,y,w,h,fill){g.fillStyle=fill;g.fillRect(x,y,w,h)}
+ function word(t,x,y,size,color='#193e4d'){g.font='600 '+size+'px Arial';g.fillStyle=color;g.textAlign='center';g.fillText(t,x,y,850)}
+ rect(0,0,960,540,'#94caca');rect(510,0,450,540,'#cc6534');rect(25,25,910,490,'#fff1d3');
+ let name=q('layout').selectedIndex?'Freie Anordnung':kindList()[tid()]?.[0]||'Automatisch',title=mode==='text'?val('content').split('\n')[0]:name;
+ if(mode==='new'){
+ rect(0,0,960,540,'#e1eceb');let parts=plain()?[16,9]:val('c6').split(':').map(Number),ratio=parts[0]/parts[1]||16/9,w=Math.min(860,410*ratio),h=w/ratio;
+ rect(480-w/2,250-h/2,w,h,'#325568');word('Motiv',480,262,34,'#ffffff');word(plain()?'Freitext':val('c6')||'Format offen',480,503,24);return c}
+ if(q('output').selectedIndex!==2){rect(100,43,760,65,'#304d60');word((title||'Titel').slice(0,38),480,86,30,'white')}
+ if(/tabelle/i.test(name)||mode==='text'&&/[|\t]/.test(val('content'))){for(let i=0;i<5;i++)for(let j=0;j<3;j++)rect(60+j*282,140+i*65,276,60,!i?'#17646a':i%2?'#f7d8a9':'#e0ece9')}
+ else if(/übung|paar|partner/i.test(name)){rect(58,140,408,325,'#efbc7c');word('Illustration',261,308,32);for(let n=0;n<4;n++){rect(496,154+n*77,50,50,'#17646a');rect(565,166+n*77,325,24,'#c7b59d')}}
+ else if(/modell|diagramm|schaubild/i.test(name)){rect(478,134,5,344,'#17646a');rect(76,306,808,5,'#17646a');for(let i=0;i<4;i++)word('Feld '+(i+1),276+i%2*405,225+Math.floor(i/2)*177,27)}
+ else{for(let i=0;i<4;i++){let x=60+i%2*430,y=135+Math.floor(i/2)*180;rect(x,y,409,163,'#eed6b4');rect(x+14,y+16,149,130,'#77afa9');for(let n=0;n<3;n++)rect(x+180,y+29+n*35,201-n*20,13,'#93735c')}}
+ return c
+}
+function showView(){
+ const glass=q('glass');glass.replaceChildren();let orig=originals[mode],style=styleList()[sid()];
+ all('[data-view]').forEach(b=>b.classList.toggle('sel',b.dataset.view===view));
+ if(view==='sketch'){glass.append(sketch());q('caption').textContent='Beispiel für die Aufteilung · keine KI-Generierung. Farben und Positionen sind schematisch.'}
+ else{let src=view==='orig'?orig?.url:style?.[1];if(src){let img=node('img');img.src=src;img.alt=view==='orig'?'Original':'Stilvorlage';glass.append(img)}else glass.append(node('span',view==='orig'?'Noch kein Original':'Kein Stilbild hinterlegt'));
+ q('caption').textContent=view==='orig'?orig?.name||'Original auswählen oder einfügen.':style?.[0]||'Ohne Referenz'}
+}
+function review(){
+ showView();let item=styleList()[sid()];q('stylenote').textContent=item&&!item[1]?'Hier fehlt ein Bild. Öffne „Vorlagen verwalten“.':item?'Diese Vorlage liefert die Bildsprache.':'Die KI erhält keine Stilreferenz.';
+ if(mode==='lib'){q('replace').disabled=q('delstyle').disabled=q('standard').disabled=!sid();q('deltype').disabled=!tid();q('replace').textContent=item&&!item[1]?'Bild hinterlegen':'Bild ersetzen';return}
+ const spec=getSpec();q('result').value=spec.prompt;q('send').disabled=q('copy').disabled=!!spec.warn||writing;
+ q('summary').textContent=spec.warn||[spec.labels.map((t,i)=>'Bild '+(i+1)+' · '+t).join(' / ')||'Nur Text',mode==='new'?'Format und Auflösung in Higgsfield prüfen.':'16:9 · Preis vor dem Start prüfen.'].join(' — ');
+ q('images').replaceChildren();spec.images.forEach((url,i)=>q('images').append(button('Bild '+(i+1)+' kopieren',()=>copyImage(url))));
+ q('send').textContent=mode==='new'||typeof canSend!=='function'||!canSend()?'Prompt kopieren und Higgsfield öffnen ↗':'An Higgsfield übergeben ↗';let tasks=jobs[mode];q('count').textContent=tasks.length+(tasks.length===1?' Änderung':' Änderungen')+(val('wish')?' + aktueller Entwurf':'')+' im Prompt';q('tasks').replaceChildren();
+ tasks.forEach((t,i)=>{const row=node('div');row.className='task';row.append(node('span',t),button('Ändern',()=>{let v=prompt('Änderung bearbeiten',t);if(v?.trim()){tasks[i]=v.trim();review()}}),button('Entfernen',()=>{tasks.splice(i,1);review()}));q('tasks').append(row)})
+}
+
+let fields={};function nav(next){
+ if(next==='correct')return classic(true);
+ fields[mode]={k:tid(),s:sid(),wish:q('wish').value,layout:q('layout').selectedIndex,output:q('output').selectedIndex};
+ const old=mode;mode=next;let p=fields[mode]||{};
+ if(mode==='lib'&&old!=='lib')menus(fields[old]?.k,fields[old]?.s);
+ else if(mode==='slide'||mode==='lib')menus(data.lastType||'t0',data.lastType?data.lastStyle:defaultFor('t0'));
+ else menus(p.k||'',p.s||'');
+ q('wish').value=p.wish||'';q('layout').selectedIndex=p.layout||0;q('output').selectedIndex=p.output||0;
+ view=mode==='lib'?'ref':mode==='slide'||originals[mode]?'orig':'sketch';
+ q('heading').textContent={slide:'Folien-Update mit Referenzbild',text:'Text oder Tabelle als Bild',new:'Neues Bild',lib:'Vorlagen verwalten'}[mode];
+ all('[data-nav]').forEach(b=>b.classList.toggle('sel',b.dataset.nav===mode));
+ q('textblock').hidden=mode!=='text';q('free').hidden=mode!=='new';q('lib').hidden=mode!=='lib';q('review').hidden=mode==='lib';q('notice').textContent='';q('notice').className='';
+ q('type').hidden=mode==='new';root.querySelector('[for=w21_type]').hidden=mode==='new';
+ q('filePick').textContent=mode==='new'?'Optionales Ausgangsbild hinzufügen':'Original auswählen, ablegen oder mit Strg + V einfügen';arrange()
+}
+function arrange(){
+ q('source').hidden=plain()||!['new','slide'].includes(mode);
+ q('stylepanel').hidden=q('suggestions').hidden=plain();q('editor').hidden=mode==='lib'||plain();
+ q('fileName').textContent=originals[mode]?.name||'';q('clear').hidden=!originals[mode];review()
+}
+function classic(){openCorrection(originals[mode]?.file)}
+q('classic').onclick=q('advanced').onclick=()=>{nav('slide');menus('t4',sid());view='sketch';review()};
+all('[data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));all('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;showView()});
+q('type').onchange=()=>{menus(tid(),defaultFor(tid()));rememberChoice();view='sketch';review()};
+q('style').onchange=()=>{rememberChoice();view='ref';review()};
+q('only').onchange=()=>{view='sketch';arrange()};
+root.addEventListener('input',e=>{if(!e.target.closest('dialog')&&!e.target.matches('select,input[type=file]'))review()});
+q('output').onchange=q('layout').onchange=review;
+q('send').title='Die KI startet erst nach deiner Bestätigung bei Higgsfield.';
+q('take').onclick=()=>{if(!val('wish'))return notify('Schreibe zuerst deinen Wunsch ins Feld.');jobs[mode].push(...val('wish').split('\n').map(s=>s.trim()).filter(Boolean));q('wish').value='';review();notify('Im aktuellen Prompt übernommen.')};
+async function load(f){
+ if(!f)return;
+ if(mode==='lib')return upload(f,'add');
+ if(mode==='text'||plain())return notify('Wähle Folien-Update oder deaktiviere „Nur meinen Text verwenden“.');
+ let target=mode;try{let url=await imageData(f);if(target!==mode)return;
+ if(originals[mode]&&jobs[mode].length+val('wish').length>0&&!confirm('Bisherige Änderungswünsche für das nächste Bild behalten?')){jobs[mode]=[];q('wish').value=''}
+ originals[mode]={file:f,name:f.name,url};view='orig';arrange();notify('Original übernommen.')}catch(e){notify(e.message)}
+}
+q('filePick').onclick=()=>q('picFile').click();q('picFile').onchange=e=>{load(e.target.files[0]);e.target.value=''};
+q('clear').onclick=()=>{delete originals[mode];arrange()};
+for(let name of ['paste','dragover','drop'])document.addEventListener(name,e=>{if(root.hidden)return;if(edit.open){let f=(e.dataTransfer||e.clipboardData)?.files[0];if(name!=='paste'||f)e.preventDefault();if(f)choose(f);return}e.stopImmediatePropagation();if(name==='dragover'){e.preventDefault();return}let f=(e.dataTransfer||e.clipboardData)?.files[0];if(name==='drop'||f){e.preventDefault();if(!q('dialog').open)load(f)}},true);
+function dialog(t){q('title').textContent=t;q('feedback').textContent='';q('inner').replaceChildren();if(!q('dialog').open)q('dialog').showModal();return q('inner')}
+q('close').onclick=()=>q('dialog').close();
+async function upload(file,action){
+ if(!file)return;let k=action==='replace'?sid():'u'+crypto.randomUUID(),old=styleList()[k];
+ let name=old?.[0]||prompt('Stilvorlage benennen',file.name.replace(/\.[^.]+$/,''))?.trim();if(!name)return;
+ try{const img=await imageData(file);if(old&&old[1]&&!confirm('„'+name+'“ für alle verknüpften Typen ersetzen?'))return;
+ data.styles[k]=[name,img];menus(tid(),k);view='ref';review();rememberChoice();await save(name)
+ }catch(e){notify(e.message)}
+}
+for(const a of ['add','replace'])q(a).onclick=()=>{libAction=a;q('upload').click()};
+q('upload').onchange=e=>{upload(e.target.files[0],libAction);e.target.value=''};
+q('standard').onclick=()=>{if(!tid())return notify('Bitte zuerst den Folientyp auswählen.');if(!styleList()[sid()]?.[1])return notify('Bitte zuerst ein Bild hinterlegen.');data.defaults[tid()]=sid();rememberChoice();save('Standard')};
+q('saveType').onclick=()=>{let name=val('typename');if(!name||!val('rules'))return notify('Bitte Name und Aufbau ergänzen.');
+ let k='type-'+crypto.randomUUID();data.kinds[k]=[name,val('rules')];data.defaults[k]=sid();menus(k,sid());rememberChoice();q('typename').value=q('rules').value='';review();save(name)};
+function toss(key,type){
+ if(!key)return;let name=(type?kindList():styleList())[key][0];
+ if(!confirm('„'+name+'“ in den Papierkorb verschieben? Verknüpfungen bleiben bis zum Leeren erhalten.'))return;
+ data.bin.push({key,type,name});menus();rememberChoice();review();save('Papierkorb')
+}
+q('delstyle').onclick=()=>toss(sid(),false);q('deltype').onclick=()=>toss(tid(),true);
+function trash(){
+ let pane=dialog('Papierkorb');if(!data.bin.length)pane.append(node('p','Der Papierkorb ist leer.'));
+ data.bin.forEach((v,i)=>{let r=node('div');r.className='task';r.append(node('span',(v.type?'Typ · ':'Stil · ')+v.name),button('Wiederherstellen',()=>{data.bin.splice(i,1);menus();review();trash();save('Wiederherstellung')}));pane.append(r)});
+ if(data.bin.length){let emptyBin=button('Papierkorb leeren',()=>{if(!confirm('Alle Einträge in der Bildwerkstatt endgültig entfernen? Alte Sicherungen bleiben erhalten.'))return;
+ for(let v of data.bin){delete data.styles[v.key];delete data.kinds[v.key];delete data.defaults[v.key];for(let [k,s] of Object.entries(data.defaults))if(s===v.key)delete data.defaults[k];data.removed.push(v.key)}
+ data.bin=[];menus();review();trash();save('Papierkorb geleert')});emptyBin.className='danger';pane.append(emptyBin)}
+ pane.append(node('small','Mitgelieferte Einträge werden in der Bildwerkstatt ausgeblendet. Eigene, hier erstellte Einträge werden beim Leeren gelöscht.'))
+}
+q('trash').onclick=trash;
+function settings(){
+ let pane=dialog('Einstellungen');
+ pane.append(node('p','Version '+VERSION+' · 27.12.2026 · Bildwerkstatt'),node('p','Sicherung enthält eigene Stile, Typen, Zuordnungen und Papierkorb. Keine Arbeitsbilder. Nur anonymisierte Inhalte verwenden.'));
+ pane.append(button('Bibliothek herunterladen',()=>download(new Blob([payload()],{type:'application/json'}),'WALK-Bibliothek-'+VERSION+'-'+date()+'.json')));
+ let restore=node('input');restore.type='file';restore.accept='.json';restore.hidden=true;
+ restore.onchange=async()=>{
+ try{let obj=JSON.parse(await restore.files[0].text());let n=obj.data;
+ if(obj.walkStudio!==2||!n||!Array.isArray(n.removed)||!Array.isArray(n.bin)||!n.defaults||!n.styles||!n.kinds||!Object.values(n.styles).every(a=>Array.isArray(a)&&typeof a[0]==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(a[1]))||!Object.values(n.kinds).every(a=>Array.isArray(a)&&typeof a[1]==='string'))throw Error();
+ if(!confirm('Bibliothek der Bildwerkstatt ersetzen? '))return;
+ await write('beforeRestore',data);for(let [k,v] of Object.entries(obj.classic?.images||{}))if(!n.styles[k]&&availableIn(n,k)&&/^data:image\/(jpeg|png|webp);base64,/.test(v[1]))n.styles[k]=v;
+ (obj.classic?.kinds||[]).forEach((a,i)=>{const k='t'+(initial+i);if(!n.kinds[k]&&availableIn(n,k))n.kinds[k]=[a[0],a[2]]});
+ data=n;menus(data.lastType,data.lastStyle);review();await save('Wiederherstellung')
+ }catch{notify('Bitte eine gültige Bildwerkstatt-Sicherung auswählen.')}finally{restore.value=''}};
+ pane.append(restore,button('Sicherung einlesen',()=>restore.click()),button('Papierkorb',trash));
+ pane.append(node('h3','OneDrive-Sicherung'),node('p',folder?'Verbunden mit „'+folder.name+'“. Änderungen der Bildwerkstatt erzeugen neue Sicherungsdateien.':'Wähle einen eigenen Unterordner im lokal synchronisierten OneDrive. Der Browser speichert dort bei Änderungen an der Bibliothek eine neue JSON-Datei. Die Synchronisierung übernimmt OneDrive.'));
+ pane.append(button('Sicherungsordner auswählen',async()=>{try{if(!window.showDirectoryPicker)return notify('Hier bitte „Bibliothek herunterladen“ nutzen und in OneDrive speichern.');
+ const f=await window.showDirectoryPicker({mode:'readwrite'});await write('folder',f);folder=f;settings();await save('Sicherung')
+ }catch(e){if(e.name!=='AbortError')notify('Zugriff nicht möglich. Nutze den manuellen Download.')}}));
+ if(folder)pane.append(button('Ordner trennen',async()=>{await write('folder',null);folder=null;settings()}));
+ pane.append(node('h3','Version prüfen'),node('p','Wähle eine heruntergeladene WALK-Update-Datei. Die Versionsnummer wird lokal verglichen. Es wird nichts installiert.'));
+ let check=node('input');check.type='file';check.accept='.html,.txt';check.onchange=async()=>{let f=check.files[0];if(!f)return;let m=(await f.slice(0,2000).text()).match(/WALK-UPDATE-VERSION:([0-9.]+)/);notify(!m?'Version nicht erkannt.':m[1]===VERSION?'Gleiche Version.':m[1].localeCompare(VERSION,'de',{numeric:true})>0?'Neuere Version '+m[1]+' verfügbar.':'Ältere Version '+m[1]+'.')};pane.append(check);
+ const a=node('a','Update-Seite öffnen ↗');a.href='https://github.com/praxiswalk/Bildbearbeitung_Higsfield_Workshop';a.target='_blank';a.rel='noopener';pane.append(a)
+}
+function availableIn(n,k){return !n.removed.includes(k)}
+q('settings').onclick=settings;
+q('info').onclick=()=>{const p=dialog('So geht’s');for(const line of ['1. Wähle links eine Aufgabe. Für Serien die nächste Folie einfach einfügen.','2. Wähle den Stil und prüfe Original, Vorlage oder eine schematische Layoutskizze.','3. Trage Änderungen ein. Jede Zeile wird ein eigener Listenpunkt. Auch der aktuelle Entwurf wird gesendet.','4. Übertrage alles oder kopiere Prompt und Bilder nacheinander. Vor jeder Generierung Anhänge, Modell, Format und Kosten prüfen.','Über „Bild korrigieren“ gelangst du zu den Markierungen. Beim Wechsel des Ausgangsbilds fragt WALK vor dem Zurücksetzen nach.','Vorlagen lokal verwalten. Für den Umzug unter Einstellungen die Bibliothek als JSON sichern und wieder einlesen.'])p.append(node('p',line))};
+async function copyImage(url){try{let im=new Image();im.src=url;await im.decode();let c=node('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>c.toBlob(r))})]);notify('Bild kopiert. Jetzt in Higgsfield einfügen.')}catch{let a=node('a');a.href=url;a.download='WALK.'+url.split(';')[0].split('/')[1];a.click();notify('Bild bitte als Datei anhängen.')}}
+async function transfer(go){
+ let x=getSpec();if(x.warn)return notify(x.warn);
+ let url='https://higgsfield.ai/ai/image?model=nano-banana-3';
+ if(!go||mode==='new'||typeof canSend!=='function'||!canSend()){
+ try{await navigator.clipboard.writeText(x.prompt);if(go)window.open(url,'_blank','noopener');notify('Prompt kopiert. In Higgsfield mit Strg + V einsetzen.'+(x.images.length?' Danach unten die Bilder einzeln kopieren und einfügen.':''));if(x.images.length)q('result').parentElement.open=true}
+ catch{q('result').parentElement.open=true;q('result').select();notify('Bitte markierten Prompt mit Strg + C kopieren.')}return}
+ writing=true;review();
+ try{
+ if(x.images.join('').length>54000000)throw Error('Bilder zu groß für direkte Übertragung.');
+ const tab=await chrome.tabs.create({url});
+ for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,500));let ready=false;try{ready=await chrome.tabs.sendMessage(tab.id,{kind:'ready'})}catch{}if(!ready)continue;
+ let a=await chrome.tabs.sendMessage(tab.id,{kind:'send',images:x.images,prompt:x.prompt,correction:false});notify(a?.message||'Prüfe in Higgsfield, ob alle Anhänge vorhanden sind.');return}
+ throw Error('Higgsfield nicht bereit.')
+ }catch(e){notify(e.message+' Bitte manuell übertragen.');q('result').parentElement.open=true}finally{writing=false;review()}
+}
+q('copy').onclick=()=>transfer(false);q('send').onclick=()=>transfer(true);
+const tips={type:'Der Folientyp legt fest, wie Text und Bilder angeordnet werden.',style:'Das Stilbild bestimmt die Bildsprache. „Ohne Referenzbild“ sendet nur das Original, sofern vorhanden.',wish:'Jede Zeile ist eine Änderung. Ein noch nicht übernommener Entwurf ist bereits im Prompt.',only:'Alle anderen Vorgaben und Bilder werden für diesen Auftrag weggelassen.',add:'Neues Bild laden und dauerhaft in deiner Bibliothek benennen.',replace:'Hinterlegt ein Bild zur gewählten Vorlage oder ersetzt es für alle zugeordneten Typen.',standard:'Verknüpft Stilbild und Folientyp dauerhaft.',take:'Jede Zeile lässt sich danach einzeln ändern oder entfernen.',settings:'Sicherung, Wiederherstellung und Versionsprüfung öffnen.',classic:'Ordnet eine Folie in vier Felder.',send:'Bei neuen Bildern öffnet sich die manuelle Übergabe für freie Formate. Bei Folien versucht die Erweiterung die Direktübertragung.',output:'Wähle, wie viel Text das Bild enthalten soll.',layout:'Bestimme, ob die bisherige Aufteilung erhalten bleibt.',filePick:'Bilddatei auswählen oder im Fenster mit Strg + V einfügen.'};
+const navTips={slide:'Originalfolie und Stilvorlage kombinieren.',text:'Füge Text oder eine Tabelle ein. Zahlen und Quellen nach der Erstellung prüfen.',new:'Schreibe eine Bildidee oder nutze die optionalen Vorschläge.',correct:'Markiere einzelne Details in einem bestehenden Bild.',lib:'Vorlagen anlegen, ersetzen, verknüpfen oder in den Papierkorb verschieben.'};
+const viewTips={orig:'Zeigt dein unverändertes Ausgangsbild.',ref:'Zeigt das Stilbild, das die Bildsprache vorgibt.',sketch:'Zeigt eine grobe Aufteilung ohne KI-Kosten.'};
+const edit=node('dialog');root.append(edit);
+edit.style.cssText='width:min(1360px,96vw);max-width:96vw';
+edit.innerHTML=`<div class="flex"><button id="leave">← Zurück</button><b>Bild korrigieren</b></div>
+<div class="fixgrid"><section><h3>1 · Original wählen und Rahmen ziehen</h3>
+<input type="file" id="pic" accept="image/png,image/jpeg,image/webp">
+<p id="picname">Oder Screenshot mit Strg + V einfügen.</p>
+<canvas id="board" hidden style="width:100%;touch-action:none;cursor:crosshair"></canvas>
+<p>Rahmen anklicken zum Bearbeiten. Rechtsklick entfernt ihn. Mit der Maus einen neuen Bereich aufziehen.</p>
+<div class="flex"><button id="undo">Rückgängig</button><button id="redo">Wiederholen</button><button id="remove">Bereich löschen</button></div></section>
+<section><h3>2 · Änderung beschreiben</h3>
+<select id="scope" aria-label="Umfang"><option>Nur markierte Bereiche ändern</option><option>Gesamtes Bild ändern</option></select>
+<select id="which" aria-label="Bereich"></select>
+<select id="op" aria-label="Aufgabe"><option>Motiv ändern</option><option>Text ersetzen</option><option>Text ergänzen</option><option>Farbe ändern</option><option>Stil ändern</option><option>Detail entfernen</option><option>Objekt ersetzen</option></select>
+<label>Welches Detail?<input id="detail" placeholder="z. B. Überschrift oder Person rechts"></label>
+<label><span id="what"></span><textarea rows="4" id="wish2"></textarea></label>
+<div class="flex"><label><input id="tint" type="checkbox"> Wunschfarbe</label><input type="color" id="color" value="#17646a" aria-label="Farbe"></div>
+<h3>3 · An Higgsfield übergeben</h3><p id="stat" role="status"></p>
+<button class="main" id="go">Korrektur senden ↗</button>
+<details><summary>Prompt prüfen oder manuell kopieren</summary>
+<textarea id="result2" readonly rows="6"></textarea><p>Jeden Schritt einzeln kopieren und sofort in Higgsfield einfügen.</p>
+<button id="cp">1 · Prompt kopieren</button><button id="im1">2 · Original kopieren</button><button id="im2">3 · Markierungen kopieren</button></details>
+<p id="log" role="status"></p></section></div>`;
+const E=k=>edit.querySelector('#'+k),board=E('board'),ctx=board.getContext('2d');
+const blank=()=>({op:0,detail:'',wish2:'',tint:false,color:'#17646a'});
+let picture,source,boxes=[],whole=blank(),selected=-1,undo=[],redo=[],start,loading=0;
+const globalEdit=()=>E('scope').selectedIndex===1;
+const current=()=>globalEdit()?whole:boxes[selected];
+const log=t=>E('log').textContent=t;
+async function choose(f){
+ if(!f||source===f)return;
+ if(source&&!confirm('Bild wechseln und bisherige Korrekturen zurücksetzen?'))return;
+ const id=++loading;
+ try{const img=new Image();img.src=await imageData(f);await img.decode();if(id!==loading)return;
+ source=f;picture=img;board.width=img.width;board.height=img.height;board.hidden=false;
+ boxes=[];undo=[];redo=[];whole=blank();selected=-1;E('picname').textContent=f.name;syncFix()
+ }catch{log('Bild konnte nicht geladen werden.')}
+}
+function openCorrection(f){edit.showModal();syncFix();if(f)choose(f)}
+E('leave').onclick=()=>edit.close();
+E('pic').onchange=e=>{choose(e.target.files[0]);e.target.value=''};
+function draw(index=true,extra){
+ if(!picture)return;ctx.drawImage(picture,0,0);
+ if(globalEdit())return;
+ const size=Math.max(14,board.width/48);
+ [...boxes,...(extra?[extra]:[])].forEach(({x,y,w,h},i)=>{
+ ctx.lineWidth=size/9;ctx.strokeStyle=ctx.fillStyle=index&&i===selected?'#007685':'#b42d12';
+ ctx.strokeRect(x,y,w,h);ctx.fillRect(x,y,size,size);ctx.fillStyle='#fff';ctx.font='bold '+size*.69+'px Arial';ctx.fillText(String(i+1),x+2,y+size*.78)
+ })
+}
+function pos(e){const r=board.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*board.width,Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))*board.height]}
+function hit([a,b]){return boxes.findLastIndex(({x,y,w,h})=>x<=a&&a<=x+w&&y<=b&&b<=y+h)}
+function area([x,y]){return {x:Math.min(x,start[0]),y:Math.min(y,start[1]),w:Math.abs(start[0]-x),h:Math.abs(start[1]-y)}}
+function snap(){return structuredClone({boxes,selected,whole})}
+function mark(){undo.push(snap());if(undo.length>80)undo.shift();redo=[]}
+function restoreFix(from,to){if(!from.length)return;to.push(snap());({boxes,selected,whole}=from.pop());syncFix()}
+E('undo').onclick=()=>restoreFix(undo,redo);E('redo').onclick=()=>restoreFix(redo,undo);
+function remove(i){if(i<0||globalEdit())return;mark();boxes.splice(i,1);selected=boxes.length-1;syncFix()}
+E('remove').onclick=()=>remove(selected);
+board.oncontextmenu=e=>{e.preventDefault();remove(hit(pos(e)))};
+board.onpointerdown=e=>{if(e.button||globalEdit())return;start=pos(e);board.setPointerCapture(e.pointerId)};
+board.onpointermove=e=>{if(start)draw(true,area(pos(e)))};
+board.onpointercancel=()=>{start=null;draw()};
+board.onpointerup=e=>{if(!start)return;let p=pos(e),r=area(p);start=null;
+ if(r.w>board.width*.01&&r.h>board.height*.01){mark();selected=boxes.push({...blank(),...r})-1}
+ else selected=hit(p);syncFix()};
+E('scope').onchange=syncFix;E('which').onchange=()=>{selected=E('which').selectedIndex;syncFix()};
+const keys=['op','detail','wish2','tint','color'];
+for(const k of keys)E(k).oninput=()=>{let b=current();if(!b)return;mark();b[k]=k==='op'?E(k).selectedIndex:k==='tint'?E(k).checked:E(k).value;if(k==='color')b.tint=E('tint').checked=true;resultFix()};
+function syncFix(){
+ E('which').hidden=globalEdit();E('which').replaceChildren(...boxes.map((b,i)=>new Option('Bereich '+(i+1),i)));E('which').selectedIndex=selected;
+ const b=current();for(let k of keys){E(k).disabled=!b;E(k)[k==='op'?'selectedIndex':k==='tint'?'checked':'value']=(b||blank())[k]}
+ E('remove').disabled=globalEdit()||!b;draw();resultFix()
+}
+function resultFix(){
+ log('');const all=globalEdit(),list=all?[whole]:boxes;
+ E('what').textContent=[1,2].includes(current()?.op)?'Exakter Wortlaut im Bild':'Anweisung an die KI · wird nicht abgedruckt';
+ const complete=picture&&list.length&&list.every(b=>b.wish2.trim()||(b.op===5&&b.detail.trim())||(b.op===3&&b.tint));
+ E('go').disabled=E('cp').disabled=!complete;E('im1').disabled=!picture;E('im2').hidden=all;E('im2').disabled=!complete;
+ E('stat').textContent=!picture?'Original laden.':!list.length?'Ziehe einen Rahmen auf dem Bild.':!complete?'Bitte jede Änderung ausfüllen.':'Automatisch übernommen · '+list.length+' Auftrag/Aufträge. Vor dem Start Bilder prüfen.';
+ E('result2').value=!complete?'':(all?'Bearbeite das ganze Original nach folgenden Vorgaben.':'Bild 1 ist das vollständige Original. Bild 2 dient nur zur Positionierung. Ausschließlich die genannten Details innerhalb der Rahmen ändern. Alle übrigen Texte und Motive exakt erhalten. Keine Rahmen und Nummern aus Bild 2 übernehmen.')+' Ausgabe im Originalformat. Nur expliziten Wortlaut abdrucken.\n'+list.map((b,i)=>
+ (all?'Gesamtbild':'Bereich '+(i+1)+' (links, oben, Breite, Höhe in %: '+[b.x/board.width,b.y/board.height,b.w/board.width,b.h/board.height].map(v=>(v*100).toFixed(1)).join(', ')+')')+' · '+E('op').options[b.op].text+' '+b.detail+' · '+([1,2].includes(b.op)?'Wortlaut: '+JSON.stringify(b.wish2):'Bildregie: '+b.wish2)+(b.tint?' Farbe '+b.color:'')).join('\n')
+}
+function marked(){draw(false);let s=board.toDataURL();draw();return s}
+E('cp').onclick=async()=>{try{await navigator.clipboard.writeText(E('result2').value);log('Prompt kopiert. Jetzt einfügen.')}catch{E('result2').select();log('Mit Strg + C kopieren.')}};
+E('im1').onclick=()=>copyImage(picture.src);E('im2').onclick=()=>copyImage(marked());
+E('go').onclick=async()=>{
+ const images=globalEdit()?[picture.src]:[picture.src,marked()],prompt=E('result2').value;
+ E('go').disabled=true;log('Übergabe läuft …');
+ try{if(images.join('').length>54000000)throw Error();
+ const tab=await chrome.tabs.create({url:'https://higgsfield.ai/ai/image?model=nano-banana-3'});
+ for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,500));if(!await chrome.tabs.sendMessage(tab.id,{kind:'ready'}).catch(()=>false))continue;
+ const reply=await chrome.tabs.sendMessage(tab.id,{kind:'send',images,prompt,correction:true});log(reply.message);return}throw Error()
+ }catch{log('Bitte Anhänge prüfen und bei Bedarf manuell kopieren.')}finally{E('go').disabled=!E('result2').value}
+};
+
+let timer;function hide(){clearTimeout(timer);q('tooltip').hidden=true}
+function tip(e){hide();const t=e.target.closest('button,input,textarea,select,summary');if(!t||t.closest('dialog'))return;let txt=tips[t.id.slice(4)]||navTips[t.dataset.nav]||viewTips[t.dataset.view]||(t.hasAttribute('list')?'Vorschlag wählen oder eigenen Text eingeben. Leer lassen ist möglich.':'');if(!txt)return;
+timer=setTimeout(()=>{let a=t.getBoundingClientRect(),h=q('tooltip');h.textContent=txt;h.hidden=false;h.style.left=Math.max(6,Math.min(innerWidth-h.offsetWidth-8,a.left))+'px';h.style.top=Math.max(4,a.bottom+h.offsetHeight+12>innerHeight?a.top-h.offsetHeight-8:a.bottom+6)+'px'},550)}
+root.addEventListener('mouseover',tip);root.addEventListener('focusin',tip);for(let k of ['mouseout','focusout','pointerdown','keydown'])root.addEventListener(k,hide);window.addEventListener('scroll',hide,true);
+(async()=>{try{cache=await openDb();data=await read('library')||empty();folder=await read('folder')}catch{cache=null}
+ document.body.classList.add('w21open');root.hidden=false;nav('slide');
+ if(!cache)notify('Lokaler Speicher blockiert. Bitte Daten exportieren.');
+ let oldCount=-1;
+ let watch=setInterval(()=>{let count=Object.keys(refs).length+types.length;if(count!==oldCount){oldCount=count;menus(tid()||data.lastType,sid()||data.lastStyle);review()}},700);
+ setTimeout(()=>clearInterval(watch),10000)
+})();
+})();
+// END-WALK-WORKSPACE

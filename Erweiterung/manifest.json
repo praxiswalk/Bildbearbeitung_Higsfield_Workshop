@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "WALK · Bildwerkstatt",
+  "version": "2.2.0",
+  "description": "Übergibt die ausgewählten Workshopbilder und den Prompt an Higgsfield. Startet keine Generierung.",
+  "action": {
+    "default_title": "WALK öffnen"
+  },
+  "background": {
+    "service_worker": "open.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://higgsfield.ai/ai/image*",
+        "https://higgsfield.ai/de/ai/image*"
+      ],
+      "js": [
+        "handoff.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

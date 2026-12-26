@@ -1,19 +1,29 @@
-# WALK · Bildbearbeitung für Higgsfield
+# WALK · Bildwerkstatt
 
-**Version 2.1.0 vom 26.12.2026**
+**2.2.0 · 27.12.2026 · Chrome-Erweiterung**
 
-Dieses Update setzt eine bestehende WALK-Chrome-Erweiterung mit Diktat 1.9 oder Auswahlhilfe 2.0 voraus. Für eine Erstinstallation fehlen in diesem Repository die übrigen Erweiterungsdateien.
+Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
-## Update installieren
+## Einmal einrichten
 
-1. [WALK-Update-2.1.0-2026-12-26.html](./WALK-Update-2.1.0-2026-12-26.html) öffnen und über den Download-Pfeil **Download raw file** herunterladen.
-2. Die heruntergeladene HTML-Datei in Chrome öffnen.
-3. **Erweiterungsordner auswählen** anklicken. Den Ordner mit `manifest.json` und `generator.js` wählen.
-4. **Sichern und aktualisieren** anklicken. Auf die Erfolgsmeldung warten.
-5. In Chrome `chrome://extensions` öffnen und bei WALK auf **Neu laden ↻** klicken. Den Generator erneut öffnen.
+1. Falls du 2.1 nutzt, sichere dort unter **Einstellungen → Bibliothek herunterladen** deine Vorlagen. Lege die Sicherung außerhalb dieses öffentlichen Projektordners ab.
+2. In GitHub Desktop **File → Clone repository** wählen, dieses Repository auswählen und **Clone** anklicken. Über **Show in Explorer** findest du den Ordner. Alternativ über **Code → Download ZIP** herunterladen und entpacken.
+3. In Chrome `chrome://extensions` öffnen und oben rechts den Entwicklermodus einschalten.
+4. **Entpackte Erweiterung laden** anklicken und den Unterordner **Erweiterung** mit der Datei `manifest.json` auswählen. Diesen Ordner am selben Ort lassen.
+5. Über das Puzzleteil **WALK · Bildwerkstatt** öffnen. Unter **Einstellungen → Sicherung einlesen** kannst du eine Bibliothek aus 2.1 importieren. Zuordnungen der Folientypen bitte prüfen. Behalte deine alte Installation als Reserve.
 
-## Zur vorherigen Version zurückkehren
+## Arbeiten
 
-Das Update sichert die bisherige `generator.js` im Unterordner `WALK-Versionen`. Öffne die Update-Datei erneut, wähle den Erweiterungsordner und deine eigene Sicherung aus. Klicke auf **Ausgewählte Sicherung wiederherstellen** und lade die Erweiterung in Chrome erneut.
+- **Folien-Update** übernimmt dein Original und optional ein Stilbild. Eigene Referenzbilder unter **Vorlagen verwalten** hinzufügen. Mit Windows + H kannst du in Textfelder diktieren.
+- **Bild korrigieren** öffnet einen eigenen Editor. Ziehe einen Rahmen und wähle für eine Bildanweisung „Motiv ändern“. Bei „Text ersetzen“ wird der eingegebene Wortlaut abgedruckt. Ein Rechtsklick entfernt den Rahmen. Nur markierte Bereiche zu ändern ist eine Anweisung an das Bildmodell. Prüfe auch die übrigen Bildteile.
+- Bei der Übergabe werden ausgewählte Bilder und Prompt an Higgsfield übermittelt. Nur anonymisierte Inhalte verwenden. Wenn Anhänge fehlen, Prompt und Bilder einzeln kopieren und sofort einfügen. Vor dem Start Modell, Reihenfolge, Seitenverhältnis und Preis kontrollieren. Die Erweiterung startet keine Generierung.
+- Bibliothek und Arbeitsbilder sind getrennt. Eingaben und Markierungen sind temporär. Eigene Vorlagen liegen lokal im Browser. Einen Sicherungsordner kannst du in OneDrive außerhalb des Repositorys wählen.
 
-Die Sicherung der Programmdatei ersetzt keine separate Sicherung deiner persönlichen Vorlagen. Bewahre eigene Bilder und Sicherungen außerhalb des öffentlichen Repositorys auf.
+## Spätere Updates
+
+In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken. Danach unter `chrome://extensions` bei WALK auf **Neu laden** klicken und die Bildwerkstatt erneut öffnen. Bei ZIP-Installation die Programmdateien im selben Erweiterungsordner aktualisieren.
+
+## Versionsstand
+
+- **2.2.0 · 27.12.2026** – Eigenständig installierbare Fassung mit Oberfläche aus 2.1, neu aufgebauten Folientypen und Bereichseditor sowie der bestehenden Higgsfield-Übergabe. Die klassische Oberfläche und privat hinterlegte Bilder sind nicht enthalten. Die alte generator.js konnte nicht vollständig ausgelesen werden. Die frühere Übergabe kann bei bereits befülltem Prompt oder uneindeutigem Uploadfeld weiterhin manuelles Einfügen erfordern.
+- **2.1.0 · 26.12.2026** – Die HTML-Datei im Hauptordner ist ein historisches Update für 1.9 und 2.0. Für die Neuinstallation ist nur der Ordner Erweiterung erforderlich.
