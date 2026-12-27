@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.2.4 · 27.12.2026 · Chrome-Erweiterung**
+**2.2.5 · 27.12.2026 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -30,6 +30,8 @@ Unter **Vorlagen verwalten → Alte Bilder übernehmen** die generator.js aus de
 In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken. Danach unter `chrome://extensions` bei WALK auf **Neu laden** klicken und die Bildwerkstatt erneut öffnen. Bei ZIP-Installation die Programmdateien im selben Erweiterungsordner aktualisieren.
 
 ## Versionsstand
+
+- **2.2.5 · 27.12.2026** – Prompt und Anhänge gemeinsam an Nano Banana 3 übergeben. Nach bestätigtem Ersetzen eines alten Prompts läuft die Bildübergabe weiter. WALK sucht das Bildfeld am Prompt, berücksichtigt Einzeluploads und prüft auf neue Vorschaubilder. Bei unklarer Rückmeldung kannst du fehlende Bilder direkt aus dem WALK-Hinweis ins Bildfeld ziehen. Sichtbare Vorschaubilder sind keine Bestätigung des Servers. Vor dem Start Reihenfolge und Preis prüfen.
 
 - **2.2.4 · 27.12.2026** – Links zeigt „Masterprompt“ die aktiven Grundregeln und den vollständigen Auftrag. Bei „Neues Bild“ gibt es acht Auswahlmenüs mit „Eigener Text …“. „Vierer-Raster (2 × 2)“ steht unter Folientyp. Es ordnet vier Abschnitte an. Die Stilvorlage bestimmt die Bildsprache.
 
