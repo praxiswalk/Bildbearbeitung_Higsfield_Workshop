@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.2.2 · 27.12.2026 · Chrome-Erweiterung**
+**2.2.3 · 27.12.2026 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -30,6 +30,8 @@ Unter **Vorlagen verwalten → Alte Bilder übernehmen** die generator.js aus de
 In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken. Danach unter `chrome://extensions` bei WALK auf **Neu laden** klicken und die Bildwerkstatt erneut öffnen. Bei ZIP-Installation die Programmdateien im selben Erweiterungsordner aktualisieren.
 
 ## Versionsstand
+
+- **2.2.3 · 27.12.2026** – Die Miniatur unter der Stilvorlage bleibt in der linken Spalte. Lange Namen brechen um. Die große Vorschau rechts bleibt unverändert.
 
 - **2.2.2 · 27.12.2026** – Beim Wechsel des Folientyps und beim Speichern als Standard erscheint das verknüpfte Stilbild. Das Miniaturbild öffnet die große Ansicht. „Schematische Vorschau“ zeigt eine beispielhafte Aufteilung. Ohne Stilbild wird sie automatisch eingeblendet.
 
