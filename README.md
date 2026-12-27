@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.3.2 · 27.12.2026 · Chrome-Erweiterung**
+**2.3.3 · 27.12.2026 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -30,6 +30,8 @@ Unter **Vorlagen verwalten → Alte Bilder übernehmen** die generator.js aus de
 In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken. Danach unter `chrome://extensions` bei WALK auf **Neu laden** klicken und die Bildwerkstatt erneut öffnen. Bei ZIP-Installation die Programmdateien im selben Erweiterungsordner aktualisieren.
 
 ## Versionsstand
+
+- **2.3.3 · 27.12.2026** – „Modul Start“ und die drei Abschnittsfolien „Herbstzweig“, „Horizont“ und „Zitatkarte“ sind als Folientyp und Stilvorlage enthalten. Wähle den Folientyp, um das gleichnamige Stilbild zu laden. Die integrierten Papierlandschaften sind nachgezeichnet. Über „Vorlagen verwalten“ → „Bild ersetzen“ lässt sich ein Original hinterlegen. Bei „Text oder Tabelle als Bild“ Modulnummer, Titel und Untertitel bzw. Titel, Zitat und Quelle angeben. Beispieltexte dienen nur als Gestaltungshilfe.
 
 - **2.3.2 · 27.12.2026** – Rote Titelfähnchen für Exkurs, Exkurse, Exkurs-Video und Übungen. „Methode“ bekommt ein türkises Fähnchen. Die Regeln gelten für Folien, Text und Vereinheitlichung. Die Skizze nutzt bei Texteingabe die erste Zeile, bei Bildern den Folientyp als Beispiel.
 
