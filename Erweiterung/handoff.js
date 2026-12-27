@@ -1,6 +1,6 @@
 (()=>{
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const area='textarea:not([readonly]):not([disabled]),[contenteditable="true"]';
+const area='textarea:not([readonly]):not([disabled]),[contenteditable="true"],[contenteditable="plaintext-only"]';
 const visible=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
 const all=q=>[...document.querySelectorAll(q)].filter(visible);
 const label=e=>[e.innerText,e.getAttribute('aria-label'),e.title].filter(Boolean).join(' ').trim();
@@ -22,42 +22,129 @@ async function setChoice(options,want){
  choices[0].click();await wait(300);return controls().some(c=>clean(label(c))===want)
  }return false
 }
+let pendingFiles=[];
 function note(message){
  let n=document.getElementById('walk-note');if(!n){n=document.createElement('div');n.id='walk-note';n.style.cssText='position:fixed;top:12px;right:14px;max-width:385px;background:#153e47;color:white;padding:16px;border-radius:12px;box-shadow:0 6px 26px #0004;z-index:2147483647;font:15px/1.5 system-ui';document.body.append(n)}
- n.textContent='WALK · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();n.append(close);return {message}
+ n.textContent='WALK · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();if(pendingFiles.length){
+ const line=document.createElement('div');line.textContent='Falls ein Bild fehlt, ziehe es von hier ins Bildfeld.';n.append(line);
+ pendingFiles.forEach((f,i)=>{
+ const b=document.createElement('span');b.draggable=true;b.textContent='Bild '+(i+1)+' ↗';b.style.cssText='display:inline-block;background:white;color:#153e47;padding:6px;margin:6px;cursor:grab;border-radius:4px';
+ b.ondragstart=e=>{e.dataTransfer.items.add(f);e.dataTransfer.effectAllowed='copy'};n.append(b)
+ })
+}
+n.append(close);return {message}
 }
 function setText(el,t){
  if(el.tagName==='TEXTAREA'){Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(el,t);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
  else{el.focus();document.execCommand('insertText',false,t)}
+}
+const value=el=>(el?.value??el?.innerText??'').trim();
+const normalized=t=>t.replace(/[\u200b\ufeff]/g,'').replace(/\s+/g,' ').trim();
+const same=(a,b)=>normalized(a)===normalized(b);
+const model=()=>target()&&/nano\s*banana\s*3\b/i.test(document.body.innerText);
+const group=el=>el.closest('form,[role=form],[data-testid*="composer" i]')||el.parentElement?.parentElement||el.parentElement;
+function previews(el){
+ const area=group(el);
+ return new Set([...area.querySelectorAll('img')].filter(e=>visible(e)&&!e.closest('#walk-note')&&!/avatar|logo|icon/i.test(e.alt||'')&&e.getBoundingClientRect().width>=28).map(e=>e.currentSrc||e.src).filter(Boolean))
+}
+function added(before,el){return [...previews(el)].filter(x=>!before.has(x)).length}
+function inputFor(el,n){
+ const area=group(el);
+ const list=[...document.querySelectorAll('input[type=file]:not([disabled])')].filter(e=>{
+  const id=[e.name,e.id,e.getAttribute('aria-label'),e.dataset.testid].join(' ');
+  return (!e.form||!el.closest('form')||e.form===el.closest('form'))&&
+    (!e.closest('[role=dialog]')||e.closest('[role=dialog]').contains(el))&&
+    !/avatar|mask|profile|logo|video|audio|upscale|end.frame|start.frame/i.test(id)&&
+    (/image|\.png|\.jpe?g|\.webp/i.test(e.accept)||(!e.accept&&area.contains(e)))
+ });
+ const local=list.filter(e=>area.contains(e));let candidates=local.length?local:list;
+ if(n>1&&candidates.some(e=>e.multiple))candidates=candidates.filter(e=>e.multiple);
+ if(candidates.length>1){
+  const refs=candidates.filter(e=>/reference|referenz/i.test([e.name,e.id,e.getAttribute('aria-label'),e.dataset.testid].join(' ')));
+  if(refs.length===1)return refs[0]
+ }
+ return candidates.length===1?candidates[0]:null
+}
+function filesFor(m){
+ return m.images.map((url,i)=>{
+  if(!/^data:image\/(png|jpeg|webp|bmp);base64,/.test(url))throw Error('Bildformat prüfen.');
+  const type=url.split(';')[0].slice(5),bytes=Uint8Array.from(atob(url.split(',')[1]),x=>x.charCodeAt(0));
+  const role=m.correction?['Original','Markierungen'][i]:m.labels?.[i]||'Bild';
+  return new File([bytes],'WALK-0'+(i+1)+'-'+role+'.'+type.split('/')[1],{type})
+ })
+}
+function batch(files){const dt=new DataTransfer();for(const f of files)dt.items.add(f);return dt}
+function submitFiles(input,files){
+ if(!model()||!input.isConnected||input.files.length)throw Error('Uploadfeld belegt oder nicht erreichbar.');
+ input.files=batch(files).files;
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+ input.dispatchEvent(new Event('change',{bubbles:true}))
+}
+async function check(before,n){
+ let count=0;
+ for(let j=0;j<32;j++){
+  await wait(250);const el=editor();if(!model()||!el)continue;
+  count=added(before,el);if(count>=n)return count
+ }
+ return count
+}
+async function insertPrompt(prompt,previous){
+ for(let attempt=0;attempt<2;attempt++){
+  const el=editor();if(!el||!model())return false;
+  const text=value(el);if(same(text,prompt))return true;
+  if(text&&!same(text,previous))return false;
+  if(el.isContentEditable){
+   el.focus();const range=document.createRange();range.selectNodeContents(el);
+   const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)
+  }
+  setText(el,prompt);await wait(600);
+  if(same(value(editor()),prompt))return true
+ }
+ return false
 }
 let used=false;
 async function send(m){
  if(!target()||used)return {message:'Bitte Modell und Tab prüfen.'};
  used=true;
  let el;
- for(let i=0;i<50;i++){if(!target())return {message:'Modell prüfen.'};el=editor();if(el&&/nano banana 3/i.test(document.body.innerText))break;await wait(350)}
- if(!el||!/nano banana 3/i.test(document.body.innerText)||controls().some(b=>/^nano banana (pro|2)\b/i.test(label(b))))return note('Nano Banana 3 oder Promptfeld nicht eindeutig erkannt. Bitte manuell übertragen.');
- const previous=(el.value||el.innerText||'').trim();
- if(previous&&!window.confirm('WALK · In Higgsfield steht bereits ein Prompt. Durch den neuen '+(m.correction?'Korrekturprompt aus B':'Folienprompt aus A')+' ersetzen? Vorhandene Bilder bleiben erhalten.'))return note('Alter Prompt beibehalten. Es wurden keine Bilder hinzugefügt.');
- const ratio=await setChoice(['auto','1:1','3:4','4:3','2:3','3:2','9:16','16:9','5:4','4:5','21:9'],'16:9');
- await setChoice(['1k','2k','4k','8k'],'2k');
- el=editor();if(!target()||!el||(el.value||el.innerText||'').trim()!==previous)return note('Eingabefeld prüfen. Keine Übergabe.');
- if(previous&&el.isContentEditable){el.focus();const range=document.createRange();range.selectNodeContents(el);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}
- setText(el,m.prompt);await wait(400);
- if(!target()||clean(editor()?.value||editor()?.innerText||'')!==clean(m.prompt))return note('Prompt nicht vollständig erkannt. Bitte manuell prüfen und Bilder hinzufügen.');
- if(previous)return note('Neuer Prompt eingesetzt. Prüfe alte Bildanhänge und füge die aktuellen Bilder manuell ein.');
- if(!m.images.length)return note('Prompt eingesetzt. Keine Bilder angefordert. Vorhandene Anhänge prüfen.'); // WALK-Kreativ-180
- const inputs=[...document.querySelectorAll('input[type=file]:not([disabled])')].filter(e=>/image|\.png|\.jpg/i.test(e.accept)&&!e.closest('[role=dialog]')&&!/avatar|mask|profile/i.test(e.name+' '+e.id+' '+e.getAttribute('aria-label')));
- if(inputs.length!==1||inputs[0].files.length||(!inputs[0].multiple&&m.images.length>1))return note('Prompt eingesetzt. Kein eindeutiger Mehrfachupload verfügbar. Bitte Bilder manuell hinzufügen und 16:9 auswählen.');
- const input=inputs[0],dt=new DataTransfer();
- for(const [i,url] of m.images.entries()){
- if(!/^data:image\/(png|jpeg|webp|bmp);base64,/.test(url))return note('Bildformat prüfen. Bitte Bilder manuell hinzufügen.');
- const bytes=Uint8Array.from(atob(url.split(',')[1]),x=>x.charCodeAt(0)),type=url.split(';')[0].slice(5);
- dt.items.add(new File([bytes],'WALK-0'+(i+1)+'.'+type.split('/')[1],{type}))
+ for(let i=0;i<60;i++){if(!target())return note('Bitte Modell prüfen.');el=editor();if(el&&model())break;await wait(350)}
+ if(!el||!model()||controls().some(b=>/^nano banana (pro|2)\b/i.test(label(b))))return note('Nano Banana 3 oder Promptfeld nicht eindeutig erkannt. Keine Übergabe.');
+ const files=filesFor(m),previous=value(el);
+ if(previous&&!same(previous,m.prompt)&&!window.confirm('WALK · Vorhandenen Prompt ersetzen und '+files.length+' Bild(er) übergeben? Vorhandene Anhänge bleiben bestehen. Bei alten Bildern bitte abbrechen.'))return note('Abgebrochen. Keine Bilder hinzugefügt.');
+ if(!m.free){
+  await setChoice(['auto','1:1','3:4','4:3','2:3','3:2','9:16','16:9','5:4','4:5','21:9'],'16:9');
+  await setChoice(['1k','2k','4k','8k'],'2k')
  }
- if(!target()||!input.isConnected)return note('Seite hat sich geändert. Bilder bitte prüfen.');
- input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));
- return note(m.images.length+' Bild(er) ans Uploadfeld übergeben. Vollständigkeit und Reihenfolge prüfen. '+(ratio?'16:9 erkannt.':'Bitte 16:9 einstellen.')+' 2K und 1 Bild prüfen. Nur bis 1,5 Credits selbst starten.')
+ if(!await insertPrompt(m.prompt,previous)){pendingFiles=files;return note('Prompt nicht eindeutig übernommen. Bitte Eingabe prüfen. Keine Bilder hinzugefügt.')}
+ if(!files.length)return note('Prompt eingesetzt. Keine neuen Anhänge angefordert.');
+ note('Prompt eingesetzt. Übergebe '+files.length+' Bild(er) …');
+ let input;
+ for(let j=0;j<12;j++){
+  el=editor();if(!el||!model())return note('Seite gewechselt. Bitte Anhänge prüfen.');
+  input=inputFor(el,files.length);if(input)break;await wait(250)
+ }
+ if(!same(value(el),m.prompt))return note('Prompt hat sich geändert. Bilder noch nicht übertragen.');
+ pendingFiles=files;
+ if(input?.files.length)return note('Uploadfeld bereits belegt. Alte Anhänge prüfen. Keine neuen Dateien hinzugefügt.');
+ const before=previews(el);
+ if(input&&(!input.multiple&&files.length>1)){
+  submitFiles(input,files.slice(0,1));
+  if(!await check(before,1))return note('Bild 1 übergeben, Vorschau nicht bestätigt. Bitte Anhänge prüfen. Bild 2 noch nicht gesendet.');
+  await wait(500);el=editor();if(!el||!model())return note('Bild 2 noch nicht gesendet. Bitte Modell prüfen.');
+  const next=inputFor(el,1);
+  if(!next||next.files.length||!same(value(el),m.prompt))return note('Bild 1 übergeben. Kein freier Platz für Bild 2 erkannt. Bitte nur Bild 2 ergänzen.');
+  submitFiles(next,files.slice(1))
+ }else if(input)submitFiles(input,files);
+ else{
+  // Use the focused composer’s normal paste handler. Never dispatch to unrelated fields.
+  el.focus();el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:batch(files),bubbles:true,cancelable:true,composed:true}))
+ }
+ const count=await check(before,files.length);
+ const promptOk=model()&&!!editor()&&await insertPrompt(m.prompt,'');
+ if(count===files.length)pendingFiles=[];
+ const status=promptOk?'Prompt vorhanden. ':'Prompt nach Bildübergabe prüfen. ';
+ const roles=(m.correction?['Original','Markierungen']:m.labels||[]).slice(0,files.length).join(' → ');
+ return note(status+(count===files.length?count+' neue Bildvorschau(en) erkannt. ':'Nicht alle Bilder sicher erkannt. Bitte nur fehlende Anhänge ergänzen. ')+roles+'. Reihenfolge, Format und Preis vor dem Start prüfen.')
 }
 chrome.runtime.onMessage.addListener((m,s,reply)=>{if(s.id!==chrome.runtime.id||s.url!==chrome.runtime.getURL('walk.html'))return;
  if(m.kind==='ready'){reply(target());return}
