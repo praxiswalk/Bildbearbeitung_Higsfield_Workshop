@@ -31,9 +31,11 @@ In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken
 
 ## Versionsstand
 
+- **2.3.0 · 27.12.2026** – Links über „Masterprompt“ kannst du über „Folie vereinheitlichen“ eine fertige Folie mit Strg + V, per Drag-and-drop oder als Datei einfügen. Die Übergabe enthält ausschließlich dieses Bild und den aktuellen WALK-Masterprompt für die Gestaltung. Ohne zweite Referenz oder frühere Änderungswünsche. Prüfe nach der Generierung Wortlaut, Zahlen und Motive. Für die nächste Folie einfach ein weiteres Bild einfügen.
+
 - **2.2.10 · 27.12.2026** – Cremefarbenes Titelband mit petrolfarbener Überschrift. Ein vorangestelltes „Exkurs“ oder „Exkurse“ erscheint einmal auf einem roten Fähnchen. Die Skizze erkennt den Zusatz in der ersten Textzeile.
 
-- **2.2.9 · 27.12.2026** – Der Masterprompt fordert bei deutschen Bildtexten korrekte Rechtschreibung und Zeichensetzung. „Ohne Schrift“ und „Nur meinen Text verwenden“ bleiben unverändert.
+- **2.3.0 · 27.12.2026** – Der Masterprompt fordert bei deutschen Bildtexten korrekte Rechtschreibung und Zeichensetzung. „Ohne Schrift“ und „Nur meinen Text verwenden“ bleiben unverändert.
 
 - **2.2.8 · 27.12.2026** – Beim Übergeben ersetzt WALK den bisherigen Prompt im neu geöffneten Higgsfield-Tab ohne Bestätigungsfenster. Bei erkannten Altbildern erscheint im WALK-Hinweis „Neue Bilder hinzufügen“. Vorhandene Anhänge bleiben erhalten. Die Generierung startest du selbst.
 
