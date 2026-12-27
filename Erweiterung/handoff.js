@@ -22,10 +22,13 @@ async function setChoice(options,want){
  choices[0].click();await wait(300);return controls().some(c=>clean(label(c))===want)
  }return false
 }
-let pendingFiles=[];
+let pendingFiles=[],retryText='',humanEdit=false;
+for(const event of ['keydown','paste','drop','compositionstart','cut'])document.addEventListener(event,e=>{
+ if(e.isTrusted&&e.target.closest?.(area))humanEdit=true
+},true);
 function note(message){
  let n=document.getElementById('walk-note');if(!n){n=document.createElement('div');n.id='walk-note';n.style.cssText='position:fixed;top:12px;right:14px;max-width:385px;background:#153e47;color:white;padding:16px;border-radius:12px;box-shadow:0 6px 26px #0004;z-index:2147483647;font:15px/1.5 system-ui';document.body.append(n)}
- n.textContent='WALK 2.2.10 · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();if(pendingFiles.length){
+ n.textContent='WALK 2.3.1 · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();if(pendingFiles.length){
  const line=document.createElement('div');line.textContent='Fehlende Bilder kannst du hier ins Promptfeld ziehen.';n.append(line);
  pendingFiles.forEach(f=>{const i=f.name.startsWith('WALK-02-')?1:0;
  const b=document.createElement('span');b.draggable=true;b.textContent='Bild '+(i+1)+' ↗';b.style.cssText='display:inline-block;background:white;color:#153e47;padding:6px;margin:6px;cursor:grab;border-radius:4px';
@@ -41,6 +44,16 @@ function note(message){
   }catch{line.textContent='Bild bitte direkt hineinziehen.'}finally{retry.disabled=false}
  };n.append(retry)
  })
+}
+if(retryText&&!same(value(editor()),retryText)){
+ const retry=document.createElement('button');retry.type='button';retry.textContent='Nur Prompt erneut einsetzen';
+ retry.style.cssText='display:block;background:white;color:#153e47;padding:8px;margin-top:8px;border-radius:6px;cursor:pointer';
+ retry.onclick=async()=>{
+  retry.disabled=true;humanEdit=false;
+  try{const ok=await insertPrompt(retryText,true);retry.textContent=ok?'Prompt eingesetzt ✓':'Nicht bestätigt · erneut versuchen';retry.disabled=ok}
+  catch{retry.disabled=false}
+ };
+ n.append(retry)
 }
 n.append(close);return {message}
 }
@@ -113,17 +126,40 @@ async function check(before,n){
  }
  return count
 }
-async function insertPrompt(prompt,previous){
- for(let attempt=0;attempt<2;attempt++){
-  const el=editor();if(!el||!model())return false;
-  const text=value(el);if(same(text,prompt))return true;
-  if(text&&!same(text,previous))return false;
-  if(el.isContentEditable){
-   el.focus();const range=document.createRange();range.selectNodeContents(el);
-   const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)
+function selectText(el){
+ el.focus();
+ if(el.tagName==='TEXTAREA'){el.select();return}
+ const range=document.createRange();range.selectNodeContents(el);
+ const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)
+}
+async function insertPrompt(prompt,clear){
+ if(!prompt?.trim())return false;
+ for(let attempt=0;attempt<3;attempt++){
+  await wait(attempt?350:200);
+  let el=editor();if(humanEdit||!model())return false;
+  if(!el)continue;
+  if(!same(value(el),prompt)){
+   try{
+    if(clear&&value(el)){
+     selectText(el);
+     if(el.isContentEditable)document.execCommand('delete',false);
+     else setText(el,'');
+     await wait(140);
+     el=editor();if(humanEdit||!model())return false;
+     if(!el)continue;
+    }
+    selectText(el);
+    if(attempt===1&&el.isContentEditable){
+     const dt=new DataTransfer();dt.setData('text/plain',prompt);
+     el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true,composed:true}))
+    }else setText(el,prompt)
+   }catch{continue}
   }
-  setText(el,attempt?prompt.replace(/[\r\n]+/g,' '):prompt);await wait(600);
-  if(same(value(editor()),prompt))return true
+  await wait(450);
+  if(same(value(editor()),prompt)){
+   await wait(550);
+   if(model()&&same(value(editor()),prompt))return true
+  }
  }
  return false
 }
@@ -134,14 +170,16 @@ async function send(m){
  let el;
  for(let i=0;i<60;i++){if(!target())return note('Bitte Modell prüfen.');el=editor();if(el&&model())break;await wait(350)}
  if(!el||!model()||controls().some(b=>/^nano banana (pro|2)\b/i.test(label(b))))return note('Nano Banana 3 oder Promptfeld nicht eindeutig erkannt. Keine Übergabe.');
- const files=filesFor(m),previous=value(el);
+ if(!m.prompt?.trim())return note('Leerer Prompt. Keine Übergabe.');
+ const files=filesFor(m);retryText=m.prompt;
 
  if(!m.free){
   await setChoice(['auto','1:1','3:4','4:3','2:3','3:2','9:16','16:9','5:4','4:5','21:9'],'16:9');
   await setChoice(['1k','2k','4k','8k'],'2k')
  }
  // The prompt and image transfers have separate checks.
- await insertPrompt(m.prompt,previous);
+ await insertPrompt(m.prompt,m.clearPrompt);
+ if(humanEdit)return note('Du bearbeitest das Feld. Automatische Übergabe gestoppt.');
  if(!files.length)return note(promptStatus(m.prompt)+'Keine Bilder angefordert.');
  el=editor();
  if(!model()||!el)return note('Modell oder Eingabefeld gewechselt. Keine Bilder gesendet.');
@@ -152,8 +190,8 @@ async function send(m){
   next.style.cssText='display:block;background:white;color:#153e47;padding:8px;margin-top:8px;border-radius:6px;cursor:pointer';
   next.onclick=async()=>{
    next.disabled=true;const current=editor();
-   if(!model()||!current||!same(value(current),snapshot)){note('Eingabe geändert. Übergabe bitte in WALK neu starten.');return}
-   try{await deliver(m,files,previews(current),snapshot)}catch{note('Übergabe unterbrochen. Bitte Bilder prüfen.')}
+   if(!model()||!current||(!same(value(current),snapshot)&&!contentMatches(value(current),m.prompt))){note('Eingabe geändert. Übergabe bitte in WALK neu starten.');return}
+   try{await deliver(m,files,previews(current),value(current))}catch{note('Übergabe unterbrochen. Bitte Bilder prüfen.')}
   };
   document.getElementById('walk-note')?.append(next);
   return result
@@ -166,7 +204,11 @@ async function deliver(m,files,initial,snapshot){
  let delivered=0;
  for(let i=0;i<files.length;i++){
   el=editor();if(!model()||!el)return note('Eingabefeld gewechselt. Bitte Anhänge prüfen.');
-  if(value(el)&&!same(value(el),snapshot)&&!contentMatches(value(el),m.prompt))return note('Eingabe zwischenzeitlich geändert. Bitte Anhänge prüfen.');
+  if(humanEdit)return note('Eingabe geändert. Bitte Anhänge prüfen.');
+  if(!same(value(el),snapshot)&&!contentMatches(value(el),m.prompt)){
+   await insertPrompt(m.prompt,m.clearPrompt);el=editor();
+   if(humanEdit||!el||!model())return note('Eingabe geändert. Bitte Anhänge prüfen.')
+  }
   if(added(initial,el)>i)break;
   const before=previews(el);
   note('Bild '+(i+1)+' von '+files.length+' · '+(roles[i]||'Bild')+' wird eingefügt …');
@@ -185,7 +227,7 @@ async function deliver(m,files,initial,snapshot){
   delivered=i+1
  }
  el=editor();if(!el||!model())return note('Modell oder Eingabe prüfen.');
- if(!value(el))await insertPrompt(m.prompt,'');
+ if(!humanEdit&&!same(value(el),m.prompt))await insertPrompt(m.prompt,m.clearPrompt);
  const observed=added(initial,editor()||el);
  const ok=observed===files.length&&delivered===files.length;
  pendingFiles=ok?[]:files.slice(Math.min(observed,delivered));
