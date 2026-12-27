@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WALK · Bildwerkstatt",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "Übergibt die ausgewählten Workshopbilder und den Prompt an Higgsfield. Startet keine Generierung.",
   "action": {
     "default_title": "WALK öffnen"
