@@ -26,23 +26,40 @@ let pendingFiles=[];
 function note(message){
  let n=document.getElementById('walk-note');if(!n){n=document.createElement('div');n.id='walk-note';n.style.cssText='position:fixed;top:12px;right:14px;max-width:385px;background:#153e47;color:white;padding:16px;border-radius:12px;box-shadow:0 6px 26px #0004;z-index:2147483647;font:15px/1.5 system-ui';document.body.append(n)}
  n.textContent='WALK · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();if(pendingFiles.length){
- const line=document.createElement('div');line.textContent='Falls ein Bild fehlt, ziehe es von hier ins Bildfeld.';n.append(line);
+ const line=document.createElement('div');line.textContent='Fehlende Bilder kannst du hier ins Promptfeld ziehen.';n.append(line);
  pendingFiles.forEach((f,i)=>{
  const b=document.createElement('span');b.draggable=true;b.textContent='Bild '+(i+1)+' ↗';b.style.cssText='display:inline-block;background:white;color:#153e47;padding:6px;margin:6px;cursor:grab;border-radius:4px';
- b.ondragstart=e=>{e.dataTransfer.items.add(f);e.dataTransfer.effectAllowed='copy'};n.append(b)
+ b.ondragstart=e=>{e.dataTransfer.items.add(f);e.dataTransfer.effectAllowed='copy'};n.append(b);
+ const retry=document.createElement('button');retry.type='button';retry.textContent='Bild '+(i+1)+' einzeln einfügen';retry.style.cssText='color:white;text-decoration:underline';
+ retry.onclick=async()=>{
+  const el=editor();if(!model()||!el){line.textContent='Nano Banana 3 und Promptfeld prüfen.';return}
+  retry.disabled=true;const before=previews(el);
+  try{
+   el.focus();
+   if(!dropImages(el,[f]))el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:batch([f]),bubbles:true,cancelable:true,composed:true}));
+   line.textContent=(await check(before,1))?'Neue Vorschau erkannt. Bitte Reihenfolge prüfen.':'Keine neue Vorschau erkannt. Bild bitte direkt hineinziehen.'
+  }catch{line.textContent='Bild bitte direkt hineinziehen.'}finally{retry.disabled=false}
+ };n.append(retry)
  })
 }
 n.append(close);return {message}
 }
 function setText(el,t){
  if(el.tagName==='TEXTAREA'){Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(el,t);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
- else{el.focus();document.execCommand('insertText',false,t)}
+ else{el.focus();document.execCommand('insertText',false,t.replace(/[ \t]*[\r\n]+[ \t]*/g,' '))}
 }
 const value=el=>(el?.value??el?.innerText??'').trim();
 const normalized=t=>t.replace(/[\u200b\ufeff]/g,'').replace(/\s+/g,' ').trim();
 const same=(a,b)=>normalized(a)===normalized(b);
+function dropImages(el,files){
+ if(typeof DragEvent!=='function'||!model())return false;
+ const dt=batch(files),send=type=>el.dispatchEvent(new DragEvent(type,{bubbles:true,cancelable:true,composed:true,dataTransfer:dt}));
+ send('dragenter');
+ if(send('dragover')){send('dragleave');return false}
+ send('drop');return true
+}
 const model=()=>target()&&/nano\s*banana\s*3\b/i.test(document.body.innerText);
-const group=el=>el.closest('form,[role=form],[data-testid*="composer" i]')||el.parentElement?.parentElement||el.parentElement;
+const group=el=>el.closest('form,[role=form],[data-testid*="composer" i],[data-testid*="prompt-container" i]')||el.parentElement?.parentElement||el.parentElement;
 function previews(el){
  const area=group(el);
  return new Set([...area.querySelectorAll('img')].filter(e=>visible(e)&&!e.closest('#walk-note')&&!/avatar|logo|icon/i.test(e.alt||'')&&e.getBoundingClientRect().width>=28).map(e=>e.currentSrc||e.src).filter(Boolean))
@@ -137,7 +154,7 @@ async function send(m){
  }else if(input)submitFiles(input,files);
  else{
   // Use the focused composer’s normal paste handler. Never dispatch to unrelated fields.
-  el.focus();el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:batch(files),bubbles:true,cancelable:true,composed:true}))
+  el.focus();if(!dropImages(el,files))el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:batch(files),bubbles:true,cancelable:true,composed:true}))
  }
  const count=await check(before,files.length);
  const promptOk=model()&&!!editor()&&await insertPrompt(m.prompt,'');
