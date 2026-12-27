@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.2.10 · 27.12.2026 · Chrome-Erweiterung**
+**2.3.1 · 27.12.2026 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -30,6 +30,8 @@ Unter **Vorlagen verwalten → Alte Bilder übernehmen** die generator.js aus de
 In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken. Danach unter `chrome://extensions` bei WALK auf **Neu laden** klicken und die Bildwerkstatt erneut öffnen. Bei ZIP-Installation die Programmdateien im selben Erweiterungsordner aktualisieren.
 
 ## Versionsstand
+
+- **2.3.1 · 27.12.2026** – Unter „Prompt prüfen und bearbeiten“ kannst du den endgültigen Text ändern oder leeren. Kopieren und Senden nutzen den angezeigten Text. Bei geänderten Eingaben wähle zwischen „Neu aus Eingaben erstellen“ und „Meinen Text behalten“. Die Option über der Übergabe leert den alten Text in Higgsfield vor dem Einsetzen. Ohne Haken wird er direkt ersetzt. Anhänge, Browserdaten und Vorlagen bleiben erhalten. Bei fehlender Bestätigung kannst du in Higgsfield nur den Prompt erneut einsetzen.
 
 - **2.3.0 · 27.12.2026** – Links über „Masterprompt“ kannst du über „Folie vereinheitlichen“ eine fertige Folie mit Strg + V, per Drag-and-drop oder als Datei einfügen. Die Übergabe enthält ausschließlich dieses Bild und den aktuellen WALK-Masterprompt für die Gestaltung. Ohne zweite Referenz oder frühere Änderungswünsche. Prüfe nach der Generierung Wortlaut, Zahlen und Motive. Für die nächste Folie einfach ein weiteres Bild einfügen.
 
