@@ -25,9 +25,9 @@ async function setChoice(options,want){
 let pendingFiles=[];
 function note(message){
  let n=document.getElementById('walk-note');if(!n){n=document.createElement('div');n.id='walk-note';n.style.cssText='position:fixed;top:12px;right:14px;max-width:385px;background:#153e47;color:white;padding:16px;border-radius:12px;box-shadow:0 6px 26px #0004;z-index:2147483647;font:15px/1.5 system-ui';document.body.append(n)}
- n.textContent='WALK · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();if(pendingFiles.length){
+ n.textContent='WALK 2.2.7 · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();if(pendingFiles.length){
  const line=document.createElement('div');line.textContent='Fehlende Bilder kannst du hier ins Promptfeld ziehen.';n.append(line);
- pendingFiles.forEach((f,i)=>{
+ pendingFiles.forEach(f=>{const i=f.name.startsWith('WALK-02-')?1:0;
  const b=document.createElement('span');b.draggable=true;b.textContent='Bild '+(i+1)+' ↗';b.style.cssText='display:inline-block;background:white;color:#153e47;padding:6px;margin:6px;cursor:grab;border-radius:4px';
  b.ondragstart=e=>{e.dataTransfer.items.add(f);e.dataTransfer.effectAllowed='copy'};n.append(b);
  const retry=document.createElement('button');retry.type='button';retry.textContent='Bild '+(i+1)+' einzeln einfügen';retry.style.cssText='color:white;text-decoration:underline';
@@ -37,7 +37,7 @@ function note(message){
   try{
    el.focus();
    if(!dropImages(el,[f]))el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:batch([f]),bubbles:true,cancelable:true,composed:true}));
-   line.textContent=(await check(before,1))?'Neue Vorschau erkannt. Bitte Reihenfolge prüfen.':'Keine neue Vorschau erkannt. Bild bitte direkt hineinziehen.'
+   if(await check(before,1)){pendingFiles=pendingFiles.filter(x=>x!==f);note('Neue Vorschau für '+f.name+' erkannt. Prompt und Reihenfolge prüfen.')}else line.textContent='Keine neue Vorschau erkannt. Bild bitte direkt hineinziehen.'
   }catch{line.textContent='Bild bitte direkt hineinziehen.'}finally{retry.disabled=false}
  };n.append(retry)
  })
@@ -51,6 +51,11 @@ function setText(el,t){
 const value=el=>(el?.value??el?.innerText??'').trim();
 const normalized=t=>t.replace(/[\u200b\ufeff]/g,'').replace(/\s+/g,' ').trim();
 const same=(a,b)=>normalized(a)===normalized(b);
+const contentMatches=(a,b)=>normalized(a).replace(/\s/g,'')===normalized(b).replace(/\s/g,'');
+function promptStatus(text){
+ const current=value(editor());
+ return same(current,text)?'Prompt vorhanden. ':contentMatches(current,text)?'Prompt vorhanden, Abstände prüfen. ':'Prompt nicht vollständig bestätigt. Bitte prüfen. '
+}
 function dropImages(el,files){
  if(typeof DragEvent!=='function'||!model())return false;
  const dt=batch(files),send=type=>el.dispatchEvent(new DragEvent(type,{bubbles:true,cancelable:true,composed:true,dataTransfer:dt}));
@@ -61,7 +66,10 @@ function dropImages(el,files){
 const model=()=>target()&&/nano\s*banana\s*3\b/i.test(document.body.innerText);
 const group=el=>el.closest('form,[role=form],[data-testid*="composer" i],[data-testid*="prompt-container" i]')||el.parentElement?.parentElement||el.parentElement;
 function previews(el){
- const area=group(el);
+ let area=group(el);
+ for(let p=el.parentElement,i=0;p&&i<7&&p!==document.body;p=p.parentElement,i++){
+  if(p.querySelector?.('button,[role=button]')&&/nano\s*banana\s*3/i.test(p.innerText||'')){area=p;break}
+ }
  return new Set([...area.querySelectorAll('img')].filter(e=>visible(e)&&!e.closest('#walk-note')&&!/avatar|logo|icon/i.test(e.alt||'')&&e.getBoundingClientRect().width>=28).map(e=>e.currentSrc||e.src).filter(Boolean))
 }
 function added(before,el){return [...previews(el)].filter(x=>!before.has(x)).length}
@@ -114,7 +122,7 @@ async function insertPrompt(prompt,previous){
    el.focus();const range=document.createRange();range.selectNodeContents(el);
    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)
   }
-  setText(el,prompt);await wait(600);
+  setText(el,attempt?prompt.replace(/[\r\n]+/g,' '):prompt);await wait(600);
   if(same(value(editor()),prompt))return true
  }
  return false
@@ -132,36 +140,45 @@ async function send(m){
   await setChoice(['auto','1:1','3:4','4:3','2:3','3:2','9:16','16:9','5:4','4:5','21:9'],'16:9');
   await setChoice(['1k','2k','4k','8k'],'2k')
  }
- if(!await insertPrompt(m.prompt,previous)){pendingFiles=files;return note('Prompt nicht eindeutig übernommen. Bitte Eingabe prüfen. Keine Bilder hinzugefügt.')}
- if(!files.length)return note('Prompt eingesetzt. Keine neuen Anhänge angefordert.');
- note('Prompt eingesetzt. Übergebe '+files.length+' Bild(er) …');
- let input;
- for(let j=0;j<12;j++){
-  el=editor();if(!el||!model())return note('Seite gewechselt. Bitte Anhänge prüfen.');
-  input=inputFor(el,files.length);if(input)break;await wait(250)
+ // The prompt and image transfers have separate checks.
+ await insertPrompt(m.prompt,previous);
+ if(!files.length)return note(promptStatus(m.prompt)+'Keine Bilder angefordert.');
+ el=editor();
+ if(!model()||!el)return note('Modell oder Eingabefeld gewechselt. Keine Bilder gesendet.');
+ const initial=previews(el),snapshot=value(el);
+ if((!previous||same(previous,m.prompt))&&(inputFor(el,files.length)?.files.length||initial.size)){
+  if(!window.confirm('WALK · Mögliche Anhänge im Eingabebereich erkannt. Neue Bilder zusätzlich einfügen? Bei vorhandenen Duplikaten bitte abbrechen.'))return note('Bilder unverändert gelassen. '+promptStatus(m.prompt))
  }
- if(!same(value(el),m.prompt))return note('Prompt hat sich geändert. Bilder noch nicht übertragen.');
- pendingFiles=files;
- if(input?.files.length)return note('Uploadfeld bereits belegt. Alte Anhänge prüfen. Keine neuen Dateien hinzugefügt.');
- const before=previews(el);
- if(input&&(!input.multiple&&files.length>1)){
-  submitFiles(input,files.slice(0,1));
-  if(!await check(before,1))return note('Bild 1 übergeben, Vorschau nicht bestätigt. Bitte Anhänge prüfen. Bild 2 noch nicht gesendet.');
-  await wait(500);el=editor();if(!el||!model())return note('Bild 2 noch nicht gesendet. Bitte Modell prüfen.');
-  const next=inputFor(el,1);
-  if(!next||next.files.length||!same(value(el),m.prompt))return note('Bild 1 übergeben. Kein freier Platz für Bild 2 erkannt. Bitte nur Bild 2 ergänzen.');
-  submitFiles(next,files.slice(1))
- }else if(input)submitFiles(input,files);
- else{
-  // Use the focused composer’s normal paste handler. Never dispatch to unrelated fields.
-  el.focus();if(!dropImages(el,files))el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:batch(files),bubbles:true,cancelable:true,composed:true}))
+ const roles=(m.correction?['Original','Markierungen']:m.labels||[]).slice(0,files.length);
+ let delivered=0;
+ for(let i=0;i<files.length;i++){
+  el=editor();if(!model()||!el)return note('Eingabefeld gewechselt. Bitte Anhänge prüfen.');
+  if(value(el)&&!same(value(el),snapshot)&&!contentMatches(value(el),m.prompt))return note('Eingabe zwischenzeitlich geändert. Bitte Anhänge prüfen.');
+  if(added(initial,el)>i)break;
+  const before=previews(el);
+  note('Bild '+(i+1)+' von '+files.length+' · '+(roles[i]||'Bild')+' wird eingefügt …');
+  el.focus();
+  const file=files[i];
+  // Same single-file path as the individual insert button.
+  if(!dropImages(el,[file])){
+   const field=inputFor(el,1);
+   if(field&&!field.files.length)submitFiles(field,[file]);
+   else el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:batch([file]),bubbles:true,cancelable:true,composed:true}))
+  }
+  if(!await check(before,1))break;
+  await wait(550);
+  const updated=editor();
+  if(!updated||!model()||added(initial,updated)!==i+1)break;
+  delivered=i+1
  }
- const count=await check(before,files.length);
- const promptOk=model()&&!!editor()&&await insertPrompt(m.prompt,'');
- if(count===files.length)pendingFiles=[];
- const status=promptOk?'Prompt vorhanden. ':'Prompt nach Bildübergabe prüfen. ';
- const roles=(m.correction?['Original','Markierungen']:m.labels||[]).slice(0,files.length).join(' → ');
- return note(status+(count===files.length?count+' neue Bildvorschau(en) erkannt. ':'Nicht alle Bilder sicher erkannt. Bitte nur fehlende Anhänge ergänzen. ')+roles+'. Reihenfolge, Format und Preis vor dem Start prüfen.')
+ el=editor();if(!el||!model())return note('Modell oder Eingabe prüfen.');
+ if(!value(el))await insertPrompt(m.prompt,'');
+ const observed=added(initial,editor()||el);
+ const ok=observed===files.length&&delivered===files.length;
+ pendingFiles=ok?[]:files.slice(Math.min(observed,delivered));
+ const result=ok?observed+' von '+files.length+' neuen Bildvorschauen erkannt. '+roles.join(' → ')+'. Reihenfolge und Preis prüfen.':
+ 'Bildvorschauen nicht eindeutig bestätigt. Vor dem erneuten Einfügen prüfen, welche Bilder fehlen.';
+ return note(promptStatus(m.prompt)+result)
 }
 chrome.runtime.onMessage.addListener((m,s,reply)=>{if(s.id!==chrome.runtime.id||s.url!==chrome.runtime.getURL('walk.html'))return;
  if(m.kind==='ready'){reply(target());return}
