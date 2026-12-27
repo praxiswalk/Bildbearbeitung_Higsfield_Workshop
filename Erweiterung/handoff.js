@@ -25,7 +25,7 @@ async function setChoice(options,want){
 let pendingFiles=[];
 function note(message){
  let n=document.getElementById('walk-note');if(!n){n=document.createElement('div');n.id='walk-note';n.style.cssText='position:fixed;top:12px;right:14px;max-width:385px;background:#153e47;color:white;padding:16px;border-radius:12px;box-shadow:0 6px 26px #0004;z-index:2147483647;font:15px/1.5 system-ui';document.body.append(n)}
- n.textContent='WALK 2.2.7 · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();if(pendingFiles.length){
+ n.textContent='WALK 2.2.8 · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();if(pendingFiles.length){
  const line=document.createElement('div');line.textContent='Fehlende Bilder kannst du hier ins Promptfeld ziehen.';n.append(line);
  pendingFiles.forEach(f=>{const i=f.name.startsWith('WALK-02-')?1:0;
  const b=document.createElement('span');b.draggable=true;b.textContent='Bild '+(i+1)+' ↗';b.style.cssText='display:inline-block;background:white;color:#153e47;padding:6px;margin:6px;cursor:grab;border-radius:4px';
@@ -135,7 +135,7 @@ async function send(m){
  for(let i=0;i<60;i++){if(!target())return note('Bitte Modell prüfen.');el=editor();if(el&&model())break;await wait(350)}
  if(!el||!model()||controls().some(b=>/^nano banana (pro|2)\b/i.test(label(b))))return note('Nano Banana 3 oder Promptfeld nicht eindeutig erkannt. Keine Übergabe.');
  const files=filesFor(m),previous=value(el);
- if(previous&&!same(previous,m.prompt)&&!window.confirm('WALK · Vorhandenen Prompt ersetzen und '+files.length+' Bild(er) übergeben? Vorhandene Anhänge bleiben bestehen. Bei alten Bildern bitte abbrechen.'))return note('Abgebrochen. Keine Bilder hinzugefügt.');
+
  if(!m.free){
   await setChoice(['auto','1:1','3:4','4:3','2:3','3:2','9:16','16:9','5:4','4:5','21:9'],'16:9');
   await setChoice(['1k','2k','4k','8k'],'2k')
@@ -146,9 +146,22 @@ async function send(m){
  el=editor();
  if(!model()||!el)return note('Modell oder Eingabefeld gewechselt. Keine Bilder gesendet.');
  const initial=previews(el),snapshot=value(el);
- if((!previous||same(previous,m.prompt))&&(inputFor(el,files.length)?.files.length||initial.size)){
-  if(!window.confirm('WALK · Mögliche Anhänge im Eingabebereich erkannt. Neue Bilder zusätzlich einfügen? Bei vorhandenen Duplikaten bitte abbrechen.'))return note('Bilder unverändert gelassen. '+promptStatus(m.prompt))
+ if(inputFor(el,files.length)?.files.length||initial.size){
+  const result=note(promptStatus(m.prompt)+'Mögliche alte Anhänge erkannt. Entferne unerwünschte Bilder und prüfe die Auswahl.');
+  const next=document.createElement('button');next.type='button';next.textContent='Neue Bilder hinzufügen';
+  next.style.cssText='display:block;background:white;color:#153e47;padding:8px;margin-top:8px;border-radius:6px;cursor:pointer';
+  next.onclick=async()=>{
+   next.disabled=true;const current=editor();
+   if(!model()||!current||!same(value(current),snapshot)){note('Eingabe geändert. Übergabe bitte in WALK neu starten.');return}
+   try{await deliver(m,files,previews(current),snapshot)}catch{note('Übergabe unterbrochen. Bitte Bilder prüfen.')}
+  };
+  document.getElementById('walk-note')?.append(next);
+  return result
  }
+ return deliver(m,files,initial,snapshot)
+}
+async function deliver(m,files,initial,snapshot){
+ let el;
  const roles=(m.correction?['Original','Markierungen']:m.labels||[]).slice(0,files.length);
  let delivered=0;
  for(let i=0;i<files.length;i++){
