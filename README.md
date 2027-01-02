@@ -1,8 +1,20 @@
 # WALK · Bildwerkstatt
 
-**2.5.1 · 02.01.2027 · Chrome-Erweiterung**
+**2.6.0 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
+
+## Projekte ab 2.6.0
+
+Beim ersten Start öffnet sich **Trauerworkshop Dortmund**. Die bisherige Bibliothek bleibt als Ausgangsstand erhalten. Nutze das bisherige Browserprofil und lade die vorhandene Erweiterung neu. Beginne auf dem PC mit den vollständigen Vorlagen. Sichere die Bibliothek vor dem Update unter Einstellungen → Sicherung und Papierkorb.
+
+1. Wähle auf allen Geräten denselben privaten OneDrive-Ordner **WALK-Vorlagen**. Bei bestehender Verbindung genügt **Jetzt abgleichen**. Die Erweiterung legt darunter **Musterprojekt** und **Trauerworkshop Dortmund** an. Sie liest beim Einrichten bisherige WALK-Stile-Dateien und das Stilarchiv. Prüfe am ersten PC die Bilder und Standards, bevor du weitere PCs umstellst. Die alten Dateien im Hauptordner bleiben erhalten.
+2. Oben auf den Projektnamen klicken. Beim Wechsel werden Arbeitsbilder und Entwürfe nach Rückfrage geschlossen. Das zuletzt geöffnete Projekt wird pro Browser gemerkt.
+3. **Neues Projekt** mit dem Muster, einzelnen Einträgen oder leer starten. Der Masterprompt kann separat übernommen werden. Änderungen bleiben im jeweiligen Projekt. Unter **Masterprompt bearbeiten** lassen sich die Regeln vergleichen. Die Option „Nur meinen Text verwenden“ übergeht sie.
+4. **Vorlagen verwalten → Vorlagen übertragen** öffnet die Mehrfachauswahl. Kopieren ist voreingestellt. Beim Verschieben entfallen die Einträge im Quellprojekt. Aus dem Musterprojekt kannst du nur kopieren. Vermeide gleichzeitige Bearbeitung desselben Eintrags in mehreren Tabs.
+5. Das Musterprojekt lässt sich über die Projektliste zurücksetzen. Vorher wird eine Sicherung angeboten. Sicherungen enthalten die aktive Bibliothek. Für die Wiederherstellung zuerst das passende Projekt wählen.
+
+Pro Projekt gibt es eine Ausgangsdatei WALK-Projekt.json und eigene WALK-Stile-Dateien pro Browser. Der bestehende OneDrive-Ordnerabgleich bleibt aktiv. Der Browser speichert Arbeitskopien für geöffnete Projekte und die bisherige Bibliothek lokal. Die Ordnerprüfung bestätigt keinen abgeschlossenen Cloud-Upload. Verwende nur neutrale Projektnamen und anonymisierte Vorlagen. Private Daten gehören nicht in dieses Repository.
 
 ## Einmal einrichten
 
@@ -49,6 +61,8 @@ WALK schreibt pro Profil eine kleine Datei WALK-Geraet-…json in den gemeinsame
 Als Arbeit zählen das Bearbeiten von Vorlagen, Speichern von Standards, Importieren, Wiederherstellen der Bibliothek, Kopieren von Prompts über WALK und Anfordern einer Übergabe an Higgsfield. Reines Öffnen und Abgleichen zählen nicht.
 
 ## Versionsstand
+
+- **2.6.0 · 02.01.2027** – Projektwechsel, Musterprojekt, getrennte Standards und Masterprompts, Vorlagenübertragung und Projektordner in OneDrive.
 
 - **2.5.1 · 02.01.2027** – Geräteübersicht mit Namen, Verbindungszeit und letzter Arbeit für mehrere PCs.
 
