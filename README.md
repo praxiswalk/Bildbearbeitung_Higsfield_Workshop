@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.11.0 · 02.01.2027 · Chrome-Erweiterung**
+**2.12.0 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -74,6 +74,12 @@ Unter **Vorlagen verwalten → Importieren** die generator.js aus dem bisherigen
 
 **Ohne Referenzbild** bleibt verfügbar. Wähle **Automatisch** als Folientyp für einen vom Inhalt abhängigen Aufbau. Mit **Ohne Bild als Standard** löst du eine frühere Stilzuordnung für den ausgewählten Folientyp.
 
+## Übergabe in einem neuen Tab
+
+Jeder Auftrag öffnet einen eigenen Nano-Banana-3-Tab. Das gilt auch für Korrekturen und Aufträge ohne Bild. WALK wartet auf den Editor, entfernt eindeutig erkennbare alte Bildanhänge im neuen Eingabebereich und ersetzt den Text vor dem Hochladen. Die alte Auswahl zum Nachfügen entfällt. Während der Übertragung bitte das Eingabefeld ruhen lassen.
+
+Stimmen die Vorschauen nicht oder lässt sich der alte Entwurf nicht sicher leeren, stoppt WALK mit einem Hinweis. Prüfe vor dem Generieren Bilder, Reihenfolge, Text und Preis. Nur einmal senden. Die Erweiterung löscht weder die Galerie noch Browserdaten und startet keine Generierung. Nach Updates die Erweiterung neu laden und die Bildwerkstatt erneut öffnen.
+
 ## Arbeiten
 
 - **Folien-Update** übernimmt dein Original und optional ein Stilbild. Eigene Referenzbilder unter **Vorlagen verwalten** hinzufügen. Mit Windows + H kannst du in Textfelder diktieren.
@@ -105,6 +111,8 @@ WALK schreibt pro Profil eine kleine Datei WALK-Geraet-…json in den gemeinsame
 Als Arbeit zählen das Bearbeiten von Vorlagen, Speichern von Standards, Importieren, Wiederherstellen der Bibliothek, Kopieren von Prompts über WALK und Anfordern einer Übergabe an Higgsfield. Reines Öffnen und Abgleichen zählen nicht.
 
 ## Versionsstand
+
+- **2.12.0 · 02.01.2027** – Neuer Tab mit automatischer Entwurfsprüfung, ohne Nachfüge-Dialog.
 
 - **2.11.0 · 02.01.2027** – Einzelbild oder 2×2-Vergleich, Kreativmodus und Ideenfrage für ChatGPT.
 
