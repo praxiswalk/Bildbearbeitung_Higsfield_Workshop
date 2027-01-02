@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.13.1 · 02.01.2027 · Chrome-Erweiterung**
+**2.14.0 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -17,7 +17,13 @@ Unter **Projektinfos & ChatGPT** legst du Zielgruppe, Lernziele, den exakten Cha
 
 Im **Folien-Update mit Referenzbild** ist „Einzelbild“ voreingestellt. Wähle „Vergleichsmodus · 4 in 1“ für vier Vorschläge auf einem 16:9-Bild. In Higgsfield selbst die Anzahl der Ausgaben auf **1** stellen und den angezeigten Preis prüfen. WALK ändert diese Einstellung nicht. A und B stehen oben, C und D unten. Die Übersicht dient dem Entwurf. Gerade kleine Texte und Zahlen können fehlerhaft sein.
 
-**Kreativmodus** in der Aufgabenleiste verwendet dasselbe Original und dieselbe Stilvorlage. Er erlaubt andere Darstellungsformen. Die Karten sind lokale Vorschläge zum Folientyp, ohne automatische Bildanalyse. „Ideenfrage kopieren“ kopiert eine Textanfrage. Füge sie bei Bedarf in ChatGPT zusammen mit der anonymisierten Originalfolie ein. Den bevorzugten Vorschlag kannst du unter „Was soll sich ändern?“ bei freier Gestaltung ergänzen.
+**Kreativmodus** in der Aufgabenleiste und das gleichnamige Kästchen öffnen dieselbe Arbeitsfläche mit „Überrasche mich“ und „4 in 1“. Das Original und das Stilbild bleiben ausgewählt. WALK pausiert den Zusatzprompt des Stils und die Aufbauanweisung des Folientyps. Projektmaster und eigene Änderungswünsche bleiben aktiv.
+
+- **Sanft** erhält den Aufbau der Originalfolie.
+- **Kreativ** gruppiert die Inhalte neu.
+- **Überrasche mich** fordert szenische oder symbolische Darstellungen ohne Tabellen an.
+
+Die vier Skizzen dienen zur Orientierung. Klicke eine Karte für ein Einzelbild an oder wähle „4 in 1“ für alle Ideen. Für eine Analyse der Originalfolie öffne „Alternativ · Ideen mit ChatGPT entwickeln“. Die Karten sind lokale Vorschläge zum Folientyp, ohne automatische Bildanalyse. „Ideenfrage kopieren“ kopiert eine Textanfrage. Füge sie bei Bedarf in ChatGPT zusammen mit der anonymisierten Originalfolie ein. Den bevorzugten Vorschlag kannst du unter „Was soll sich ändern?“ bei freier Gestaltung ergänzen.
 
 Für die endgültige Folie die gewünschte Karte auswählen und erneut übergeben. Das erzeugt einen Einzelbild-Prompt mit dieser Idee. Es wird kein Bild aus Higgsfield zurückgelesen. Das neue Ergebnis kann abweichen. Vor der Verwendung Zahlen, Zitate und Quellen mit dem Original vergleichen.
 
@@ -120,6 +126,8 @@ WALK schreibt pro Profil eine kleine Datei WALK-Geraet-…json in den gemeinsame
 Als Arbeit zählen das Bearbeiten von Vorlagen, Speichern von Standards, Importieren, Wiederherstellen der Bibliothek, Kopieren von Prompts über WALK und Anfordern einer Übergabe an Higgsfield. Reines Öffnen und Abgleichen zählen nicht.
 
 ## Versionsstand
+
+- **2.14.0 · 02.01.2027** – Kreativmodus mit drei Gestaltungsstufen und vier illustrierten Ideenkarten.
 
 - **2.13.1 · 02.01.2027** – Das Häkchen „Kreativmodus“ öffnet die vier Vorschläge und die ChatGPT-Optionen im Einzelbild und im Vergleichsmodus.
 
