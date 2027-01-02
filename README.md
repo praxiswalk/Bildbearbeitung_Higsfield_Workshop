@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.8.0 · 02.01.2027 · Chrome-Erweiterung**
+**2.9.0 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -15,6 +15,14 @@ Unter **Vorlagen verwalten** filtert die Liste nach Folientyp. Bereits vorhanden
 - **Leer beginnen** startet ohne Bild. Über **Neuer Folientyp** kannst du ein Aufbaumuster ansehen und die Anleitung anpassen. „Gleich eine Stilvorlage dazu erstellen“ ist vorausgewählt. Nach dem Anlegen des Typs speicherst du den bearbeiteten Stil im Editor. Ohne das Häkchen wird der Typ allein angelegt.
 
 ## Vorlagen verwalten
+
+Oben rechts gibt es drei Reiter.
+
+- **Stilvorlage + Folientyp** öffnet sich zuerst. Hier kannst du einen Stil zuordnen, den Standard setzen oder über den Stift den Typ bearbeiten.
+- **Nur Stilvorlage** zeigt Bild, Name und Prompt. Neue Stile und Kopien bleiben ohne feste Zuordnung. Beim Bearbeiten des Originals bleibt seine Zuordnung erhalten.
+- **Nur Folientyp** zeigt alle Typen mit der Zahl passender Stile. Wähle links einen Eintrag, ändere Name und Aufbau und speichere. Über **Neuer Folientyp** kannst du auch ohne Bild starten.
+
+**Folientyp löschen** verschiebt nur den Typ in den lokalen Papierkorb des Projekts. Bilder und Stilprompts bleiben unter „Alle Folientypen“ verfügbar. Über **Papierkorb → Wiederherstellen** lässt sich der Typ samt bestehenden Verknüpfungen zurückholen, solange der Papierkorb noch nicht geleert wurde.
 
 Wähle eine Vorschau in der Liste oder klicke auf **Neue Stilvorlage**. Du kannst ein Bild auswählen, ablegen oder mit Strg + V einfügen. Name, Folientyp und der zusätzliche Prompt lassen sich direkt bearbeiten. Der Stift neben dem Folientyp öffnet dessen Aufbau. Änderungen am Folientyp gelten für alle zugehörigen Folien im Projekt.
 
@@ -82,6 +90,8 @@ WALK schreibt pro Profil eine kleine Datei WALK-Geraet-…json in den gemeinsame
 Als Arbeit zählen das Bearbeiten von Vorlagen, Speichern von Standards, Importieren, Wiederherstellen der Bibliothek, Kopieren von Prompts über WALK und Anfordern einer Übergabe an Higgsfield. Reines Öffnen und Abgleichen zählen nicht.
 
 ## Versionsstand
+
+- **2.9.0 · 02.01.2027** – Drei Reiter, eigene Folientypliste und direktes Löschen eines Typs unter Erhalt der Stile.
 
 - **2.8.0 · 02.01.2027** – Mehrere Stile pro Folientyp, Kopiermodus, Typfilter, Layoutmuster und editierbare Anleitungen.
 
