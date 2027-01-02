@@ -127,10 +127,10 @@ for(const [key,entry] of Object.entries(walkStarts)){
 const state={defaults:{},base:'Ruhiger mehrlagiger Papierschnitt, matte Fasern, kurze Schatten. Terrakotta #CC6534, Goldorange #EBA43C, Türkis #94CACA, Petrol #17646A und Creme #FFF1D3. Herbstlaub nur am Rand, schlichte erwachsene Gesichter und ausdrucksstarke Gesten. Keine erfundenen Logos.'};
 function canSend(){return !!globalThis.chrome?.runtime?.id && !!chrome.tabs?.sendMessage}
 
-// WALK-WORKSPACE-2.7.0
+// WALK-WORKSPACE-2.8.0
 ;(()=>{
-const VERSION='2.7.0',release='2027-01-02';
-const root=document.createElement('div');root.id='walk21';root.innerHTML="<style>\nbody.w21open> :not(#walk21):not(script):not(style){display:none!important}\n#walk21[hidden],#walk21 [hidden],#w21back[hidden]{display:none!important}\n#walk21{background:#f3f6f5;color:#193e4d;font:16px/1.45 system-ui;min-height:100vh;max-width:none;padding-bottom:16px}\n#walk21 *{box-sizing:border-box}\n#walk21 .bar,#w21back{background:#193e4d;color:white;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}\n#walk21 .flex{display:flex;align-items:center;gap:7px;flex-wrap:wrap}\n#walk21 .bar b{margin-right:auto;font-size:19px}\n#walk21 .desk{display:grid;grid-template-columns:205px minmax(290px, .88fr) minmax(350px,1.3fr);gap:14px;max-width:1700px;margin:12px auto;padding:0 12px;align-items:start}\n#walk21 .side,#walk21 .panel{border-radius:13px;background:white;padding:14px;min-width:0}\n#walk21 .side,#walk21 .preview{position:sticky;top:8px}\n#walk21 h2{color:#193e4d;margin:0 0 12px;font-size:21px}\n#walk21 button,#w21back button,#walk21 a{display:inline-block;background:#e5f1ee;color:#114d50;border:0;border-radius:8px;padding:10px 12px;margin:2px 0;font:600 15px/1.32 system-ui;cursor:pointer;width:auto;text-decoration:none}\n#walk21 button:hover,#walk21 button:focus-visible,#walk21 a:hover{outline:2px solid #d67437;filter:none}\n#walk21 .side button{width:100%;text-align:left;padding:13px 10px}\n#walk21 button.sel,#walk21 .primary{background:#10655d;color:white}\n#walk21 button:disabled{opacity:.55;cursor:default}\n#walk21 .danger{background:#fce5d8;color:#8e3219}\n#walk21 input,#walk21 select,#walk21 textarea{background:#fff;color:#173b46;font:16px/1.4 system-ui;width:100%;padding:8px;border:1px solid #91adac;border-radius:7px;resize:vertical;min-width:0}\n#walk21 input[type=checkbox]{width:auto}\n#walk21 label,#walk21 summary{font-weight:650;display:block;margin:8px 0 4px}\n#walk21 summary{cursor:pointer;display:list-item}\n#walk21 small{font-size:14px;display:block;color:#48636a}\n#walk21 details{padding:5px 8px;margin:8px 0;border:1px solid #c9ddda;border-radius:8px}\n#walk21 .drop{border:2px dashed #51968e;background:#edf8f4;color:#12534e;width:100%;padding:17px}\n#walk21 .glass{background:#eef1ee;border-radius:8px;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;margin:10px 0}\n#walk21 .glass img{width:100%;height:100%;max-height:46vh;object-fit:contain}\n#walk21 .glass>div{max-width:100%;overflow:hidden}\n#walk21 .glass canvas{width:100%;display:block}\n#walk21 button.styleThumb{display:grid;grid-template-columns:min(32%,136px) minmax(0,1fr);align-items:center;text-align:left;width:100%;max-width:100%;min-width:0;gap:12px;padding:7px;overflow:hidden}#walk21 .styleThumb img{display:block;width:100%;max-width:100%;min-width:0;height:72px;object-fit:contain}#walk21 .styleThumb span{min-width:0;overflow-wrap:anywhere}#walk21 .hint.saved{background:#e2f5e9;border-color:#20744d;color:#135534;font-weight:600}#walk21 .hint{padding:9px 12px;border-left:4px solid #c76231;background:#fff2db;color:#60300f;margin:8px 0;overflow-wrap:anywhere}\n#walk21 .tasks{max-height:170px;overflow:auto}\n#walk21 .task{display:flex;gap:5px;align-items:center;padding:5px;border-bottom:1px solid #d8e6e2}\n#walk21 .task span{flex:1;overflow-wrap:anywhere}\n#walk21 .task button{font-size:14px;padding:6px}\n#walk21 dialog{width:min(650px,95vw);max-height:88vh;overflow:auto;padding:20px;border:0;border-radius:16px;color:#193e4d}\n#walk21 select{color-scheme:light;max-width:100%;text-overflow:ellipsis}#walk21 select option{background:white;color:#173b46}#walk21 select+input{margin-top:5px}#walk21 dialog textarea[readonly]{line-height:1.55;resize:vertical}#walk21 dialog::backdrop{background:#142f3da8}\n#walk21 .whelp{position:fixed;z-index:2147483600;background:#153b48;color:white;border-radius:10px;font:500 24px/1.32 system-ui;padding:13px 17px;width:min(460px,92vw);pointer-events:none;box-shadow:0 6px 25px #0003}\n@media(max-width:980px){#walk21 .desk{grid-template-columns:repeat(2,minmax(0,1fr))}#walk21 .side{grid-column:1/-1;position:static}#walk21 .side button{width:auto}#walk21 .side small{display:none}}\n@media(max-width:690px){#walk21 .desk{display:block}#walk21 .panel{margin-top:10px}#walk21 .preview{position:static}}\n#walk21 dialog{width:min(720px,95vw);padding:clamp(14px,3vw,28px)}\n#walk21 .cloudCard{padding:16px;background:#e6f5f0;border:1px solid #b9ded5;border-radius:14px;overflow-wrap:anywhere;margin:12px 0}\n#walk21 .cloudCard h3{margin:0}#walk21 .cloudCard button:not(.primary){background:white}\n#walk21 #w21_sharedInfo{flex:1 1 190px;font-weight:600}\n#walk21 .wide{display:block;width:100%;text-align:left;padding:14px}\n#walk21 .steps,#walk21 .deviceNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;overflow-wrap:anywhere}\n#walk21 .steps{margin:20px 0 0}#walk21 .steps button{padding:10px 4px;white-space:normal;overflow-wrap:anywhere}\n#walk21 .deviceNames{grid-template-columns:26% 48% 26%;gap:0;color:#14585b;margin-bottom:22px}\n#walk21 .devices svg{display:block;width:100%;margin-top:12px}\n#walk21 .explain{border-radius:100%;width:42px;font-size:20px}\n#walk21 .helpText{border-left:4px solid #187569;padding:8px 12px;background:white;font-size:18px}\n#walk21 dialog button{margin:3px}#walk21 dialog details{margin-top:10px}\n#walk21 .whelp{overflow-wrap:anywhere;font-size:clamp(18px,2vw,24px)}\n#walk21 #w21_libraryStatus:not([hidden])~#w21_stylepanel #w21_stylenote{display:none}\n#walk21 #w21_projects{background:#ffdf99;max-width:min(400px,90vw);overflow-wrap:anywhere}\n#walk21 dialog .wide{margin:8px 0;overflow-wrap:anywhere}#walk21 dialog h3,#walk21 button{overflow-wrap:anywhere}#walk21 dialog label{display:block;margin:10px 0}#walk21 dialog input[type=checkbox]{width:19px;height:19px;vertical-align:middle}\n#walk21.library .desk{grid-template-columns:205px minmax(0,1fr)}\n#walk21.library .desk>.panel{display:none}\n#walk21 #w21_lib{min-width:0}\n#walk21 .catalogTop{margin:0 0 12px}\n#walk21 .catalogTop h2{margin:0 auto 0 0;font-size:26px}\n#walk21 .catalogBody{display:grid;grid-template-columns:minmax(255px, .85fr) minmax(0,1.7fr);gap:14px}\n#walk21 .shelf{display:flex;flex-direction:column;gap:8px;align-self:start}\n#walk21 .shelf h2{margin:0}\n#walk21 #w21_gallery{max-height:clamp(280px,58vh,700px);overflow:auto;scrollbar-gutter:stable}\n#walk21 .tile{display:grid;align-items:center;gap:12px;grid-template-columns:38% minmax(0,1fr) 18px;text-align:left;width:100%;padding:8px;background:white;border:1px solid #d5e0dc;overflow-wrap:anywhere;margin:4px 0}\n#walk21 .tile[aria-pressed=true],#walk21 .tile:hover{background:#e5f4ef;border-color:#10665f;box-shadow:inset 0 0 0 1px #10665f}\n#walk21 .tile img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f4f3ef;border-radius:6px}\n#walk21 .imageRow{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:14px}\n#walk21 .imageRow button{width:100%;margin-bottom:6px}\n#walk21 #w21_largeRef{padding:0;display:grid;place-items:center;min-height:120px;height:clamp(150px,28vh,330px);overflow:hidden;background:#eff4f1}\n#walk21 #w21_largeRef img{width:100%;height:100%;min-height:0;object-fit:contain}\n#walk21 .studioFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n#walk21 #w21_assigned{min-width:0;flex:1}\n#walk21 .studioFields>div,#walk21 #w21_statusSlot{min-width:0}\n#walk21 .studioActions{margin:14px 0 0}\n#walk21 #w21_mirror,#walk21 #w21_standard{width:18px;height:18px;vertical-align:middle;accent-color:#10665f}\n#walk21 .catalogFoot{justify-content:space-between;margin-top:8px}\n#walk21 #w21_libraryStatus{padding:4px 10px;margin:0;font-size:14px}\n#walk21 .studio input,#walk21 .studio textarea{font-size:16px}\n@media(max-width:1120px){#walk21.library .desk{grid-template-columns:minmax(0,1fr)}#walk21.library .side{position:static}#walk21.library .side button{width:auto}#walk21.library .side small,#walk21.library .side hr{display:none}}\n@media(max-width:760px){#walk21 .catalogBody,#walk21 .studioFields,#walk21 .imageRow{grid-template-columns:minmax(0,1fr)}#walk21 #w21_gallery{display:flex;max-height:175px;gap:8px}#walk21 .tile{min-width:180px;display:flex;flex-direction:column;gap:3px}#walk21 .tile img{height:80px}#walk21 .imageRow button{width:auto}}\n</style>\n<div class=\"bar\"><b>WALK　 /　 Bildwerkstatt</b><button id=\"projects\">Projekte ▾</button><button id=\"cloud\">☁ OneDrive</button><button id=\"info\">? Hilfe</button><button id=\"settings\">⚙ Einstellungen</button></div>\n<div class=\"desk\">\n<div class=\"side\"><small>DEINE AUFGABEN</small><button data-nav=\"slide\">▣　Folien-Update mit Referenzbild</button><button data-nav=\"text\">▤　Text oder Tabelle als Bild</button><button data-nav=\"new\">✧　Neues Bild</button><button data-nav=\"correct\">✎　Bild korrigieren</button><button data-nav=\"lib\">▦　Vorlagen verwalten</button><hr><button data-nav=\"unify\">▧　Folie vereinheitlichen</button><button id=\"master\">☷　Masterprompt</button><small>Zum Diktieren ins Textfeld klicken und Windows + H drücken.</small></div>\n<section id=\"lib\" hidden>\n<header class=\"catalogTop flex\"><h2>Vorlagen verwalten</h2><button id=\"add\" class=\"primary\">＋ Neue Stilvorlage</button><button id=\"newKind\">＋ Neuer Folientyp</button></header>\n<div class=\"catalogBody\">\n<div class=\"panel shelf\"><h2>Stilvorlagen</h2>\n<input type=\"search\" id=\"findStyle\" aria-label=\"Stilvorlagen suchen\" placeholder=\"Vorlage suchen\">\n<div id=\"gallery\"></div>\n<div class=\"flex\"><button id=\"bring\">Importieren</button><button id=\"trash\">Papierkorb</button></div></div>\n<div class=\"panel studio\">\n<h2 id=\"editorTitle\">Stilvorlage bearbeiten</h2>\n<div class=\"imageRow\"><button id=\"largeRef\" aria-label=\"Stilbild vergrößern\"></button>\n<div><button id=\"replace\">Bild ersetzen</button><button id=\"pasteRef\">Bild einfügen</button><small>Strg + V oder Bild hier ablegen</small></div></div>\n<input hidden type=\"file\" id=\"upload\" accept=\"image/png,image/jpeg,image/webp\">\n<div class=\"studioFields\">\n<div><label for=\"renameStyle\">Name der Vorlage</label><input id=\"renameStyle\" placeholder=\"Name eingeben\"></div>\n<div><label for=\"assigned\">Folientyp</label><div class=\"flex\"><select id=\"assigned\"></select><button id=\"editKind\" aria-label=\"Folientyp bearbeiten\">✎</button></div></div></div>\n<label for=\"stylePrompt\">Prompt für diese Vorlage</label>\n<textarea id=\"stylePrompt\" rows=\"3\" placeholder=\"Was soll bei diesem Stil immer berücksichtigt werden?\"></textarea>\n<small>Ergänzt den Masterprompt dieses Projekts.</small>\n<label><input type=\"checkbox\" id=\"standard\"> <span id=\"stdText\"></span></label>\n<label id=\"mirrorLine\"><input type=\"checkbox\" id=\"mirror\"> Auch im Musterprojekt speichern</label><div class=\"flex studioActions\"><button id=\"saveRef\" class=\"primary\">Speichern</button><button id=\"copyRef\">Als Kopie speichern</button><button id=\"projectTransfer\">Übertragen</button><button id=\"delstyle\" class=\"danger\">In den Papierkorb</button></div>\n<div id=\"libraryFeedback\" role=\"status\"></div>\n</div></div>\n<div class=\"flex catalogFoot\"><button id=\"projectMaster\">Masterprompt bearbeiten</button><div id=\"statusSlot\"></div></div>\n</section><div class=\"panel\">\n<h2 id=\"heading\"></h2>\n<div id=\"unifyHelp\" hidden><p>Füge eine fertige Folie ein. WALK verwendet nur diese Folie und den aktuellen Masterprompt.</p><div class=\"hint\"><b>Gestaltung anpassen</b><br>16:9 · Hintergrund · Schriftart und Größe · Titelband<br><br><b>Beibehalten</b><br>Wortlaut, Bilder und Anordnung</div><p>Prüfe das Ergebnis in Higgsfield vor dem Speichern. Danach kannst du hier die nächste Folie einfügen.</p></div><div id=\"source\"><button class=\"drop\" id=\"filePick\">Original hier ablegen<br>Strg + V oder Bild auswählen</button><input id=\"picFile\" type=\"file\" accept=\"image/png,image/jpeg,image/webp\" hidden><div class=\"flex\"><small id=\"fileName\"></small><button id=\"clear\" hidden>Entfernen</button></div></div>\n<div id=\"textblock\"><label for=\"content\">Text oder Tabelle</label><textarea rows=\"6\" id=\"content\" placeholder=\"Inhalte einfügen. Tabellenspalten mit Tabulator oder | trennen.\"></textarea></div>\n<div id=\"free\"><label for=\"idea\">Deine Bildidee</label><textarea id=\"idea\" rows=\"4\" placeholder=\"Ein paar Wörter reichen. Alle weiteren Felder sind freiwillig.\"></textarea>\n<label><input type=\"checkbox\" id=\"only\"> Nur meinen Text verwenden</label><div id=\"suggestions\"><small>Wähle einen Vorschlag oder „Eigener Text …“. Alle Angaben sind freiwillig.</small><div id=\"choices\"></div></div></div>\n<div class=\"cloudCard flex\" id=\"libraryStatus\" hidden><span id=\"sharedInfo\" role=\"status\"></span><button id=\"sharedAction\">OneDrive einrichten</button></div><div id=\"stylepanel\"><label for=\"type\">Folientyp</label><select id=\"type\"></select><label for=\"style\">Stilvorlage</label><select id=\"style\"></select><button id=\"thumb\" class=\"styleThumb\" hidden><img id=\"mini\" width=\"128\" height=\"72\" alt=\"\"><span id=\"miniLabel\"></span></button><small id=\"stylenote\"></small><button id=\"manage\">+ Stilbild oder Folientyp hinzufügen</button></div>\n<div id=\"editor\">\n<label for=\"wish\">Was soll sich ändern?</label><textarea id=\"wish\" rows=\"2\" placeholder=\"Eine Änderung pro Zeile, z. B. Überschrift dunkelrot\"></textarea><button id=\"take\">Zur Liste hinzufügen</button>\n<details id=\"more\"><summary>Erweiterte Einstellungen</summary><label for=\"output\">Text im Ergebnis</label><select id=\"output\"><option>Wortlaut behalten</option><option>Knapp zusammenfassen</option><option>Ohne Schrift</option></select><label for=\"layout\">Aufbau</label><select id=\"layout\"><option>Gewählter Folientyp</option><option>Nur Farben und Material</option><option>Neue Bildidee entwickeln</option></select></details>\n</div></div>\n<div class=\"panel preview\">\n<div class=\"flex\"><button data-view=\"orig\">Original</button><button data-view=\"ref\">Stilvorlage</button><button data-view=\"sketch\">Schematische Vorschau</button></div>\n<div id=\"glass\" class=\"glass\"></div><small id=\"caption\"></small>\n<div id=\"review\"><label id=\"count\"></label><div id=\"tasks\" class=\"tasks\"></div><div class=\"hint\" id=\"summary\"></div>\n<label><input type=\"checkbox\" id=\"cleanPrompt\" checked> Alten Prompt in Higgsfield vor dem Einfügen leeren</label><div class=\"flex\"><button class=\"primary\" id=\"send\">An Higgsfield übergeben ↗</button><button id=\"copy\">Prompt kopieren</button></div>\n<details><summary>Prompt prüfen und bearbeiten</summary><textarea id=\"result\" aria-label=\"Endgültiger Prompt\" rows=\"10\"></textarea><div class=\"flex\"><button id=\"rebuild\">Neu aus Eingaben erstellen</button><button id=\"retain\" hidden>Meinen Text behalten</button><button id=\"emptyPrompt\">Prompt leeren</button></div><p>Dieser Text wird kopiert oder gesendet. Der Masterprompt bleibt gespeichert.</p><a href=\"https://higgsfield.ai/ai/image?model=nano-banana-3\" target=\"_blank\" rel=\"noopener\">Nano Banana 3 öffnen ↗</a><div id=\"images\"></div></details></div>\n<div role=\"status\" id=\"notice\"></div></div></div>\n<dialog id=\"dialog\"><button id=\"close\" style=\"float:right\">Schließen</button><h2 id=\"title\"></h2><div id=\"inner\"></div><p role=\"status\" id=\"feedback\"></p></dialog>\n<div id=\"tooltip\" class=\"whelp\" hidden role=\"tooltip\"></div>".replace(/\b(id|for)="([^"]+)"/g,'$1="w21_$2"');document.body.prepend(root);
+const VERSION='2.8.0',release='2027-01-02';
+const root=document.createElement('div');root.id='walk21';root.innerHTML="<style>\nbody.w21open> :not(#walk21):not(script):not(style){display:none!important}\n#walk21[hidden],#walk21 [hidden],#w21back[hidden]{display:none!important}\n#walk21{background:#f3f6f5;color:#193e4d;font:16px/1.45 system-ui;min-height:100vh;max-width:none;padding-bottom:16px}\n#walk21 *{box-sizing:border-box}\n#walk21 .bar,#w21back{background:#193e4d;color:white;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}\n#walk21 .flex{display:flex;align-items:center;gap:7px;flex-wrap:wrap}\n#walk21 .bar b{margin-right:auto;font-size:19px}\n#walk21 .desk{display:grid;grid-template-columns:205px minmax(290px, .88fr) minmax(350px,1.3fr);gap:14px;max-width:1700px;margin:12px auto;padding:0 12px;align-items:start}\n#walk21 .side,#walk21 .panel{border-radius:13px;background:white;padding:14px;min-width:0}\n#walk21 .side,#walk21 .preview{position:sticky;top:8px}\n#walk21 h2{color:#193e4d;margin:0 0 12px;font-size:21px}\n#walk21 button,#w21back button,#walk21 a{display:inline-block;background:#e5f1ee;color:#114d50;border:0;border-radius:8px;padding:10px 12px;margin:2px 0;font:600 15px/1.32 system-ui;cursor:pointer;width:auto;text-decoration:none}\n#walk21 button:hover,#walk21 button:focus-visible,#walk21 a:hover{outline:2px solid #d67437;filter:none}\n#walk21 .side button{width:100%;text-align:left;padding:13px 10px}\n#walk21 button.sel,#walk21 .primary{background:#10655d;color:white}\n#walk21 button:disabled{opacity:.55;cursor:default}\n#walk21 .danger{background:#fce5d8;color:#8e3219}\n#walk21 input,#walk21 select,#walk21 textarea{background:#fff;color:#173b46;font:16px/1.4 system-ui;width:100%;padding:8px;border:1px solid #91adac;border-radius:7px;resize:vertical;min-width:0}\n#walk21 input[type=checkbox]{width:auto}\n#walk21 label,#walk21 summary{font-weight:650;display:block;margin:8px 0 4px}\n#walk21 summary{cursor:pointer;display:list-item}\n#walk21 small{font-size:14px;display:block;color:#48636a}\n#walk21 details{padding:5px 8px;margin:8px 0;border:1px solid #c9ddda;border-radius:8px}\n#walk21 .drop{border:2px dashed #51968e;background:#edf8f4;color:#12534e;width:100%;padding:17px}\n#walk21 .glass{background:#eef1ee;border-radius:8px;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;margin:10px 0}\n#walk21 .glass img{width:100%;height:100%;max-height:46vh;object-fit:contain}\n#walk21 .glass>div{max-width:100%;overflow:hidden}\n#walk21 .glass canvas{width:100%;display:block}\n#walk21 button.styleThumb{display:grid;grid-template-columns:min(32%,136px) minmax(0,1fr);align-items:center;text-align:left;width:100%;max-width:100%;min-width:0;gap:12px;padding:7px;overflow:hidden}#walk21 .styleThumb img{display:block;width:100%;max-width:100%;min-width:0;height:72px;object-fit:contain}#walk21 .styleThumb span{min-width:0;overflow-wrap:anywhere}#walk21 .hint.saved{background:#e2f5e9;border-color:#20744d;color:#135534;font-weight:600}#walk21 .hint{padding:9px 12px;border-left:4px solid #c76231;background:#fff2db;color:#60300f;margin:8px 0;overflow-wrap:anywhere}\n#walk21 .tasks{max-height:170px;overflow:auto}\n#walk21 .task{display:flex;gap:5px;align-items:center;padding:5px;border-bottom:1px solid #d8e6e2}\n#walk21 .task span{flex:1;overflow-wrap:anywhere}\n#walk21 .task button{font-size:14px;padding:6px}\n#walk21 dialog{width:min(650px,95vw);max-height:88vh;overflow:auto;padding:20px;border:0;border-radius:16px;color:#193e4d}\n#walk21 select{color-scheme:light;max-width:100%;text-overflow:ellipsis}#walk21 select option{background:white;color:#173b46}#walk21 select+input{margin-top:5px}#walk21 dialog textarea[readonly]{line-height:1.55;resize:vertical}#walk21 dialog::backdrop{background:#142f3da8}\n#walk21 .whelp{position:fixed;z-index:2147483600;background:#153b48;color:white;border-radius:10px;font:500 24px/1.32 system-ui;padding:13px 17px;width:min(460px,92vw);pointer-events:none;box-shadow:0 6px 25px #0003}\n@media(max-width:980px){#walk21 .desk{grid-template-columns:repeat(2,minmax(0,1fr))}#walk21 .side{grid-column:1/-1;position:static}#walk21 .side button{width:auto}#walk21 .side small{display:none}}\n@media(max-width:690px){#walk21 .desk{display:block}#walk21 .panel{margin-top:10px}#walk21 .preview{position:static}}\n#walk21 dialog{width:min(720px,95vw);padding:clamp(14px,3vw,28px)}\n#walk21 .cloudCard{padding:16px;background:#e6f5f0;border:1px solid #b9ded5;border-radius:14px;overflow-wrap:anywhere;margin:12px 0}\n#walk21 .cloudCard h3{margin:0}#walk21 .cloudCard button:not(.primary){background:white}\n#walk21 #w21_sharedInfo{flex:1 1 190px;font-weight:600}\n#walk21 .wide{display:block;width:100%;text-align:left;padding:14px}\n#walk21 .steps,#walk21 .deviceNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;overflow-wrap:anywhere}\n#walk21 .steps{margin:20px 0 0}#walk21 .steps button{padding:10px 4px;white-space:normal;overflow-wrap:anywhere}\n#walk21 .deviceNames{grid-template-columns:26% 48% 26%;gap:0;color:#14585b;margin-bottom:22px}\n#walk21 .devices svg{display:block;width:100%;margin-top:12px}\n#walk21 .explain{border-radius:100%;width:42px;font-size:20px}\n#walk21 .helpText{border-left:4px solid #187569;padding:8px 12px;background:white;font-size:18px}\n#walk21 dialog button{margin:3px}#walk21 dialog details{margin-top:10px}\n#walk21 .whelp{overflow-wrap:anywhere;font-size:clamp(18px,2vw,24px)}\n#walk21 #w21_libraryStatus:not([hidden])~#w21_stylepanel #w21_stylenote{display:none}\n#walk21 #w21_projects{background:#ffdf99;max-width:min(400px,90vw);overflow-wrap:anywhere}\n#walk21 dialog .wide{margin:8px 0;overflow-wrap:anywhere}#walk21 dialog h3,#walk21 button{overflow-wrap:anywhere}#walk21 dialog label{display:block;margin:10px 0}#walk21 dialog input[type=checkbox]{width:19px;height:19px;vertical-align:middle}\n#walk21.library .desk{grid-template-columns:205px minmax(0,1fr)}\n#walk21.library .desk>.panel{display:none}\n#walk21 #w21_lib{min-width:0}\n#walk21 .catalogTop{margin:0 0 12px}\n#walk21 .catalogTop h2{margin:0 auto 0 0;font-size:26px}\n#walk21 .catalogBody{display:grid;grid-template-columns:minmax(255px, .85fr) minmax(0,1.7fr);gap:14px}\n#walk21 .shelf{display:flex;flex-direction:column;gap:8px;align-self:start}\n#walk21 .shelf h2{margin:0}\n#walk21 #w21_gallery{max-height:clamp(280px,58vh,700px);overflow:auto;scrollbar-gutter:stable}\n#walk21 .tile{display:grid;align-items:center;gap:12px;grid-template-columns:38% minmax(0,1fr) 18px;text-align:left;width:100%;padding:8px;background:white;border:1px solid #d5e0dc;overflow-wrap:anywhere;margin:4px 0}\n#walk21 .tile[aria-pressed=true],#walk21 .tile:hover{background:#e5f4ef;border-color:#10665f;box-shadow:inset 0 0 0 1px #10665f}\n#walk21 .tile img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f4f3ef;border-radius:6px}\n#walk21 .imageRow{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:14px}\n#walk21 .imageRow button{width:100%;margin-bottom:6px}\n#walk21 #w21_largeRef{padding:0;display:grid;place-items:center;min-height:120px;height:clamp(150px,28vh,330px);overflow:hidden;background:#eff4f1}\n#walk21 #w21_largeRef img{width:100%;height:100%;min-height:0;object-fit:contain}\n#walk21 .studioFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n#walk21 #w21_assigned{min-width:0;flex:1}\n#walk21 .studioFields>div,#walk21 #w21_statusSlot{min-width:0}\n#walk21 .studioActions{margin:14px 0 0}\n#walk21 #w21_mirror,#walk21 #w21_standard{width:18px;height:18px;vertical-align:middle;accent-color:#10665f}\n#walk21 .catalogFoot{justify-content:space-between;margin-top:8px}\n#walk21 #w21_libraryStatus{padding:4px 10px;margin:0;font-size:14px}\n#walk21 .studio input,#walk21 .studio textarea{font-size:16px}\n@media(max-width:1120px){#walk21.library .desk{grid-template-columns:minmax(0,1fr)}#walk21.library .side{position:static}#walk21.library .side button{width:auto}#walk21.library .side small,#walk21.library .side hr{display:none}}\n@media(max-width:760px){#walk21 .catalogBody,#walk21 .studioFields,#walk21 .imageRow{grid-template-columns:minmax(0,1fr)}#walk21 #w21_gallery{display:flex;max-height:175px;gap:8px}#walk21 .tile{min-width:180px;display:flex;flex-direction:column;gap:3px}#walk21 .tile img{height:80px}#walk21 .imageRow button{width:auto}}\n#walk21 #w21_matches{display:flex;gap:8px;overflow-x:auto;padding:6px 0}\n#walk21 #w21_matches button{flex:0 0 126px;display:grid;align-content:start;gap:5px;font-size:14px;padding:6px;background:#f4f8f6;border:2px solid transparent}\n#walk21 #w21_matches button[aria-pressed=true]{border-color:#10665f;background:#d8eee7}\n#walk21 #w21_matches img{width:100%;height:64px;object-fit:contain}\n#walk21 .kindExample{display:block;width:min(100%,410px);margin:10px auto;border-radius:10px}\n#walk21 #w21_modeHint{display:block;margin:6px 0 12px}\n#walk21 #w21_refMode{font-weight:bold;background:#e6f4f0;color:#14585b}\n#walk21 .tile small{font-weight:400;display:block}\n#walk21 #w21_gallery{max-height:51vh}\n</style>\n<div class=\"bar\"><b>WALK　 /　 Bildwerkstatt</b><button id=\"projects\">Projekte ▾</button><button id=\"cloud\">☁ OneDrive</button><button id=\"info\">? Hilfe</button><button id=\"settings\">⚙ Einstellungen</button></div>\n<div class=\"desk\">\n<div class=\"side\"><small>DEINE AUFGABEN</small><button data-nav=\"slide\">▣　Folien-Update mit Referenzbild</button><button data-nav=\"text\">▤　Text oder Tabelle als Bild</button><button data-nav=\"new\">✧　Neues Bild</button><button data-nav=\"correct\">✎　Bild korrigieren</button><button data-nav=\"lib\">▦　Vorlagen verwalten</button><hr><button data-nav=\"unify\">▧　Folie vereinheitlichen</button><button id=\"master\">☷　Masterprompt</button><small>Zum Diktieren ins Textfeld klicken und Windows + H drücken.</small></div>\n<section id=\"lib\" hidden>\n<header class=\"catalogTop flex\"><h2>Vorlagen verwalten</h2><button id=\"add\" class=\"primary\">＋ Neue Stilvorlage</button><button id=\"newKind\">＋ Neuer Folientyp</button></header>\n<div class=\"catalogBody\">\n<div class=\"panel shelf\"><h2>Stilvorlagen</h2>\n<select id=\"filterKind\" aria-label=\"Stile nach Folientyp filtern\"></select><input type=\"search\" id=\"findStyle\" aria-label=\"Stilvorlagen suchen\" placeholder=\"Vorlage suchen\">\n<div id=\"gallery\"></div>\n<div class=\"flex\"><button id=\"bring\">Importieren</button><button id=\"trash\">Papierkorb</button></div></div>\n<div class=\"panel studio\">\n<h2 id=\"editorTitle\">Stilvorlage bearbeiten</h2>\n<select id=\"refMode\" aria-label=\"Bearbeitungsart\"><option value=\"variant\">Kopieren und bearbeiten</option><option value=\"edit\">Original bearbeiten</option><option value=\"new\">Leer beginnen</option></select><small id=\"modeHint\"></small><div class=\"imageRow\"><button id=\"largeRef\" aria-label=\"Stilbild vergrößern\"></button>\n<div><button id=\"replace\">Bild ersetzen</button><button id=\"pasteRef\">Bild einfügen</button><small>Strg + V oder Bild hier ablegen</small></div></div>\n<input hidden type=\"file\" id=\"upload\" accept=\"image/png,image/jpeg,image/webp\">\n<div class=\"studioFields\">\n<div><label for=\"renameStyle\">Name der Vorlage</label><input id=\"renameStyle\" placeholder=\"Name eingeben\"></div>\n<div><label for=\"assigned\">Folientyp</label><div class=\"flex\"><select id=\"assigned\"></select><button id=\"editKind\" aria-label=\"Folientyp bearbeiten\">✎</button></div></div></div>\n<label for=\"stylePrompt\">Prompt für diese Vorlage</label>\n<textarea id=\"stylePrompt\" rows=\"3\" placeholder=\"Was soll bei diesem Stil immer berücksichtigt werden?\"></textarea>\n<small>Ergänzt den Masterprompt dieses Projekts.</small>\n<label><input type=\"checkbox\" id=\"standard\"> <span id=\"stdText\"></span></label>\n<label id=\"mirrorLine\"><input type=\"checkbox\" id=\"mirror\"> Auch im Musterprojekt speichern</label><div class=\"flex studioActions\"><button id=\"saveRef\" class=\"primary\">Speichern</button><button id=\"copyRef\">Als Kopie speichern</button><button id=\"projectTransfer\">Übertragen</button><button id=\"delstyle\" class=\"danger\">In den Papierkorb</button></div>\n<div id=\"libraryFeedback\" role=\"status\"></div>\n</div></div>\n<div class=\"flex catalogFoot\"><button id=\"projectMaster\">Masterprompt bearbeiten</button><div id=\"statusSlot\"></div></div>\n</section><div class=\"panel\">\n<h2 id=\"heading\"></h2>\n<div id=\"unifyHelp\" hidden><p>Füge eine fertige Folie ein. WALK verwendet nur diese Folie und den aktuellen Masterprompt.</p><div class=\"hint\"><b>Gestaltung anpassen</b><br>16:9 · Hintergrund · Schriftart und Größe · Titelband<br><br><b>Beibehalten</b><br>Wortlaut, Bilder und Anordnung</div><p>Prüfe das Ergebnis in Higgsfield vor dem Speichern. Danach kannst du hier die nächste Folie einfügen.</p></div><div id=\"source\"><button class=\"drop\" id=\"filePick\">Original hier ablegen<br>Strg + V oder Bild auswählen</button><input id=\"picFile\" type=\"file\" accept=\"image/png,image/jpeg,image/webp\" hidden><div class=\"flex\"><small id=\"fileName\"></small><button id=\"clear\" hidden>Entfernen</button></div></div>\n<div id=\"textblock\"><label for=\"content\">Text oder Tabelle</label><textarea rows=\"6\" id=\"content\" placeholder=\"Inhalte einfügen. Tabellenspalten mit Tabulator oder | trennen.\"></textarea></div>\n<div id=\"free\"><label for=\"idea\">Deine Bildidee</label><textarea id=\"idea\" rows=\"4\" placeholder=\"Ein paar Wörter reichen. Alle weiteren Felder sind freiwillig.\"></textarea>\n<label><input type=\"checkbox\" id=\"only\"> Nur meinen Text verwenden</label><div id=\"suggestions\"><small>Wähle einen Vorschlag oder „Eigener Text …“. Alle Angaben sind freiwillig.</small><div id=\"choices\"></div></div></div>\n<div class=\"cloudCard flex\" id=\"libraryStatus\" hidden><span id=\"sharedInfo\" role=\"status\"></span><button id=\"sharedAction\">OneDrive einrichten</button></div><div id=\"stylepanel\"><label for=\"type\">Folientyp</label><select id=\"type\"></select><label for=\"style\">Stilvorlage</label><select id=\"style\"></select><div id=\"matches\" hidden></div><button id=\"thumb\" class=\"styleThumb\" hidden><img id=\"mini\" width=\"128\" height=\"72\" alt=\"\"><span id=\"miniLabel\"></span></button><small id=\"stylenote\"></small><button id=\"manage\">+ Stilbild oder Folientyp hinzufügen</button></div>\n<div id=\"editor\">\n<label for=\"wish\">Was soll sich ändern?</label><textarea id=\"wish\" rows=\"2\" placeholder=\"Eine Änderung pro Zeile, z. B. Überschrift dunkelrot\"></textarea><button id=\"take\">Zur Liste hinzufügen</button>\n<details id=\"more\"><summary>Erweiterte Einstellungen</summary><label for=\"output\">Text im Ergebnis</label><select id=\"output\"><option>Wortlaut behalten</option><option>Knapp zusammenfassen</option><option>Ohne Schrift</option></select><label for=\"layout\">Aufbau</label><select id=\"layout\"><option>Gewählter Folientyp</option><option>Nur Farben und Material</option><option>Neue Bildidee entwickeln</option></select></details>\n</div></div>\n<div class=\"panel preview\">\n<div class=\"flex\"><button data-view=\"orig\">Original</button><button data-view=\"ref\">Stilvorlage</button><button data-view=\"sketch\">Schematische Vorschau</button></div>\n<div id=\"glass\" class=\"glass\"></div><small id=\"caption\"></small>\n<div id=\"review\"><label id=\"count\"></label><div id=\"tasks\" class=\"tasks\"></div><div class=\"hint\" id=\"summary\"></div>\n<label><input type=\"checkbox\" id=\"cleanPrompt\" checked> Alten Prompt in Higgsfield vor dem Einfügen leeren</label><div class=\"flex\"><button class=\"primary\" id=\"send\">An Higgsfield übergeben ↗</button><button id=\"copy\">Prompt kopieren</button></div>\n<details><summary>Prompt prüfen und bearbeiten</summary><textarea id=\"result\" aria-label=\"Endgültiger Prompt\" rows=\"10\"></textarea><div class=\"flex\"><button id=\"rebuild\">Neu aus Eingaben erstellen</button><button id=\"retain\" hidden>Meinen Text behalten</button><button id=\"emptyPrompt\">Prompt leeren</button></div><p>Dieser Text wird kopiert oder gesendet. Der Masterprompt bleibt gespeichert.</p><a href=\"https://higgsfield.ai/ai/image?model=nano-banana-3\" target=\"_blank\" rel=\"noopener\">Nano Banana 3 öffnen ↗</a><div id=\"images\"></div></details></div>\n<div role=\"status\" id=\"notice\"></div></div></div>\n<dialog id=\"dialog\"><button id=\"close\" style=\"float:right\">Schließen</button><h2 id=\"title\"></h2><div id=\"inner\"></div><p role=\"status\" id=\"feedback\"></p></dialog>\n<div id=\"tooltip\" class=\"whelp\" hidden role=\"tooltip\"></div>".replace(/\b(id|for)="([^"]+)"/g,'$1="w21_$2"');document.body.prepend(root);
 const q=k=>document.getElementById('w21_'+k),all=x=>root.querySelectorAll(x),val=k=>q(k).value.trim(),node=(tag,t='')=>{let e=document.createElement(tag);e.textContent=t;return e},button=(t,fn)=>{let b=node('button',t);b.onclick=fn;return b},date=()=>new Date().toISOString().replace(/[:.]/g,'-');
 function notify(t,success=false){if(edit.open)return log(t);const e=q('dialog').open?q('feedback'):q(mode==='lib'?'libraryFeedback':'notice');e.className=success?'hint saved':'hint';e.textContent=t}
 function download(data,name){let link=node('a');link.href=URL.createObjectURL(data);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
@@ -164,7 +164,93 @@ let mode='slide',view='orig',originals={},jobs={slide:[],text:[],new:[],unify:[]
 const empty=()=>({styles:{},kinds:{},defaults:{},removed:[],bin:[],lastType:'',lastStyle:''});
 let data=empty();
 const sid=()=>val('style'),tid=()=>val('type'),plain=()=>mode==='new'&&q('only').checked;
-function kindList(){return Object.assign(Object.fromEntries(types.map((x,i)=>['t'+i,[x[0],x[2]]])),startKinds,data.kinds)}
+const suggestions={
+ list:['Aufzählung','Ordne die Punkte in Leserichtung als gleichwertige Karten an. Jede Karte enthält ein passendes Symbol, eine kurze Überschrift und den zugehörigen Text. Behalte Anzahl und Reihenfolge bei.',3,2],
+ ten:['5 × 2 Aufzählung','Ordne zehn Punkte in fünf Spalten und zwei Reihen an. Lies von links nach rechts, zuerst die obere Reihe. Je Karte eine Illustration und die zugehörige Beschriftung. Keine Punkte erfinden oder doppeln.',5,2],
+ table:['Tabelle','Übernimm alle Spalten und Zeilen in derselben Reihenfolge. Hebe die Kopfzeile in Petrol ab. Richte Zahlen einheitlich aus und lasse jede Quelle bei ihrem Wert.',3,4],
+ compare:['Vergleich','Stelle die beiden Seiten in gleich breiten Spalten mit eigenen Überschriften gegenüber. Platziere vergleichbare Aussagen auf gleicher Höhe. Bewahre die Zuordnung.',2,1],
+ solo:['Einzelreflexion','Zeige eine einzelne erwachsene Person in ruhiger Haltung links. Setze rechts die vorhandenen Reflexionsfragen untereinander. Aufgabe und Zeitangabe bleiben gut sichtbar.',2,1],
+ facts:['Zahlen und Fakten','Zeige jede zentrale Zahl groß mit Einheit und kurzer Erklärung. Gruppiere zusammengehörige Kennzahlen. Übernimm Bezugsgrößen, Zeiträume und Quellen unverändert.',3,1],
+ study:['Studie','Gliedere in Fragestellung, Stichprobe, Vorgehen und Ergebnisse. Hebe das Kernergebnis hervor. Übernimm Zahlen und Quellen exakt. Lasse fehlende Angaben weg.',2,2],
+ task:['Übung','Links die Übungssituation mit klaren Gesten, rechts der Auftrag mit nummerierten Schritten. Übernimm Dauer und Material, falls angegeben.',2,1],
+ free:['Eigener Aufbau','Setze den Titel oben. Gliedere die vorhandenen Inhalte in klar getrennte Bereiche. Wähle je Bereich ein passendes Motiv und erhalte die ursprüngliche Reihenfolge.',1,2]
+};
+const extraKinds=Object.fromEntries(['list','compare','solo','facts'].map(k=>['group-'+k,suggestions[k].slice(0,2)]));
+function presetFor(name){
+ const v=name.toLowerCase();
+ return /5\s*(mal|x|×)\s*2/.test(v)?'ten':/aufzähl|liste|karten/.test(v)?'list':/tabelle|matrix/.test(v)?'table':/vergleich|vorteil|nachteil/.test(v)?'compare':/einzel|reflexion/.test(v)?'solo':/zahlen|fakten|statistik/.test(v)?'facts':/studie/.test(v)?'study':/übung/.test(v)?'task':'free'
+}
+function kindsFor(lib){
+ const all={...Object.fromEntries(types.map((x,i)=>['t'+i,[x[0],x[2]]])),...extraKinds,...startKinds,...lib.kinds};
+ for(const [k,v] of Object.entries(all)){
+  if(!v[1]?.trim()||v[0].trim()===v[1].trim())all[k]=[v[0],suggestions[presetFor(v[0])][1]]
+ }
+ return all
+}
+function inferred(id,v,lib=data){
+ if(!v)return '';
+ const kinds=kindsFor(lib),active=k=>Object.hasOwn(kinds,k)&&visible(lib,k);
+ if(v[3]&&active(v[3]))return v[3];
+ const keys=Object.keys(kinds).filter(active);
+ const hit=keys.find(k=>(lib.defaults[k]??startDefaults[k])===id);
+ if(hit)return hit;
+ if(v.length>=5&&v[4]==='manual')return '';
+ const n=v[0].trim().toLowerCase();
+ const same=keys.find(k=>kinds[k][0].toLowerCase()===n);
+ if(same)return same;
+ const key=/^tabelle\b/.test(n)?'t5':/^theorie/.test(n)?'t2':/^studie/.test(n)?'t3':/^paar/.test(n)?'t0':/^gruppe/.test(n)?'t1':/^fallgeschichte/.test(n)?'t6':({ten:'group-list',list:'group-list',compare:'group-compare',solo:'group-solo',facts:'group-facts'})[presetFor(n)];
+ return key&&active(key)?key:''
+}
+function matchesKind(k,id,v){
+ if(!k)return true;
+ const own=inferred(id,v);
+ if(own===k||defaultFor(k)===id)return true;
+ if(k==='group-list')return presetFor(kindList()[own]?.[0]||'')==='ten';
+ if(k==='start-module')return own==='start-moduleQuote';
+ return false
+}
+function chooseStyles(k,s){
+ const el=q('style'),box=q('matches'),list=Object.entries(styleList()).filter(([id])=>available(id));
+ el.replaceChildren(new Option('Ohne Referenzbild',''));box.replaceChildren();
+ const filtered=k&&['slide','text'].includes(mode);
+ const hits=[],rest=[];
+ for(const pair of list)(!filtered||matchesKind(k,...pair)?hits:rest).push(pair);
+ for(const rows of [hits,rest]){
+  if(!rows.length)continue;
+  const group=node('optgroup');group.label=rows===rest?'Andere Stilvorlagen':filtered?'Passend · '+kindList()[k][0]:'Alle Stilvorlagen';
+  for(const [id,v] of rows){
+   group.append(new Option((k&&id===defaultFor(k)?'★ ':'')+v[0]+(v!==refs[id]&&!v[1]?' · Bild fehlt':''),id));
+   if(filtered&&rows===hits&&hits.length>1){
+    const b=button('',()=>{el.value=id;el.onchange()});b.dataset.styleId=id;
+    const img=node('img');img.src=v[1]||'';img.alt='';b.append(img,node('span',v[0]));box.append(b)
+   }
+  }
+  el.append(group)
+ }
+ if(list.some(([id])=>id===s))el.value=s;
+ box.hidden=!box.children.length;highlightStyles()
+}
+function highlightStyles(){for(const b of q('matches').children)b.setAttribute('aria-pressed',String(b.dataset.styleId===sid()))}
+function styleMenus(k=tid(),s=sid()){fill('type',kindList(),k,'Automatisch');chooseStyles(tid(),s)}
+function exampleSketch(key){
+ const [, ,cols,rows]=suggestions[key],canvas=node('canvas');canvas.width=640;canvas.height=260;canvas.className='kindExample';canvas.setAttribute('aria-label','Aufbaubeispiel '+suggestions[key][0]);
+ const ctx=canvas.getContext('2d');
+ function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ rect(0,0,640,260,'#fff1d3');rect(140,12,360,32,'#17646a');
+ ctx.fillStyle='white';ctx.font='bold 18px system-ui';ctx.textAlign='center';ctx.fillText('Überschrift',320,34);
+ for(let i=0;i<cols*rows;i++){
+  const w=610/cols,h=194/rows,x=18+i%cols*w,y=55+Math.floor(i/cols)*h;
+  rect(x,y,w-6,h-6,key==='table'&&i<cols?'#94caca':'#fffdf7');
+  if(key!=='table'){
+   ctx.fillStyle=['#cc6534','#17646a','#e39a2e'][i%3];ctx.beginPath();ctx.arc(x+w/2-3,y+h*.32,Math.min(23,h*.19),0,2*Math.PI);ctx.fill();
+   ctx.fillStyle='white';ctx.fillText(String(i+1),x+w/2-3,y+h*.32+6)
+  }
+  rect(x+w*.16,y+h*(key==='table'?.4:.64),w*.66,5,'#345660');
+  if(h>75)rect(x+w*.23,y+h*.78,w*.51,4,'#98aeac')
+ }
+ return canvas
+}
+function kindList(){return kindsFor(data)}
 function styleList(){return Object.assign({},refs,data.styles)}
 function available(k){return visible(data,k)}
 function fill(id,entries,choice,placeholder){
@@ -172,7 +258,7 @@ function fill(id,entries,choice,placeholder){
  if(choice&&[...e.options].some(o=>o.value===choice))e.value=choice
 }
 function defaultFor(k){let i=Number(k.slice(1));const v=data.defaults[k]??startDefaults[k]??(k&&Number.isInteger(i)?String(state.defaults[i]??picks[i]??''):'');return v&&visible(data,v)?v:''}
-function menus(k=tid(),s=sid()){fill('type',kindList(),k,'Automatisch');fill('style',styleList(),s,'Ohne Referenzbild')}
+function menus(k=tid(),s=sid()){styleMenus(k,s)}
 function openDb(){return new Promise((ok,no)=>{let r=indexedDB.open('WALK-Bildwerkstatt-2',1);r.onupgradeneeded=()=>r.result.createObjectStore('store');r.onerror=()=>no(r.error);r.onsuccess=()=>ok(r.result)})}
 function read(k){return new Promise((ok,no)=>{let r=cache.transaction('store').objectStore('store').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 function write(k,v){return new Promise((ok,no)=>{let tx=cache.transaction('store','readwrite');tx.oncomplete=ok;tx.onabort=()=>no(tx.error);tx.objectStore('store').put(v,k)})}
@@ -224,7 +310,7 @@ const basePrompt="Erstelle eine randfüllende 16:9-Folie für eine Fortbildung f
 const DORT='Trauerworkshop Dortmund', SAMPLE='Musterprojekt';
 let project=DORT, catalog=[SAMPLE,DORT],busyProject=false;
 const libKey=(name=project)=>'project3:'+name;
-const builtKeys=()=>[...types.map((_,i)=>'t'+i),...Object.keys(startKinds),...Object.keys(refs)];
+const builtKeys=()=>[...types.map((_,i)=>'t'+i),...Object.keys(startKinds),...Object.keys(extraKinds),...Object.keys(refs)];
 function visible(lib,k){return !lib.hiddenKeys?.[k]&&!lib.removed.includes(k)&&!lib.bin.some(v=>v.key===k)}
 function versionField(lib,k){
  const clocks=lib.versions??={};
@@ -352,7 +438,7 @@ function tick(host,label,on=false){
 }
 function picker(host,lib,pre=false){
  const picks=[];
- for(const [group,entries,title] of [['kinds',{...Object.fromEntries(types.map((a,i)=>['t'+i,[a[0],a[2]]])),...startKinds,...lib.kinds},'Folientypen'],['styles',{...refs,...lib.styles},'Stilvorlagen']]){
+ for(const [group,entries,title] of [['kinds',kindsFor(lib),'Folientypen'],['styles',{...refs,...lib.styles},'Stilvorlagen']]){
   const box=fold(host,title);box.open=pre;
   for(const [id,pair] of Object.entries(entries))if(visible(lib,id)){
    const check=tick(box,pair[0],pre&&id===(group==='styles'?sid():tid()));
@@ -537,7 +623,7 @@ function addShared(lib,remote){
   for(const [k,v] of Object.entries(remote[group])){
    if(!allowed(k)||lib.hiddenKeys?.[k])continue;
    const name=displayName(v[0]);
-   const pairData=group==='styles'&&v.length>=3?[name,v[1],typeof v[2]==='string'?v[2]:'',safeKey(v[3])?v[3]:'']:[name,v[1]];
+   const pairData=group==='styles'&&v.length>=3?[name,v[1],typeof v[2]==='string'?v[2]:'',safeKey(v[3])?v[3]:'',v[4]==='manual'?'manual':'']:[name,v[1]];
    if(group==='kinds'){
     const rev=revision(group,k);
     if(rev&&newer(rev,versions['kinds_'+k])){
@@ -547,7 +633,7 @@ function addShared(lib,remote){
    if(group==='styles'){
     let identity=remote.identities?.[k];const rev=revision(group,k);
     let id=local[k]?k:null;const independent=v.length>=3;
-    if(!id&&!refs[k]&&!identity&&Object.keys(identities).length)identity=imageIdentity(v[1]);
+    if(!independent&&!id&&!refs[k]&&!identity&&Object.keys(identities).length)identity=imageIdentity(v[1]);
     if(!independent&&!id&&identity&&typeof identity==='string'&&/^\d+-\d+-\d+$/.test(identity)&&!refs[k]){
      id=Object.keys(local).find(j=>{if(!allowed(j)||refs[j])return false;rememberImage(lib,j);return identities[j]===identity})
     }
@@ -574,7 +660,7 @@ function addShared(lib,remote){
   const k=typesMap.get(id)||id,v=ids.get(value)??value;
   const rev=revision('defaults',id);
   if(!allowed(k)||(Object.hasOwn(lib.defaults,k)&&!newer(rev,versions['defaults_'+k])))continue;
-  if(!Object.hasOwn(lib.kinds,k)&&!Object.hasOwn(startKinds,k)&&!/^t\d+$/.test(k))continue;
+  if(!Object.hasOwn(lib.kinds,k)&&!Object.hasOwn(startKinds,k)&&!Object.hasOwn(extraKinds,k)&&!/^t\d+$/.test(k))continue;
   if(v&&(!allowed(v)||(!lib.styles[v]&&!refs[v])))continue;
   lib.defaults[k]=v;if(rev)versions['defaults_'+k]=rev;count++
  }
@@ -876,7 +962,7 @@ q('result').oninput=()=>{editPrompt(q('result').value);q('notice').textContent='
 q('rebuild').onclick=()=>{delete drafts[mode];review()};
 q('retain').onclick=()=>{editPrompt(q('result').value,true);review()};
 q('emptyPrompt').onclick=()=>{editPrompt('',true);review();q('result').focus()};
-function activeStart(){if(data.projectPrompt&&data.projectPrompt!==basePrompt)return null;
+function activeStart(){if(tid()&&!Object.hasOwn(startKinds,tid())&&styleList()[sid()]?.[3]===tid())return null;if(data.projectPrompt&&data.projectPrompt!==basePrompt)return null;
  if(!['slide','text','lib'].includes(mode))return null;
  if(tid()==='start-module'&&sid()==='ref-quote')return 'moduleQuote';
  const id=sid().startsWith('ref-')?sid().replace(/^ref-/,'start-'):tid();
@@ -941,7 +1027,7 @@ function buildSpec(){
  src?'Bild '+images.length+' ist das Original. Nicht erwähnte Inhalte unverändert lassen.':'',
  txt?contentRule+'\n'+val('content'):'',
  fresh?[val('idea'),...columns].filter(Boolean).join('\n'):'',
- !fresh&&layout===0?(type?type[1]:'Wähle die passende Anordnung automatisch anhand des Inhalts.'):'',
+ !fresh&&layout===0?(tid()==='group-list'&&presetFor(sty?.[0]||'')==='ten'?suggestions.ten[1]:type?type[1]:'Wähle die passende Anordnung automatisch anhand des Inhalts.'):'',
  layout===1?(sty?'Nur Farben und Material übernehmen, Anordnung frei wählen.':'Anordnung frei wählen.'):layout===2?'Entwickle eine neue visuelle Idee. Fachliche Zusammenhänge erhalten.':'',
  output===2?'Keine Schrift im Bild.':output===1?'Text knapp zusammenfassen und im Bild abdrucken.':fresh?'Vorhandene Schrift erhalten, sofern nicht anders gewünscht.':'Alle Beschriftungen, Zahlen und Quellen aus der inhaltlichen Vorlage beibehalten, außer bei ausdrücklich verlangten Änderungen.',
  spelling,
@@ -983,6 +1069,10 @@ function sketch(){
    left=x+width+12
   }
   g.font='bold 30px Arial';g.fillStyle='#17646a';g.textAlign='center';g.fillText(flag?flag.rest:heading,(left+844)/2,86,844-left)
+ }
+ if(q('output').selectedIndex!==2){
+  if(presetFor(name)==='ten'||tid()==='group-list'&&presetFor(styleList()[sid()]?.[0]||'')==='ten')return exampleSketch('ten');
+  if(tid().startsWith('group-')&&q('layout').selectedIndex===0)return exampleSketch(presetFor(name))
  }
  if(/tabelle/i.test(name)||(!tid()&&mode==='text'&&/[|\t]/.test(val('content')))){for(let i=0;i<5;i++)for(let j=0;j<3;j++)rect(60+j*282,140+i*65,276,60,!i?'#17646a':i%2?'#f7d8a9':'#e0ece9')}
  else if(/übung|paar|partner/i.test(name)){rect(58,140,408,325,'#efbc7c');word('Illustration',261,308,32);for(let n=0;n<4;n++){rect(496,154+n*77,50,50,'#17646a');rect(565,166+n*77,325,24,'#c7b59d')}}
@@ -1026,6 +1116,7 @@ function review(){
 
 let fields={};function nav(next){
  if(mode==='lib'&&next==='lib')return;
+ if(mode==='lib'&&next==='correct')return classic(true);
  if(mode==='lib'&&!discardRef())return;
  root.classList.toggle('library',next==='lib');
  if(next==='correct')return classic(true);
@@ -1040,7 +1131,7 @@ let fields={};function nav(next){
  q('unifyHelp').hidden=mode!=='unify';all('[data-view]').forEach(b=>b.hidden=mode==='unify'&&b.dataset.view!=='orig');
  q('heading').textContent={unify:'Folie vereinheitlichen',slide:'Folien-Update mit Referenzbild',text:'Text oder Tabelle als Bild',new:'Neues Bild',lib:'Vorlagen verwalten'}[mode];
  all('[data-nav]').forEach(b=>b.classList.toggle('sel',b.dataset.nav===mode));
- q('textblock').hidden=mode!=='text';q('free').hidden=mode!=='new';q('lib').hidden=q('libraryStatus').hidden=mode!=='lib';q('manage').hidden=mode==='lib';if(mode==='lib')q('findStyle').value='';q('review').hidden=mode==='lib';q('notice').textContent='';q('notice').className='';
+ q('textblock').hidden=mode!=='text';q('free').hidden=mode!=='new';q('lib').hidden=q('libraryStatus').hidden=mode!=='lib';q('manage').hidden=mode==='lib';if(mode==='lib'){q('findStyle').value='';q('filterKind').value=''}q('review').hidden=mode==='lib';q('notice').textContent='';q('notice').className='';
  q('type').hidden=mode==='new';root.querySelector('[for=w21_type]').hidden=mode==='new';
  q('filePick').textContent=mode==='new'?'Optionales Ausgangsbild hinzufügen':'Original auswählen, ablegen oder mit Strg + V einfügen';arrange()
 }
@@ -1070,7 +1161,7 @@ q('master').onclick=()=>{
 };
 all('[data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));all('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;showView()});
 q('type').onchange=()=>{q('notice').textContent='';q('notice').className='';menus(tid(),defaultFor(tid()));rememberChoice();view=preferredView();review()};
-q('style').onchange=()=>{q('notice').textContent='';q('notice').className='';rememberChoice();view=preferredView();review()};
+q('style').onchange=()=>{highlightStyles();q('notice').textContent='';q('notice').className='';rememberChoice();view=preferredView();review()};
 q('only').onchange=()=>{view=preferredView();arrange()};
 root.addEventListener('input',e=>{if(!e.target.closest('dialog')&&!e.target.matches('select,input[type=file]'))review()});
 q('output').onchange=q('layout').onchange=review;
@@ -1097,15 +1188,15 @@ function discardRef(){
  refChanged=false;draftRef=null;return true
 }
 function catalogList(){
- const host=q('gallery'),list=styleList(),filter=val('findStyle').toLocaleLowerCase('de');
+ const kind=val('filterKind');fill('filterKind',kindList(),kind,'Alle Folientypen');const host=q('gallery'),list=styleList(),filter=val('findStyle').toLocaleLowerCase('de');
  const top=host.scrollTop,left=host.scrollLeft;host.replaceChildren();
  for(const [k,v] of Object.entries(list)){
-  if(!available(k)||!v[0].toLocaleLowerCase('de').includes(filter))continue;
+  if(!available(k)||!matchesKind(val('filterKind'),k,v)||!v[0].toLocaleLowerCase('de').includes(filter))continue;
   const b=button('',()=>{if(k===draftRef?.id||!discardRef())return;openRef(k);q('libraryFeedback').textContent=''});
   b.className='tile';const chosen=k===draftRef?.id;
   b.setAttribute('aria-pressed',String(chosen));
   const img=node('img');img.alt='';img.loading='lazy';if(v[1])img.src=v[1];
-  b.append(img,node('span',v[0]),node('span',chosen?'✓':''));host.append(b)
+  const label=node('span',v[0]);label.append(node('small',kindList()[inferred(k,v)]?.[0]||'Ohne Zuordnung'));b.append(img,label,node('span',chosen?'✓':''));host.append(b)
  }
  if(!host.children.length)host.append(node('p',filter?'Keine Treffer.':'Noch keine Stilvorlagen.'));
  host.scrollTop=top;host.scrollLeft=left
@@ -1119,32 +1210,72 @@ function paintPhoto(){
 function defaultCheck(){
  const type=val('assigned');
  q('standard').disabled=q('editKind').disabled=!type;
- q('standard').checked=!!(type&&draftRef.id&&defaultFor(type)===draftRef.id);
+ q('standard').checked=!!(val('refMode')==='edit'&&type&&draftRef.id&&defaultFor(type)===draftRef.id);
  q('stdText').textContent=type?'Standard für „'+kindList()[type][0]+'“ in diesem Projekt':'Für einen Standard zuerst einen Folientyp wählen'
 }
 function openRef(id,kind){
  q('mirrorLine').hidden=project===SAMPLE;q('mirror').checked=false;
  const entry=styleList()[id];
  if(!entry||!available(id))id='';
- const typesHere=Object.keys(kindList()).filter(available);
- kind=kind??(id&&entry?.[3]&&typesHere.includes(entry[3])?entry[3]:typesHere.find(k=>id&&defaultFor(k)===id)??tid());
+ kind=kind??(id?inferred(id,entry):tid());
  menus(kind,id);
- draftRef={id,img:id?entry[1]:'',base:data.versions?.['styles_'+id]};refChanged=false;
+ draftRef={id,previous:kind,img:id?entry[1]:'',base:data.versions?.['styles_'+id]};refChanged=false;
  q('editorTitle').textContent=id?'Stilvorlage bearbeiten':'Neue Stilvorlage';
  q('renameStyle').value=id?entry[0]:'';
  q('stylePrompt').value=id?entry[2]||'':'';
  fill('assigned',kindList(),tid(),'Ohne Zuordnung');
  q('delstyle').disabled=q('copyRef').disabled=q('projectTransfer').disabled=!id;
- defaultCheck();paintPhoto();catalogList()
+ draftRef.action=id?'variant':'new';setAction(draftRef.action);paintPhoto();catalogList()
 }
 function renderLibrary(){
  folderInfo();
- if(refChanged||refBusy){catalogList();return}
- const k=sid()||Object.keys(styleList()).find(available)||'';
+ if(refChanged||refBusy||draftRef&&draftRef.id===sid()&&draftRef.base===data.versions?.['styles_'+sid()]){catalogList();return}
+ const k=sid()||Object.keys(styleList()).find(id=>available(id)&&tid()&&matchesKind(tid(),id,styleList()[id]))||Object.keys(styleList()).find(available)||'';
  openRef(k)
 }
 q('findStyle').oninput=catalogList;
-q('add').onclick=()=>{if(!discardRef())return;openRef('','');q('libraryFeedback').textContent='';q('renameStyle').focus()};
+function setAction(modeKey){
+ const d=draftRef;d.action=modeKey;
+ q('refMode').value=modeKey;
+ const variant=modeKey==='variant',isNew=modeKey==='new';
+ q('editorTitle').textContent=variant?'Kopie bearbeiten':isNew?'Neue Stilvorlage':'Stilvorlage bearbeiten';
+ q('modeHint').textContent=variant?'Das Original bleibt erhalten. Bild und Prompt kannst du direkt ändern.':isNew?'Lege ein Bild ab oder füge es mit Strg + V ein.':'Speichern ändert die ausgewählte Vorlage.';
+ q('saveRef').textContent=variant?'Als neue Variante speichern':isNew?'Stilvorlage anlegen':'Änderungen speichern';
+ q('copyRef').hidden=variant||isNew;
+ q('delstyle').hidden=variant||isNew;
+ if(d.id){
+  const original=styleList()[d.id][0];
+  if(variant&&val('renameStyle')===original)q('renameStyle').value=variantName(original);
+  if(!variant&&val('renameStyle')===variantName(original))q('renameStyle').value=original
+ }
+ defaultCheck()
+}
+function variantName(name){
+ const names=new Set(Object.values(styleList()).map(v=>v[0].toLowerCase()));
+ let i=2,label=name+' (Kopie)';
+ while(names.has(label.toLowerCase()))label=name+' (Kopie '+(i++)+')';
+ return label
+}
+function startBlank(){
+ const k=val('filterKind')||val('assigned');
+ if(!discardRef())return false;
+ openRef('',k);q('libraryFeedback').textContent='';q('renameStyle').focus();return true
+}
+q('refMode').onchange=()=>{
+ const next=val('refMode');
+ if(next==='new'){if(!startBlank())q('refMode').value=draftRef.action;return}
+ if(!draftRef.id){q('refMode').value='new';return notify('Wähle zuerst links eine Vorlage.')}
+ draftRef.action=next;setAction(next)
+};
+q('filterKind').onchange=()=>{
+ const kind=val('filterKind');q('findStyle').value='';catalogList();
+ if(!refChanged&&kind){
+  const first=Object.entries(styleList()).find(([id,v])=>available(id)&&matchesKind(kind,id,v));
+  if(first)openRef(first[0]);
+  else openRef('',kind)
+ }
+};
+q('add').onclick=startBlank;
 for(const k of ['renameStyle','stylePrompt','standard','mirror'])q(k).oninput=()=>refChanged=true;
 q('assigned').onchange=()=>{refChanged=true;menus(val('assigned'),draftRef.id);defaultCheck()};
 q('replace').onclick=()=>q('upload').click();
@@ -1171,12 +1302,13 @@ q('pasteRef').onclick=async()=>{
 };
 async function storeRef(copy){
  if(!cache||refBusy)return notify('Speicher derzeit nicht verfügbar.');
+ const variant=val('refMode')==='variant';
  const d=draftRef,type=val('assigned'),standard=q('standard').checked;
  const mirror=project!==SAMPLE&&q('mirror').checked;
  let name=val('renameStyle');
  if(!d.img||!name)return notify('Bitte Namen und Stilbild ergänzen.');
  if(copy){name=prompt('Name der Kopie',name+' (Kopie)')?.trim();if(!name)return}
- const k=copy||!d.id?'u'+crypto.randomUUID():d.id;
+ const k=copy||variant||!d.id?'u'+crypto.randomUUID():d.id;
  if(Object.entries(styleList()).some(([i,p])=>i!==k&&available(i)&&p[0].toLowerCase()===name.toLowerCase()))return notify('Dieser Name ist bereits vergeben.');
  if(k===d.id&&d.base!==data.versions?.['styles_'+k])return notify('Vorlage wurde zwischenzeitlich geändert. Bitte als Kopie speichern.');
  if(k===d.id&&styleList()[k][1]!==d.img&&!confirm('Das Stilbild in „'+project+'“ für alle verknüpften Folientypen ersetzen?'))return;
@@ -1188,11 +1320,12 @@ async function storeRef(copy){
    if(!visible(sample,k)||(type&&!visible(sample,type)))return notify('Ein Eintrag ist im Muster ausgeblendet. Bitte „Übertragen“ verwenden.');
    if((sample.styles[k]||refs[k]||type&&sample.kinds[type])&&!confirm('Verknüpfte Vorlage und Folientyp im Musterprojekt aktualisieren? Bereits erstellte Projekte bleiben unverändert.'))return;
   }
-  rememberImage(data,k);data.styles[k]=[name,d.img,val('stylePrompt'),type];markShared('styles',k);
+  rememberImage(data,k);data.styles[k]=[name,d.img,val('stylePrompt'),type,'manual'];markShared('styles',k);
+  if(!variant&&!copy&&d.previous&&d.previous!==type&&defaultFor(d.previous)===k){data.defaults[d.previous]='';markShared('defaults',d.previous)}
   if(type&&!copy&&(standard||defaultFor(type)===k)){data.defaults[type]=standard?k:'';markShared('defaults',type)}
   data.lastType=type;data.lastStyle=k;
   await write(libKey(),data);savedHere=true;refChanged=false;
-  q('findStyle').value='';openRef(k,type);await save(name);
+  q('findStyle').value='';q('filterKind').value='';openRef(k,type);await save(name);setAction('edit');draftRef.action='edit';
   if(sample){
    sample.styles[k]=[...data.styles[k]];versionField(sample,'styles_'+k);
    if(type){
@@ -1215,16 +1348,36 @@ function kindEditor(editing){
  const pane=dialog(editing?'Folientyp bearbeiten':'Neuer Folientyp');
  const name=node('input'),rules=node('textarea');name.value=item?.[0]||'';rules.value=item?.[1]||'';rules.rows=5;
  name.id='w21_typename';rules.id='w21_rules';
+ const preset=node('select'),sample=node('div');
+ for(const [key,[title]] of Object.entries(suggestions))preset.add(new Option(title,key));
+ preset.value=editing?presetFor(item[0]):'list';
+ const paint=()=>sample.replaceChildren(exampleSketch(preset.value));
+ const suggest=()=>{rules.value=suggestions[preset.value][1];paint()};
+ if(!editing)suggest();else paint();
+ let auto=!editing;
+ name.oninput=()=>{if(auto){preset.value=presetFor(name.value);suggest()}};
+ preset.onchange=()=>{auto=false;paint();if(!editing&&!rules.dataset.edited)rules.value=suggestions[preset.value][1]};
+ rules.oninput=()=>{auto=false;rules.dataset.edited='1'};
+ const insert=button('Anleitung übernehmen',()=>{if(rules.value.trim()&&rules.value!==suggestions[preset.value][1]&&!confirm('Bisherige Anleitung durch das Muster ersetzen?'))return;suggest();auto=false});
+ pane.append(node('label','Name des Folientyps'),name,node('label','Muster für den Aufbau'),preset,sample,node('label','Aufbau und Anweisungen'),rules,insert);
+ const combined=editing?null:tick(pane,'Gleich eine Stilvorlage dazu erstellen',true);
+ if(combined)pane.append(node('small',draftRef.id?'Das gewählte Bild dient als Ausgangspunkt für die Kopie.':'Anschließend kannst du dein Bild einfügen.'));
  const apply=button('Folientyp speichern',async()=>{
   if(!name.value.trim()||!rules.value.trim())return notify('Bitte Name und Aufbau ergänzen.');
   const id=k||'type-'+crypto.randomUUID();
   if(Object.entries(kindList()).some(([i,p])=>i!==id&&available(i)&&p[0].toLowerCase()===name.value.trim().toLowerCase()))return notify('Dieser Folientyp existiert bereits.');
   data.kinds[id]=[name.value.trim(),rules.value.trim()];markShared('kinds',id);
-  menus(id,draftRef.id);fill('assigned',kindList(),id,'Ohne Zuordnung');
-  if(!editing)refChanged=true;
-  const keep=q('standard').checked;defaultCheck();if(editing)q('standard').checked=keep;q('dialog').close();await save('Folientyp gespeichert')
+  if(combined?.checked||editing){
+   const keep=q('standard').checked;
+   if(!editing&&val('refMode')==='edit')setAction('variant');
+   menus(id,draftRef.id);fill('assigned',kindList(),id,'Ohne Zuordnung');
+   defaultCheck();if(editing)q('standard').checked=keep;
+   else{refChanged=true;q('standard').checked=true;if(!val('renameStyle'))q('renameStyle').value=name.value.trim()}
+  }else fill('assigned',kindList(),val('assigned'),'Ohne Zuordnung');
+  catalogList();q('dialog').close();await save('Folientyp gespeichert');
+  if(combined?.checked){q('renameStyle').focus();notify('Folientyp angelegt. Jetzt Stilbild und Namen prüfen und die Variante speichern.')}
  });
- apply.className='primary';pane.append(node('label','Name des Folientyps'),name,node('label','Aufbau und Anweisungen'),rules,apply);
+ apply.className='primary';pane.append(apply);
  if(editing)pane.append(button('Ohne Referenzbild als Standard',async()=>{data.defaults[k]='';markShared('defaults',k);defaultCheck();q('dialog').close();await save('Standard ohne Bild','standard')}),button('Typ in Papierkorb',()=>{if(refChanged)return notify('Bitte zuerst die Stilvorlage speichern.');q('dialog').close();toss(k,true)}))
 }
 q('newKind').onclick=()=>kindEditor(false);q('editKind').onclick=()=>kindEditor(true);
@@ -1487,7 +1640,7 @@ const buttonHelp={
  '2 · Weitere PCs':'So richtest du denselben Ordner am anderen Gerät ein.',
  '3 · Prüfen':'Prüfe, ob bereits eine weitere Bibliotheksdatei vorliegt.'
 };
-Object.assign(tips,{mirror:'Aktualisiert Bild, Namen, Prompt und zugehörigen Folientyp auch im Muster. Ein gesetzter Standard wird beim Speichern übernommen.',add:'Legt eine neue Vorlage im aktiven Projekt an.',newKind:'Erstellt einen Aufbau mit eigenen Anweisungen.',assigned:'Ordnet den Stil einem Folientyp zu. Der Standard wird nur über das Häkchen geändert.',editKind:'Ändert Name und Aufbau dieses Folientyps im aktiven Projekt.',pasteRef:'Fügt ein kopiertes Bild ein. Alternativ Strg + V drücken.',largeRef:'Vorschau vergrößern oder ein Bild auswählen.',saveRef:'Speichert Bild, Name und Prompt im aktiven Projekt. Im Muster gelten Änderungen für künftige Projekte.',copyRef:'Neue Vorlage mit eigenem Namen und Prompt. Der bisherige Standard bleibt erhalten.',stylePrompt:'Ergänzt den Projekt-Masterprompt bei dieser Stilvorlage. Konkrete Änderungswünsche haben Vorrang.',standard:'Wählt diesen Stil beim Folientyp automatisch. Entfernen löst die Zuordnung als Standard.',findStyle:'Filtert die Stilvorlagen nach Namen.',projectTransfer:'Kopiert oder verschiebt die Auswahl in ein anderes Projekt, auch ins Musterprojekt.',projects:'Projekt wechseln oder anlegen. Standards und Masterprompt gelten nur im aktiven Projekt.',projectMaster:'Die Grundregeln dieses Projekts mit dem Muster vergleichen und anpassen.',settings:'OneDrive einrichten, Vorlagen verwalten oder Sicherungen öffnen.',saveType:'Legt einen Folientyp mit dem gewählten Stil und Aufbau an.',deltype:'Verschiebt den Folientyp auf diesem Gerät in den Papierkorb.',delstyle:'Entfernt diesen Stil nur auf diesem Gerät. Im Papierkorb kannst du ihn wiederherstellen.',trash:buttonHelp.Papierkorb});
+Object.assign(tips,{refMode:'Kopieren und bearbeiten lässt die gewählte Vorlage bestehen. Original bearbeiten ändert sie direkt. Leer beginnen öffnet eine neue Vorlage.',filterKind:'Zeigt alle Stile für diesen Folientyp, auch Varianten ohne Standardhäkchen.',mirror:'Aktualisiert Bild, Namen, Prompt und zugehörigen Folientyp auch im Muster. Ein gesetzter Standard wird beim Speichern übernommen.',add:'Legt eine neue Vorlage im aktiven Projekt an.',newKind:'Erstellt einen Aufbau mit eigenen Anweisungen.',assigned:'Ordnet den Stil einem Folientyp zu. Der Standard wird nur über das Häkchen geändert.',editKind:'Ändert Name und Aufbau dieses Folientyps im aktiven Projekt.',pasteRef:'Fügt ein kopiertes Bild ein. Alternativ Strg + V drücken.',largeRef:'Vorschau vergrößern oder ein Bild auswählen.',saveRef:'Speichert Bild, Name und Prompt im aktiven Projekt. Im Muster gelten Änderungen für künftige Projekte.',copyRef:'Neue Vorlage mit eigenem Namen und Prompt. Der bisherige Standard bleibt erhalten.',stylePrompt:'Ergänzt den Projekt-Masterprompt bei dieser Stilvorlage. Konkrete Änderungswünsche haben Vorrang.',standard:'Wählt diesen Stil beim Folientyp automatisch. Entfernen löst die Zuordnung als Standard.',findStyle:'Filtert die Stilvorlagen nach Namen.',projectTransfer:'Kopiert oder verschiebt die Auswahl in ein anderes Projekt, auch ins Musterprojekt.',projects:'Projekt wechseln oder anlegen. Standards und Masterprompt gelten nur im aktiven Projekt.',projectMaster:'Die Grundregeln dieses Projekts mit dem Muster vergleichen und anpassen.',settings:'OneDrive einrichten, Vorlagen verwalten oder Sicherungen öffnen.',saveType:'Legt einen Folientyp mit dem gewählten Stil und Aufbau an.',deltype:'Verschiebt den Folientyp auf diesem Gerät in den Papierkorb.',delstyle:'Entfernt diesen Stil nur auf diesem Gerät. Im Papierkorb kannst du ihn wiederherstellen.',trash:buttonHelp.Papierkorb});
 let timer;function hide(){clearTimeout(timer);q('tooltip').hidden=true}
 function tip(e){
  hide();const t=e.target.closest('button,input,textarea,select,summary,a');if(!t)return;
