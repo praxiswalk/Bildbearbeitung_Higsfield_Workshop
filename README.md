@@ -1,8 +1,19 @@
 # WALK · Bildwerkstatt
 
-**2.6.0 · 02.01.2027 · Chrome-Erweiterung**
+**2.7.0 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
+
+## Vorlagen verwalten
+
+Wähle eine Vorschau in der Liste oder klicke auf **Neue Stilvorlage**. Du kannst ein Bild auswählen, ablegen oder mit Strg + V einfügen. Name, Folientyp und der zusätzliche Prompt lassen sich direkt bearbeiten. Der Stift neben dem Folientyp öffnet dessen Aufbau. Änderungen am Folientyp gelten für alle zugehörigen Folien im Projekt.
+
+- **Speichern** aktualisiert die Vorlage im geöffneten Projekt. Mit dem Häkchen „Standard“ wird der Stil für den gewählten Typ vorausgewählt.
+- **Auch im Musterprojekt speichern** überträgt zusätzlich die Vorlage mit Bild, Prompt und zugehörigem Folientyp. Ein angehaktes Standardfeld wird beim normalen Speichern mit übernommen. Andere bestehende Projekte behalten ihren Stand. Im Musterprojekt selbst speicherst du direkt.
+- **Als Kopie speichern** erzeugt eine Variante und lässt den bisherigen Standard bestehen. Auch bei gleichem Bild kann jede Kopie einen eigenen Prompt haben.
+- **Übertragen** erlaubt die gezielte Übernahme durch ein bestehendes anderes Projekt. Vorher Änderungen speichern.
+
+Der Vorlagenprompt ergänzt die Projektvorgaben. Einzelne Änderungswünsche haben Vorrang. „Nur meinen Text verwenden“ bleibt frei von Vorlagenregeln.
 
 ## Projekte ab 2.6.0
 
@@ -11,7 +22,7 @@ Beim ersten Start öffnet sich **Trauerworkshop Dortmund**. Die bisherige Biblio
 1. Wähle auf allen Geräten denselben privaten OneDrive-Ordner **WALK-Vorlagen**. Bei bestehender Verbindung genügt **Jetzt abgleichen**. Die Erweiterung legt darunter **Musterprojekt** und **Trauerworkshop Dortmund** an. Sie liest beim Einrichten bisherige WALK-Stile-Dateien und das Stilarchiv. Prüfe am ersten PC die Bilder und Standards, bevor du weitere PCs umstellst. Die alten Dateien im Hauptordner bleiben erhalten.
 2. Oben auf den Projektnamen klicken. Beim Wechsel werden Arbeitsbilder und Entwürfe nach Rückfrage geschlossen. Das zuletzt geöffnete Projekt wird pro Browser gemerkt.
 3. **Neues Projekt** mit dem Muster, einzelnen Einträgen oder leer starten. Der Masterprompt kann separat übernommen werden. Änderungen bleiben im jeweiligen Projekt. Unter **Masterprompt bearbeiten** lassen sich die Regeln vergleichen. Die Option „Nur meinen Text verwenden“ übergeht sie.
-4. **Vorlagen verwalten → Vorlagen übertragen** öffnet die Mehrfachauswahl. Kopieren ist voreingestellt. Beim Verschieben entfallen die Einträge im Quellprojekt. Aus dem Musterprojekt kannst du nur kopieren. Vermeide gleichzeitige Bearbeitung desselben Eintrags in mehreren Tabs.
+4. **Vorlagen verwalten → Übertragen** öffnet die Mehrfachauswahl. Kopieren ist voreingestellt. Beim Verschieben entfallen die Einträge im Quellprojekt. Aus dem Musterprojekt kannst du nur kopieren. Vermeide gleichzeitige Bearbeitung desselben Eintrags in mehreren Tabs.
 5. Das Musterprojekt lässt sich über die Projektliste zurücksetzen. Vorher wird eine Sicherung angeboten. Sicherungen enthalten die aktive Bibliothek. Für die Wiederherstellung zuerst das passende Projekt wählen.
 
 Pro Projekt gibt es eine Ausgangsdatei WALK-Projekt.json und eigene WALK-Stile-Dateien pro Browser. Der bestehende OneDrive-Ordnerabgleich bleibt aktiv. Der Browser speichert Arbeitskopien für geöffnete Projekte und die bisherige Bibliothek lokal. Die Ordnerprüfung bestätigt keinen abgeschlossenen Cloud-Upload. Verwende nur neutrale Projektnamen und anonymisierte Vorlagen. Private Daten gehören nicht in dieses Repository.
@@ -26,7 +37,7 @@ Pro Projekt gibt es eine Ausgangsdatei WALK-Projekt.json und eigene WALK-Stile-D
 
 ## Referenzbilder übernehmen
 
-Unter **Vorlagen verwalten → Weitere Aktionen → Alte Bilder übernehmen** die generator.js aus dem bisherigen Erweiterungsordner auswählen. Auch HTML-Dateien, JSON-Sicherungen oder mehrere PNG-, JPG- und WebP-Bilder sind möglich. WALK sucht lokal nach eingebetteten Bilddaten und führt den Dateiinhalt nicht aus. Namen und Vorschauen prüfen, unerwünschte Bilder abwählen und **Auswahl speichern** anklicken. Bereits vorhandene identische Bilddaten werden übersprungen. Dieser Import ergänzt nur Bilder. Zuordnungen über **Als Standard** setzen. Bilder, die ausschließlich im Speicher der alten Erweiterung liegen, benötigen eine Sicherung mit Bilddaten.
+Unter **Vorlagen verwalten → Importieren** die generator.js aus dem bisherigen Erweiterungsordner auswählen. Auch HTML-Dateien, JSON-Sicherungen oder mehrere PNG-, JPG- und WebP-Bilder sind möglich. WALK sucht lokal nach eingebetteten Bilddaten und führt den Dateiinhalt nicht aus. Namen und Vorschauen prüfen, unerwünschte Bilder abwählen und **Auswahl speichern** anklicken. Bereits vorhandene identische Bilddaten werden übersprungen. Dieser Import ergänzt nur Bilder. Zuordnungen über **Als Standard** setzen. Bilder, die ausschließlich im Speicher der alten Erweiterung liegen, benötigen eine Sicherung mit Bilddaten.
 
 **Ohne Referenzbild** bleibt verfügbar. Wähle **Automatisch** als Folientyp für einen vom Inhalt abhängigen Aufbau. Mit **Ohne Bild als Standard** löst du eine frühere Stilzuordnung für den ausgewählten Folientyp.
 
@@ -61,6 +72,8 @@ WALK schreibt pro Profil eine kleine Datei WALK-Geraet-…json in den gemeinsame
 Als Arbeit zählen das Bearbeiten von Vorlagen, Speichern von Standards, Importieren, Wiederherstellen der Bibliothek, Kopieren von Prompts über WALK und Anfordern einer Übergabe an Higgsfield. Reines Öffnen und Abgleichen zählen nicht.
 
 ## Versionsstand
+
+- **2.7.0 · 02.01.2027** – Durchsuchbare Bildliste, direkter Editor, Vorlagenprompts und optionale Übernahme ins Musterprojekt.
 
 - **2.6.0 · 02.01.2027** – Projektwechsel, Musterprojekt, getrennte Standards und Masterprompts, Vorlagenübertragung und Projektordner in OneDrive.
 
