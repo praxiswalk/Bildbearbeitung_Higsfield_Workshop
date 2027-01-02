@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "WALK · Bildwerkstatt",
-  "version": "2.12.0",
-  "description": "Übergibt die ausgewählten Workshopbilder und den Prompt an Higgsfield. Startet keine Generierung.",
+  "version": "2.13.0",
+  "description": "Bereitet Folien in Higgsfield und auf Wunsch Ideenfragen mit Bildern in ChatGPT-Projekten vor. Du sendest selbst.",
   "action": {
     "default_title": "WALK öffnen"
   },
@@ -20,5 +20,11 @@
       ],
       "run_at": "document_idle"
     }
+  ],
+  "permissions": [
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://chatgpt.com/*"
   ]
 }
