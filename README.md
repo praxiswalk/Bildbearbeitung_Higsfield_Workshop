@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.3.4 · 27.12.2026 · Chrome-Erweiterung**
+**2.4.0 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -29,7 +29,20 @@ Unter **Vorlagen verwalten → Alte Bilder übernehmen** die generator.js aus de
 
 In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken. Danach unter `chrome://extensions` bei WALK auf **Neu laden** klicken und die Bildwerkstatt erneut öffnen. Bei ZIP-Installation die Programmdateien im selben Erweiterungsordner aktualisieren.
 
+## Gemeinsame Vorlagen für Chrome und Edge
+
+1. Aktualisiere die Erweiterung auf beiden Geräten im bisherigen Ordner. Lade WALK auf der Erweiterungsseite neu und öffne die Bildwerkstatt erneut.
+2. Beginne im Browser mit den vollständigen Stilbildern. Unter **Einstellungen → Vorlagen auf mehreren Geräten → OneDrive-Ordner verbinden** einen eigenen privaten OneDrive-Unterordner außerhalb des Git-Projekts auswählen. Der Browser benötigt Lese- und Schreibzugriff.
+3. Warte, bis OneDrive die Datei WALK-Stile-…json synchronisiert hat. Wähle im zweiten Browser denselben synchronisierten Ordner. Bei Bedarf „Jetzt abgleichen“ wählen.
+4. Bei sichtbarer Bildwerkstatt erfolgt der Abgleich jede Minute sowie beim Öffnen, bei Rückkehr zum Tab und beim Speichern. OneDrive überträgt die Dateien zwischen den Geräten. Der Status bestätigt den lokalen Ordnerzugriff, nicht die Cloudübertragung.
+
+Jeder Browser schreibt eine eigene Datei. Neue Bilder, Typen und noch fehlende Standardzuordnungen werden ergänzt. Bereits vorhandene IDs werden nicht überschrieben. Um ein überarbeitetes Bild zu teilen, als neuen Stil hinzufügen. Umbenennen, Ersetzen und Löschen bleiben lokal. Keine automatische Löschung in anderen Browsern. Beim Trennen bleiben Dateien im Ordner. Keine Patienteninformationen oder privaten Vorlagen in GitHub speichern.
+
+Bei bestehendem Zugriff speichert WALK die Programmdateien einmal je Version in einem eigenen Unterordner. Die bisherige OneDrive-Sicherung ist weiterhin separat verfügbar. „Sicherung einlesen“ ersetzt die Bibliothek und ist für den Abgleich nicht nötig.
+
 ## Versionsstand
+
+- **2.4.0 · 02.01.2027** – Gemeinsamer Vorlagenordner mit automatischer Ergänzung, lokaler Programmkopie und Korrektur von maskierten Umlauten in Stilnamen.
 
 - **2.3.4 · 27.12.2026** – Wähle „Modul Start · Zitatkarte“ als Folientyp für die gleichnamige Stilvorlage. Alternativ kannst du beim Folientyp „Modul Start“ die Stilvorlage „Modul Start · Zitatkarte“ wählen. Die nachgezeichnete Referenz liefert das Layout. Übernimm Titel, optional Modulnummer, Zitat und Quelle aus deiner Folie oder gib diese als Text ein. „Modul Start“ behält das Herbsttal als ursprünglichen Standard.
 
