@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.4.1 · 02.01.2027 · Chrome-Erweiterung**
+**2.4.2 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -36,11 +36,13 @@ In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken
 3. Warte, bis OneDrive die Datei WALK-Stile-…json synchronisiert hat. Wähle im zweiten Browser denselben synchronisierten Ordner. Bei Bedarf „Jetzt abgleichen“ wählen.
 4. Bei sichtbarer Bildwerkstatt erfolgt der Abgleich jede Minute sowie beim Öffnen, bei Rückkehr zum Tab und beim Speichern. OneDrive überträgt die Dateien zwischen den Geräten. Der Status bestätigt den lokalen Ordnerzugriff, nicht die Cloudübertragung.
 
-Jeder Browser schreibt eine eigene Datei. Neue Bilder, Typen und noch fehlende Standardzuordnungen werden ergänzt. Bereits vorhandene IDs werden nicht überschrieben. Um ein überarbeitetes Bild zu teilen, als neuen Stil hinzufügen. Umbenennen, Ersetzen und Löschen bleiben lokal. Keine automatische Löschung in anderen Browsern. Beim Trennen bleiben Dateien im Ordner. Keine Patienteninformationen oder privaten Vorlagen in GitHub speichern.
+Jeder Browser schreibt eine eigene Datei. Aktualisiere beide Browser. Ab 2.4.2 werden auch geänderte Standards, umbenannte und ersetzte Stilbilder abgeglichen. Die jüngste Änderung pro Eintrag zählt. Halte die Geräteuhren synchron. Bei abweichenden alten Standards auf dem gewünschten Gerät einmal „Als Standard“ anklicken. Ein gerade bearbeiteter Entwurf behält seine Auswahl. Wähle den Folientyp erneut, um den neuen Standard zu sehen. Für den Offlinebetrieb bleibt eine lokale Bibliothek erhalten. Löschen bleibt lokal. Beim Trennen bleiben Dateien im Ordner. Keine Patienteninformationen oder privaten Vorlagen in GitHub speichern.
 
 Bei bestehendem Zugriff speichert WALK die Programmdateien einmal je Version in einem eigenen Unterordner. Die bisherige OneDrive-Sicherung ist weiterhin separat verfügbar. „Sicherung einlesen“ ersetzt die Bibliothek und ist für den Abgleich nicht nötig.
 
 ## Versionsstand
+
+- **2.4.2 · 02.01.2027** – Gemeinsame Standards und Änderungen an Stilbildern. Unter „Vorlagen verwalten“ stehen der Ordnerstatus und der direkte Zugang zur Verbindung.
 
 - **2.4.1 · 02.01.2027** – Wähle den Ordner WALK-Generator-Nano-Banana-3 oder direkt seinen Unterordner WALK-Vorlagen. Beide führen zum selben Vorlagenordner. In den Einstellungen öffnet „Vorlagenordner anzeigen“ die Ordnerauswahl am gespeicherten Ort. Der optionale Windows-Pfad ist eine lokale Merkhilfe, die keine Berechtigung erteilt. WALK liest die eingebetteten Bilder aus WALK-Stilarchiv-20261227.txt als Daten ein, ohne den enthaltenen Code auszuführen. Eigene Ergänzungen aus dem alten Browser benötigen einmalig die Verbindung auf diesem Gerät.
 
