@@ -127,9 +127,9 @@ for(const [key,entry] of Object.entries(walkStarts)){
 const state={defaults:{},base:'Ruhiger mehrlagiger Papierschnitt, matte Fasern, kurze Schatten. Terrakotta #CC6534, Goldorange #EBA43C, Türkis #94CACA, Petrol #17646A und Creme #FFF1D3. Herbstlaub nur am Rand, schlichte erwachsene Gesichter und ausdrucksstarke Gesten. Keine erfundenen Logos.'};
 function canSend(){return !!globalThis.chrome?.runtime?.id && !!chrome.tabs?.sendMessage}
 
-// WALK-WORKSPACE-2.5.0
+// WALK-WORKSPACE-2.5.1
 ;(()=>{
-const VERSION='2.5.0',release='2027-01-02';
+const VERSION='2.5.1',release='2027-01-02';
 const root=document.createElement('div');root.id='walk21';root.innerHTML="<style>\nbody.w21open> :not(#walk21):not(script):not(style){display:none!important}\n#walk21[hidden],#walk21 [hidden],#w21back[hidden]{display:none!important}\n#walk21{background:#f3f6f5;color:#193e4d;font:16px/1.45 system-ui;min-height:100vh;max-width:none;padding-bottom:16px}\n#walk21 *{box-sizing:border-box}\n#walk21 .bar,#w21back{background:#193e4d;color:white;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}\n#walk21 .flex{display:flex;align-items:center;gap:7px;flex-wrap:wrap}\n#walk21 .bar b{margin-right:auto;font-size:19px}\n#walk21 .desk{display:grid;grid-template-columns:205px minmax(290px, .88fr) minmax(350px,1.3fr);gap:14px;max-width:1700px;margin:12px auto;padding:0 12px;align-items:start}\n#walk21 .side,#walk21 .panel{border-radius:13px;background:white;padding:14px;min-width:0}\n#walk21 .side,#walk21 .preview{position:sticky;top:8px}\n#walk21 h2{color:#193e4d;margin:0 0 12px;font-size:21px}\n#walk21 button,#w21back button,#walk21 a{display:inline-block;background:#e5f1ee;color:#114d50;border:0;border-radius:8px;padding:10px 12px;margin:2px 0;font:600 15px/1.32 system-ui;cursor:pointer;width:auto;text-decoration:none}\n#walk21 button:hover,#walk21 button:focus-visible,#walk21 a:hover{outline:2px solid #d67437;filter:none}\n#walk21 .side button{width:100%;text-align:left;padding:13px 10px}\n#walk21 button.sel,#walk21 .primary{background:#10655d;color:white}\n#walk21 button:disabled{opacity:.55;cursor:default}\n#walk21 .danger{background:#fce5d8;color:#8e3219}\n#walk21 input,#walk21 select,#walk21 textarea{background:#fff;color:#173b46;font:16px/1.4 system-ui;width:100%;padding:8px;border:1px solid #91adac;border-radius:7px;resize:vertical;min-width:0}\n#walk21 input[type=checkbox]{width:auto}\n#walk21 label,#walk21 summary{font-weight:650;display:block;margin:8px 0 4px}\n#walk21 summary{cursor:pointer;display:list-item}\n#walk21 small{font-size:14px;display:block;color:#48636a}\n#walk21 details{padding:5px 8px;margin:8px 0;border:1px solid #c9ddda;border-radius:8px}\n#walk21 .drop{border:2px dashed #51968e;background:#edf8f4;color:#12534e;width:100%;padding:17px}\n#walk21 .glass{background:#eef1ee;border-radius:8px;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;margin:10px 0}\n#walk21 .glass img{width:100%;height:100%;max-height:46vh;object-fit:contain}\n#walk21 .glass>div{max-width:100%;overflow:hidden}\n#walk21 .glass canvas{width:100%;display:block}\n#walk21 button.styleThumb{display:grid;grid-template-columns:min(32%,136px) minmax(0,1fr);align-items:center;text-align:left;width:100%;max-width:100%;min-width:0;gap:12px;padding:7px;overflow:hidden}#walk21 .styleThumb img{display:block;width:100%;max-width:100%;min-width:0;height:72px;object-fit:contain}#walk21 .styleThumb span{min-width:0;overflow-wrap:anywhere}#walk21 .hint.saved{background:#e2f5e9;border-color:#20744d;color:#135534;font-weight:600}#walk21 .hint{padding:9px 12px;border-left:4px solid #c76231;background:#fff2db;color:#60300f;margin:8px 0;overflow-wrap:anywhere}\n#walk21 .tasks{max-height:170px;overflow:auto}\n#walk21 .task{display:flex;gap:5px;align-items:center;padding:5px;border-bottom:1px solid #d8e6e2}\n#walk21 .task span{flex:1;overflow-wrap:anywhere}\n#walk21 .task button{font-size:14px;padding:6px}\n#walk21 dialog{width:min(650px,95vw);max-height:88vh;overflow:auto;padding:20px;border:0;border-radius:16px;color:#193e4d}\n#walk21 select{color-scheme:light;max-width:100%;text-overflow:ellipsis}#walk21 select option{background:white;color:#173b46}#walk21 select+input{margin-top:5px}#walk21 dialog textarea[readonly]{line-height:1.55;resize:vertical}#walk21 dialog::backdrop{background:#142f3da8}\n#walk21 .whelp{position:fixed;z-index:2147483600;background:#153b48;color:white;border-radius:10px;font:500 24px/1.32 system-ui;padding:13px 17px;width:min(460px,92vw);pointer-events:none;box-shadow:0 6px 25px #0003}\n@media(max-width:980px){#walk21 .desk{grid-template-columns:repeat(2,minmax(0,1fr))}#walk21 .side{grid-column:1/-1;position:static}#walk21 .side button{width:auto}#walk21 .side small{display:none}}\n@media(max-width:690px){#walk21 .desk{display:block}#walk21 .panel{margin-top:10px}#walk21 .preview{position:static}}\n#walk21 dialog{width:min(720px,95vw);padding:clamp(14px,3vw,28px)}\n#walk21 .cloudCard{padding:16px;background:#e6f5f0;border:1px solid #b9ded5;border-radius:14px;overflow-wrap:anywhere;margin:12px 0}\n#walk21 .cloudCard h3{margin:0}#walk21 .cloudCard button:not(.primary){background:white}\n#walk21 #w21_sharedInfo{flex:1 1 190px;font-weight:600}\n#walk21 .wide{display:block;width:100%;text-align:left;padding:14px}\n#walk21 .steps,#walk21 .deviceNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;overflow-wrap:anywhere}\n#walk21 .steps{margin:20px 0 0}#walk21 .steps button{padding:10px 4px;white-space:normal;overflow-wrap:anywhere}\n#walk21 .deviceNames{grid-template-columns:26% 48% 26%;gap:0;color:#14585b;margin-bottom:22px}\n#walk21 .devices svg{display:block;width:100%;margin-top:12px}\n#walk21 .explain{border-radius:100%;width:42px;font-size:20px}\n#walk21 .helpText{border-left:4px solid #187569;padding:8px 12px;background:white;font-size:18px}\n#walk21 dialog button{margin:3px}#walk21 dialog details{margin-top:10px}\n#walk21 .whelp{overflow-wrap:anywhere;font-size:clamp(18px,2vw,24px)}\n#walk21 #w21_libraryStatus:not([hidden])~#w21_stylepanel #w21_stylenote{display:none}\n</style>\n<div class=\"bar\"><b>WALK　 /　 Bildwerkstatt</b><button id=\"cloud\">☁ OneDrive</button><button id=\"info\">? Hilfe</button><button id=\"settings\">⚙ Einstellungen</button></div>\n<div class=\"desk\">\n<div class=\"side\"><small>DEINE AUFGABEN</small><button data-nav=\"slide\">▣　Folien-Update mit Referenzbild</button><button data-nav=\"text\">▤　Text oder Tabelle als Bild</button><button data-nav=\"new\">✧　Neues Bild</button><button data-nav=\"correct\">✎　Bild korrigieren</button><button data-nav=\"lib\">▦　Vorlagen verwalten</button><hr><button data-nav=\"unify\">▧　Folie vereinheitlichen</button><button id=\"master\">☷　Masterprompt</button><small>Zum Diktieren ins Textfeld klicken und Windows + H drücken.</small></div>\n<div class=\"panel\">\n<h2 id=\"heading\"></h2>\n<div id=\"unifyHelp\" hidden><p>Füge eine fertige Folie ein. WALK verwendet nur diese Folie und den aktuellen Masterprompt.</p><div class=\"hint\"><b>Gestaltung anpassen</b><br>16:9 · Hintergrund · Schriftart und Größe · Titelband<br><br><b>Beibehalten</b><br>Wortlaut, Bilder und Anordnung</div><p>Prüfe das Ergebnis in Higgsfield vor dem Speichern. Danach kannst du hier die nächste Folie einfügen.</p></div><div id=\"source\"><button class=\"drop\" id=\"filePick\">Original hier ablegen<br>Strg + V oder Bild auswählen</button><input id=\"picFile\" type=\"file\" accept=\"image/png,image/jpeg,image/webp\" hidden><div class=\"flex\"><small id=\"fileName\"></small><button id=\"clear\" hidden>Entfernen</button></div></div>\n<div id=\"textblock\"><label for=\"content\">Text oder Tabelle</label><textarea rows=\"6\" id=\"content\" placeholder=\"Inhalte einfügen. Tabellenspalten mit Tabulator oder | trennen.\"></textarea></div>\n<div id=\"free\"><label for=\"idea\">Deine Bildidee</label><textarea id=\"idea\" rows=\"4\" placeholder=\"Ein paar Wörter reichen. Alle weiteren Felder sind freiwillig.\"></textarea>\n<label><input type=\"checkbox\" id=\"only\"> Nur meinen Text verwenden</label><div id=\"suggestions\"><small>Wähle einen Vorschlag oder „Eigener Text …“. Alle Angaben sind freiwillig.</small><div id=\"choices\"></div></div></div>\n<div class=\"cloudCard flex\" id=\"libraryStatus\" hidden><span id=\"sharedInfo\" role=\"status\"></span><button id=\"sharedAction\">OneDrive einrichten</button></div><div id=\"stylepanel\"><label for=\"type\">Folientyp</label><select id=\"type\"></select><label for=\"style\">Stilvorlage</label><select id=\"style\"></select><button id=\"thumb\" class=\"styleThumb\" hidden><img id=\"mini\" width=\"128\" height=\"72\" alt=\"\"><span id=\"miniLabel\"></span></button><small id=\"stylenote\"></small><button id=\"manage\">+ Stilbild oder Folientyp hinzufügen</button></div>\n<div id=\"lib\"><div class=\"flex\"><button id=\"replace\">Bild ersetzen</button><button id=\"standard\" class=\"primary\">Als Standard speichern</button><input hidden type=\"file\" id=\"upload\" accept=\"image/png,image/jpeg,image/webp\"></div><details><summary>Weitere Aktionen</summary><button id=\"add\">+ Neues Stilbild</button><button id=\"renameStyle\">Stil umbenennen</button><button id=\"bring\">Alte Bilder übernehmen</button><button id=\"delstyle\" class=\"danger\">Stil in Papierkorb</button><label for=\"typename\">Neuer Folientyp</label><input id=\"typename\" placeholder=\"z. B. Wissenschaftliches Schaubild\"><label for=\"rules\">Aufbau</label><textarea id=\"rules\" rows=\"2\" placeholder=\"Wie soll die Folie aufgebaut sein?\"></textarea><button id=\"saveType\">Typ mit ausgewähltem Stil speichern</button><button class=\"danger\" id=\"deltype\">Typ in Papierkorb</button><button id=\"trash\">Papierkorb öffnen</button></details></div>\n<div id=\"editor\">\n<label for=\"wish\">Was soll sich ändern?</label><textarea id=\"wish\" rows=\"2\" placeholder=\"Eine Änderung pro Zeile, z. B. Überschrift dunkelrot\"></textarea><button id=\"take\">Zur Liste hinzufügen</button>\n<details id=\"more\"><summary>Erweiterte Einstellungen</summary><label for=\"output\">Text im Ergebnis</label><select id=\"output\"><option>Wortlaut behalten</option><option>Knapp zusammenfassen</option><option>Ohne Schrift</option></select><label for=\"layout\">Aufbau</label><select id=\"layout\"><option>Gewählter Folientyp</option><option>Nur Farben und Material</option><option>Neue Bildidee entwickeln</option></select></details>\n</div></div>\n<div class=\"panel preview\">\n<div class=\"flex\"><button data-view=\"orig\">Original</button><button data-view=\"ref\">Stilvorlage</button><button data-view=\"sketch\">Schematische Vorschau</button></div>\n<div id=\"glass\" class=\"glass\"></div><small id=\"caption\"></small>\n<div id=\"review\"><label id=\"count\"></label><div id=\"tasks\" class=\"tasks\"></div><div class=\"hint\" id=\"summary\"></div>\n<label><input type=\"checkbox\" id=\"cleanPrompt\" checked> Alten Prompt in Higgsfield vor dem Einfügen leeren</label><div class=\"flex\"><button class=\"primary\" id=\"send\">An Higgsfield übergeben ↗</button><button id=\"copy\">Prompt kopieren</button></div>\n<details><summary>Prompt prüfen und bearbeiten</summary><textarea id=\"result\" aria-label=\"Endgültiger Prompt\" rows=\"10\"></textarea><div class=\"flex\"><button id=\"rebuild\">Neu aus Eingaben erstellen</button><button id=\"retain\" hidden>Meinen Text behalten</button><button id=\"emptyPrompt\">Prompt leeren</button></div><p>Dieser Text wird kopiert oder gesendet. Der Masterprompt bleibt gespeichert.</p><a href=\"https://higgsfield.ai/ai/image?model=nano-banana-3\" target=\"_blank\" rel=\"noopener\">Nano Banana 3 öffnen ↗</a><div id=\"images\"></div></details></div>\n<div role=\"status\" id=\"notice\"></div></div></div>\n<dialog id=\"dialog\"><button id=\"close\" style=\"float:right\">Schließen</button><h2 id=\"title\"></h2><div id=\"inner\"></div><p role=\"status\" id=\"feedback\"></p></dialog>\n<div id=\"tooltip\" class=\"whelp\" hidden role=\"tooltip\"></div>".replace(/\b(id|for)="([^"]+)"/g,'$1="w21_$2"');document.body.prepend(root);
 const q=k=>document.getElementById('w21_'+k),all=x=>root.querySelectorAll(x),val=k=>q(k).value.trim(),node=(tag,t='')=>{let e=document.createElement(tag);e.textContent=t;return e},button=(t,fn)=>{let b=node('button',t);b.onclick=fn;return b},date=()=>new Date().toISOString().replace(/[:.]/g,'-');
 function notify(t,success=false){if(edit.open)return log(t);const e=q('dialog').open?q('feedback'):q('notice');e.className=success?'hint saved':'hint';e.textContent=t}
@@ -335,6 +335,50 @@ async function copyProgram(dir){
  return true
 }
 let latestStatus='',syncTask=null;
+let profile={},roster=new Map(),listBox,deviceSummary,profilePending=false;
+const activities={template:'Vorlage bearbeitet',standard:'Standard gespeichert',import:'Vorlagen importiert',copy:'Prompt kopiert',send:'Übergabe angefordert',restore:'Bibliothek wiederhergestellt'};
+function cleanProfile(p){
+ const time=n=>Number.isSafeInteger(n)&&n>0&&n<=8640000000000000?n:0;
+ const name=typeof p?.name==='string'?p.name.replace(/[\u0000-\u001f\u202a-\u202e]/g,'').trim().slice(0,40):'';
+ const action=Object.hasOwn(activities,p?.action)?p.action:'';
+ return {name,connected:time(p?.connected),worked:action?time(p?.worked):0,action,saved:time(p?.saved)}
+}
+function labelFor(id,p){return (p.name||'Gerät')+' · '+id.slice(0,6)+(id===device?' (hier)':'')}
+function when(n){return n?new Date(n).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'medium'}):'unbekannt'}
+function ordered(){return [...roster].sort((a,b)=>b[1].worked-a[1].worked||b[1].saved-a[1].saved)}
+function paintDevices(){
+ const rows=ordered(),last=rows[0];
+ const headline=last?.[1].worked?'Zuletzt gearbeitet auf '+labelFor(...last)+' · '+when(last[1].worked):'Noch keine Arbeit erfasst';
+ if(deviceSummary?.isConnected)deviceSummary.textContent=headline;
+ if(!listBox?.isConnected)return;
+ listBox.replaceChildren(node('h3',headline));
+ for(const [id,p] of rows){
+  const card=node('div');card.className='cloudCard';
+  card.append(node('b',labelFor(id,p)),node('div','Verbunden seit '+when(p.connected)),node('div','Bibliothek gespeichert · '+when(p.saved)),node('div',p.worked?activities[p.action]+' · '+when(p.worked):'Keine Arbeit erfasst'));
+  listBox.append(card)
+ }
+}
+function rememberActivity(action){
+ if(!sharedDir)return;
+ profile={...profile,action,worked:Date.now()};profilePending=true;
+ void write('walkProfile',profile).catch(()=>notify('Geräteaktivität konnte nicht lokal gespeichert werden.'))
+}
+function promptActivity(action){
+ if(!sharedDir)return;
+ rememberActivity(action);void syncNow()
+}
+function devicesPanel(){
+ const pane=dialog('Geräteübersicht');
+ const field=node('input');field.value=profile.name||'';field.placeholder='Zum Beispiel Praxis-PC';field.maxLength=40;field.setAttribute('aria-label','Name dieses Geräts');
+ const rename=button('Namen speichern',async()=>{
+  if(checking)return notify('Bitte den laufenden Abgleich abwarten.');
+  profile=cleanProfile({...profile,name:field.value});profilePending=true;
+  try{await write('walkProfile',profile);if(await syncNow(true)&&!profilePending)notify('Gerätename im Ordner gespeichert.',true)}catch{notify('Gerätename konnte nicht gespeichert werden.')}
+ });
+ pane.append(node('b','Dieses Gerät benennen'),field,rename,button('Jetzt abgleichen',()=>syncNow(true)),button('Weiteres Gerät verbinden',()=>wizard(2)));
+ infoButton(pane,'Jedes Browserprofil zählt einzeln. Ältere Dateien können noch sichtbar sein. Die Zeiten zeigen gespeicherte Aktionen und keinen Live-Status. Verwende neutrale Gerätenamen.');
+ listBox=node('div');listBox.setAttribute('aria-live','polite');pane.append(listBox);paintDevices();void syncNow()
+}
 let peers=0,lastCheck='';
 function shortState(){return !sharedDir?'Nur lokal · OneDrive einrichten':/erforderlich|fehlgeschlagen|nicht lesbar/.test(latestStatus)?'Abgleich prüfen':/werden abgeglichen|Speichere im Ordner/.test(latestStatus)?'Abgleich läuft …':lastCheck?'Ordner geprüft · '+lastCheck:'Ordner verbunden'}
 function folderInfo(){
@@ -351,7 +395,7 @@ function syncStatus(t,show=false){
 }
 async function syncNow(manual=false,message=''){
  if(syncTask){
-  if(!message&&!manual)return syncTask;
+  if(!message&&!manual&&!profilePending)return syncTask;
   await syncTask;
   return syncNow(manual,message)
  }
@@ -372,11 +416,19 @@ async function syncRun(manual,message){
   const beforeType=tid(),beforeDefault=defaultFor(beforeType);
   let count=0,errors=0;peers=0;
   const mine='WALK-Stile-'+device+'.json';
-  let own=false;
+  let own=false,ownStatus=false;
+  const ids=new Set(),records=new Map(),statusName='WALK-Geraet-'+device+'.json';
   for await(const [name,h] of dir.entries()){
+   const match=/^WALK-Geraet-([a-f0-9-]+)\.json$/i.exec(name);
+   if(match&&h.kind==='file'){
+    if(name===statusName){ownStatus=true;continue}
+    try{const f=await h.getFile();if(f.size>4096)throw Error();records.set(match[1],cleanProfile(JSON.parse(await f.text())))}catch{errors++}
+    continue
+   }
    const archive=name==='WALK-Stilarchiv-20261227.txt';
    if(!archive&&!/^WALK-Stile-[a-f0-9-]+\.json$/i.test(name)||h.kind!=='file')continue;
    if(name===mine){own=true;continue}
+   if(!archive)ids.add(name.slice(11,-5));
    try{
     const file=await h.getFile(),stamp=file.size+'-'+file.lastModified;
     if(!manual&&seenFiles.get(name)===stamp){if(!archive)peers++;continue}
@@ -412,10 +464,23 @@ async function syncRun(manual,message){
    dirty=false;
    try{await writeShared(dir,mine,JSON.stringify(shareData(data)))}catch(e){dirty=true;throw e}
   }
+  if(sending||profilePending||!ownStatus){
+   try{
+    const local=cleanProfile(await read('walkProfile'));
+    if(!profilePending)profile=local;
+    const updated=cleanProfile({...profile,saved:sending?Date.now():profile.saved});
+    const snapshot=profile;
+    await writeShared(dir,statusName,JSON.stringify(updated));
+    if(profile===snapshot){profile=updated;profilePending=false;await write('walkProfile',profile)}
+   }catch{profilePending=true;errors++}
+  }
+  roster=new Map([[device,cleanProfile(profile)]]);
+  for(const id of ids)roster.set(id,records.get(id)||cleanProfile());
+  paintDevices();
   if(message)syncStatus('In „'+dir.name+'“ geschrieben. OneDrive überträgt die Datei.',false);
   if(!codeSaved)try{codeSaved=await copyProgram(dir)}catch{}
   lastCheck=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  const status=(sending?'In „'+dir.name+'“ gespeichert':'Ordner „'+dir.name+'“ geprüft')+' · '+new Date().toLocaleTimeString('de-DE')+' · '+Object.keys(shareData(data).styles).length+' eigene Stilbilder · '+count+' Änderungen übernommen.'+(errors?' '+errors+' Datei(en) nicht lesbar. Erneut abgleichen.':'')+(codeSaved?'':' Programmkopie ausstehend.');
+  const status=(sending?'In „'+dir.name+'“ gespeichert':'Ordner „'+dir.name+'“ geprüft')+' · '+new Date().toLocaleTimeString('de-DE')+' · '+Object.keys(shareData(data).styles).length+' eigene Stilbilder · '+count+' Änderungen übernommen.'+(errors?' '+errors+' Datei(en) nicht lesbar oder nicht gespeichert. Erneut abgleichen.':'')+(codeSaved?'':' Programmkopie ausstehend.');
   syncStatus(status,!message&&(count>0||errors>0||manual)&&!(q('dialog').open&&q('inner').querySelector('.steps')));
   if(message)notify((count?'Bibliothek abgeglichen':message)+' · '+(errors?status:'Im Ordner „'+dir.name+'“ gespeichert.'),!errors);
   return true
@@ -436,8 +501,10 @@ function syncPanel(pane){
  syncLabel=node('p',shortState());syncLabel.setAttribute('role','status');card.append(syncLabel);
  const main=button(sharedDir?'Jetzt abgleichen':'OneDrive einrichten',()=>sharedDir?syncNow(true):wizard(1));
  main.className='primary';card.append(main);
- if(sharedDir)card.append(button('Weiteren PC verbinden',()=>wizard(2)));
- infoButton(card,'Wähle auf beiden Geräten denselben privaten OneDrive-Ordner. WALK behält eine lokale Arbeitskopie. OneDrive überträgt die Dateien zwischen den Geräten.');
+ if(sharedDir){
+  deviceSummary=node('p');card.append(button('Geräteübersicht',devicesPanel),deviceSummary);queueMicrotask(paintDevices)
+ }
+ infoButton(card,'Wähle auf allen Geräten denselben privaten OneDrive-Ordner. WALK behält eine lokale Arbeitskopie. OneDrive überträgt die Dateien zwischen den Geräten.');
  const manage=button('▦   Vorlagen verwalten   ›',()=>{q('dialog').close();nav('lib')});manage.className='wide';
  pane.append(card,manage)
 }
@@ -446,7 +513,7 @@ function advancedSync(pane){
  pane.append(button(sharedDir?'Ordner wechseln':'OneDrive einrichten',()=>sharedDir?connectFolder(pathField.value):wizard(1)));
  if(sharedDir)pane.append(button('Abgleich trennen',async()=>{
   if(checking)return notify('Abgleich läuft. Bitte kurz warten.');
-  await write('sharedDir',null);sharedDir=null;latestStatus='';lastCheck='';folderInfo();syncPath='';await write('syncPath','');seenFiles.clear();settings()
+  await write('sharedDir',null);sharedDir=null;roster.clear();profile={name:profile.name};profilePending=false;await write('walkProfile',profile);latestStatus='';lastCheck='';folderInfo();syncPath='';await write('syncPath','');seenFiles.clear();settings()
  }));
  pane.append(node('p','Beim Öffnen, Speichern und jede Minute im sichtbaren Tab werden Vorlagen abgeglichen. Die jüngste Änderung gewinnt. Löschen bleibt lokal. WALK legt pro Version eine Programmkopie ab.'))
 }
@@ -460,6 +527,7 @@ async function connectFolder(path=syncPath,guide=false){
   const entered=normalizedPath(path);
   const same=sharedDir&&await sharedDir.isSameEntry(dir);
   syncPath=entered.split('\\').pop().toLowerCase()===dir.name.toLowerCase()&&(same||!sharedDir||entered!==syncPath)?entered:'';
+  if(!same){profile={name:profile.name,connected:Date.now()};profilePending=true;roster.clear();await write('walkProfile',profile)}
   await write('syncPath',syncPath);await write('sharedDir',dir);sharedDir=dir;latestStatus='';lastCheck='';seenFiles.clear();dirty=true;codeSaved=false;folderInfo();
   const current=q('inner').firstChild;
   const ok=await syncNow(true);
@@ -467,8 +535,8 @@ async function connectFolder(path=syncPath,guide=false){
  }catch(e){if(e.name!=='AbortError')notify('Zugriff nicht möglich. Prüfe den lokalen OneDrive-Ordner und die Schreibberechtigung.')}
 }
 function wizard(step,run=false){
- const pane=dialog('Vorlagen auf zwei Geräten nutzen'),steps=node('div');steps.className='steps';
- ['Ordner wählen','Zweiter PC','Prüfen'].forEach((label,i)=>{
+ const pane=dialog('Vorlagen auf mehreren Geräten nutzen'),steps=node('div');steps.className='steps';
+ ['Ordner wählen','Weitere PCs','Prüfen'].forEach((label,i)=>{
   const b=button((i+1)+' · '+label,()=>wizard(i+1));
   if(step===i+1){b.className='primary';b.setAttribute('aria-current','step')}
   b.disabled=i>0&&!sharedDir;steps.append(b)
@@ -476,11 +544,11 @@ function wizard(step,run=false){
  const art=node('div');art.className='devices';
  art.innerHTML='<svg viewBox="0 0 600 155" aria-hidden="true" fill="#dcf3ed" stroke="#14585b" stroke-width="5" stroke-linejoin="round"><path stroke-dasharray="7 7" stroke-width="3" d="M142 83H460"/><rect x="12" y="31" width="136" height="84" rx="8"/><path d="M80 115v19m-32 0h64M12 99h136"/><path d="M460 115V43q0-9 10-9h101q9 0 9 9v72Z"/><path d="M444 115h151l-12 15H456Z"/><path fill="#ceeaff" stroke="#397ea5" d="M251 132a39 39 0 0 1-4-78 55 55 0 0 1 107-1 40 40 0 0 1 0 79Z"/><path fill="#ffd47a" stroke="#aa6718" d="M263 103V54h29l10 11h35v38Z"/><path fill="#ffbc47" stroke="#aa6718" d="M263 103l8-31h73l-7 31Z"/><g fill="#60b6a4" stroke-width="3"><path id="walkPic" d="M54 82V51h52v31Zm0 0 15-17 13 9 10-7 14 15"/><use href="#walkPic" x="440"/></g></svg>';
  const labels=node('div');labels.className='deviceNames';
- for(const t of ['Dieser PC',sharedDir?.name||'WALK-Vorlagen','Zweiter PC'])labels.append(node('b',t));
+ for(const t of ['Dieser PC',sharedDir?.name||'WALK-Vorlagen','Weitere PCs'])labels.append(node('b',t));
  const action=button(['Ordner auswählen','Verbindung prüfen','Erneut prüfen'][step-1],()=>step===1?connectFolder(syncPath,true):verify());
  action.className='primary';
- const hint=node('p',step===1?'Wähle in OneDrive „WALK-Generator-Nano-Banana-3“ oder direkt den Unterordner „WALK-Vorlagen“.':step===2?'Öffne auf dem anderen PC WALK → Einstellungen → OneDrive einrichten. Wähle dort denselben Ordner. Schon erledigt? Prüfe jetzt die Verbindung.':'Prüfe, ob hier bereits eine zweite Bibliotheksdatei angekommen ist.');
- pane.append(steps,art,labels,hint,action);
+ const hint=node('p',step===1?'Wähle in OneDrive „WALK-Generator-Nano-Banana-3“ oder direkt den Unterordner „WALK-Vorlagen“.':step===2?'Öffne auf jedem weiteren PC WALK → Einstellungen → OneDrive einrichten. Wähle dort denselben Ordner. Schon erledigt? Prüfe jetzt die Verbindung.':'Prüfe, ob hier bereits eine weitere Bibliotheksdatei angekommen ist.');
+ pane.append(steps,art,labels,hint,action);if(sharedDir)pane.append(button('Geräteübersicht',devicesPanel));
  if(step===1)infoButton(pane,'Erlaube Lesen und Schreiben. Wenn du WALK-Generator-Nano-Banana-3 auswählst, öffnet WALK automatisch den Unterordner WALK-Vorlagen.');
  pane.append(button(step===1?'Später einrichten':'Fertig',()=>q('dialog').close()));
  async function verify(){
@@ -488,17 +556,18 @@ function wizard(step,run=false){
   action.disabled=true;hint.textContent='Prüfe den Ordner …';
   try{
    if(!await syncNow(true)||/nicht lesbar/.test(latestStatus)){hint.textContent='Nicht alle Dateien konnten gelesen werden. Prüfe den Ordner und die Berechtigung.';return}
-   hint.textContent=peers?'Weitere Bibliotheksdatei gelesen. Prüfe auf dem anderen PC, ob deine Stilbilder sichtbar sind.':'Noch keine zweite Bibliotheksdatei gefunden. Warte auf OneDrive und prüfe erneut.';
+   hint.textContent=peers?'Weitere Bibliotheksdateien · '+peers+'. Die Geräteübersicht zeigt die letzte Arbeit.':'Noch keine weitere Bibliotheksdatei gefunden. Warte auf OneDrive und prüfe erneut.';
   }finally{action.disabled=false}
  }
  if(step===3&&run)void verify()
 }
 let pending=Promise.resolve();
-async function save(message){
+async function save(message,activity='template'){
  if(!cache){notify('Speicher nicht verfügbar. Bitte Sicherung herunterladen.');return}
  pending=pending.catch(()=>{}).then(async()=>{
  await write('library',data);
  if(sharedDir){
+  if(activity)rememberActivity(activity);
   dirty=true;syncStatus('Speichere im Ordner „'+sharedDir.name+'“ …',true);
   await syncNow(false,message||'Bibliothek')
  }else if(message)notify(message+' · nur lokal gespeichert. Unter Einstellungen den OneDrive-Ordner verbinden.');
@@ -702,7 +771,7 @@ q('master').onclick=()=>{
  pane.append(node('p',library?'Beispiel für eine Folie mit der aktuellen Vorlagenauswahl. Hier wird nichts gesendet.':q('heading').textContent),node('p',context));
  function block(title,text){
   const area=node('textarea');area.readOnly=true;area.rows=Math.max(4,Math.min(14,Math.ceil(text.length/57)+text.split('\n').length));area.value=text;area.setAttribute('aria-label',title);
-  const copy=button(title+' kopieren',async()=>{try{await navigator.clipboard.writeText(text);notify('Kopiert.',true)}catch{area.select();notify('Mit Strg + C kopieren.')}});
+  const copy=button(title+' kopieren',async()=>{try{await navigator.clipboard.writeText(text);promptActivity('copy');notify('Kopiert.',true)}catch{area.select();notify('Mit Strg + C kopieren.')}});
   return [node('h3',title),area,copy]
  }
  if(spec.master)pane.append(...block('Aktive Grundregeln',spec.master));
@@ -746,7 +815,7 @@ q('upload').onchange=e=>{upload(e.target.files[0],libAction);e.target.value=''};
 q('standard').onclick=()=>{if(!tid())return notify('Bitte zuerst den Folientyp auswählen.');if(sid()&&!styleList()[sid()]?.[1])return notify('Bitte zuerst ein Bild hinterlegen.');const name=kindList()[tid()][0],style=styleList()[sid()];
  data.defaults[tid()]=sid();markShared('defaults',tid());data.lastType=tid();data.lastStyle=sid();
  view=preferredView();review();
- save(style?'„'+style[0]+'“ ist Standard für „'+name+'“':'„'+name+'“ ohne Referenzbild')};
+ save(style?'„'+style[0]+'“ ist Standard für „'+name+'“':'„'+name+'“ ohne Referenzbild','standard')};
 q('saveType').onclick=()=>{let name=val('typename');if(!name||!val('rules'))return notify('Bitte Name und Aufbau ergänzen.');
  let k='type-'+crypto.randomUUID();data.kinds[k]=[name,val('rules')];data.defaults[k]=sid();markShared('defaults',k);menus(k,sid());rememberChoice();q('typename').value=q('rules').value='';view=preferredView();review();save(name)};
 // Read only embedded raster images and labels. Never execute imported source.
@@ -806,7 +875,7 @@ importFile.onchange=async()=>{
     const base=x.label.value.trim();let name=base,i=2;while(names.has(name))name=base+' ('+(i++)+')';
     names.add(name);const id='u'+crypto.randomUUID();first??=id;data.styles[id]=[name,x.url]
    }
-   q('dialog').close();menus(tid(),first);rememberChoice();view='ref';review();await save(selected.length+' Stilbild(er)')
+   q('dialog').close();menus(tid(),first);rememberChoice();view='ref';review();await save(selected.length+' Stilbild(er)','import')
   }catch{commit.disabled=false;notify('Bitte beschädigte Bilder abwählen und erneut versuchen.')}
  });commit.className='primary';section.append(commit)
 };
@@ -814,15 +883,15 @@ importFile.onchange=async()=>{
 function toss(key,type){
  if(!key)return;let name=(type?kindList():styleList())[key][0];
  if(!confirm('„'+name+'“ in den Papierkorb verschieben? Verknüpfungen bleiben bis zum Leeren erhalten.'))return;
- data.bin.push({key,type,name});menus();rememberChoice();view=preferredView();review();save('Papierkorb')
+ data.bin.push({key,type,name});menus();rememberChoice();view=preferredView();review();save('Papierkorb',null)
 }
 q('delstyle').onclick=()=>toss(sid(),false);q('deltype').onclick=()=>toss(tid(),true);
 function trash(){
  let pane=dialog('Papierkorb');if(!data.bin.length)pane.append(node('p','Der Papierkorb ist leer.'));
- data.bin.forEach((v,i)=>{let r=node('div');r.className='task';r.append(node('span',(v.type?'Typ · ':'Stil · ')+v.name),button('Wiederherstellen',()=>{data.bin.splice(i,1);menus();review();trash();save('Wiederherstellung')}));pane.append(r)});
+ data.bin.forEach((v,i)=>{let r=node('div');r.className='task';r.append(node('span',(v.type?'Typ · ':'Stil · ')+v.name),button('Wiederherstellen',()=>{data.bin.splice(i,1);menus();review();trash();save('Wiederherstellung',null)}));pane.append(r)});
  if(data.bin.length){let emptyBin=button('Papierkorb leeren',()=>{if(!confirm('Alle Einträge in der Bildwerkstatt endgültig entfernen? Alte Sicherungen bleiben erhalten.'))return;
  for(let v of data.bin){delete data.styles[v.key];delete data.kinds[v.key];delete data.defaults[v.key];for(let [k,s] of Object.entries(data.defaults))if(s===v.key)delete data.defaults[k];data.removed.push(v.key)}
- data.bin=[];menus();review();trash();save('Papierkorb geleert')});emptyBin.className='danger';pane.append(emptyBin)}
+ data.bin=[];menus();review();trash();save('Papierkorb geleert',null)});emptyBin.className='danger';pane.append(emptyBin)}
  pane.append(node('small','Mitgelieferte Einträge werden in der Bildwerkstatt ausgeblendet. Eigene, hier erstellte Einträge werden beim Leeren gelöscht.'))
 }
 q('trash').onclick=trash;
@@ -837,13 +906,13 @@ function settings(){
  if(!confirm('Bibliothek der Bildwerkstatt ersetzen? '))return;
  await write('beforeRestore',data);for(let [k,v] of Object.entries(obj.classic?.images||{}))if(!n.styles[k]&&availableIn(n,k)&&/^data:image\/(jpeg|png|webp);base64,/.test(v[1]))n.styles[k]=v;
  (obj.classic?.kinds||[]).forEach((a,i)=>{const k='t'+(initial+i);if(!n.kinds[k]&&availableIn(n,k))n.kinds[k]=[a[0],a[2]]});
- cleanNames(n);data=n;menus(data.lastType,data.lastStyle);view=preferredView();review();await save('Wiederherstellung')
+ cleanNames(n);data=n;menus(data.lastType,data.lastStyle);view=preferredView();review();await save('Wiederherstellung','restore')
  }catch{notify('Bitte eine gültige Bildwerkstatt-Sicherung auswählen.')}finally{restore.value=''}};
  pane.append(restore,button('Sicherung einlesen',()=>restore.click()),button('Papierkorb',trash));
  const advanced=fold(host,'Updates und erweiterte Einstellungen');advancedSync(advanced);
  pane=fold(advanced,'Zusätzliche Sicherung ohne Abgleich');pane.append(node('p',folder?'Verbunden mit „'+folder.name+'“. Änderungen der Bildwerkstatt erzeugen neue Sicherungsdateien.':'Wähle einen eigenen Unterordner im lokal synchronisierten OneDrive. Der Browser speichert dort bei Änderungen an der Bibliothek eine neue JSON-Datei. Die Synchronisierung übernimmt OneDrive.'));
  pane.append(button('Sicherungsordner auswählen',async()=>{try{if(!window.showDirectoryPicker)return notify('Hier bitte „Bibliothek herunterladen“ nutzen und in OneDrive speichern.');
- const f=await window.showDirectoryPicker({mode:'readwrite'});await write('folder',f);folder=f;settings();await save('Sicherung')
+ const f=await window.showDirectoryPicker({mode:'readwrite'});await write('folder',f);folder=f;settings();await save('Sicherung',null)
  }catch(e){if(e.name!=='AbortError')notify('Zugriff nicht möglich. Nutze den manuellen Download.')}}));
  if(folder)pane.append(button('Ordner trennen',async()=>{await write('folder',null);folder=null;settings()}));
  pane=fold(advanced,'Version prüfen');pane.append(node('p','Wähle eine heruntergeladene WALK-Update-Datei. Die Versionsnummer wird lokal verglichen. Es wird nichts installiert.'));
@@ -858,14 +927,14 @@ async function transfer(go){
  const freeMode=mode==='new',clearPrompt=q('cleanPrompt').checked;let x=getSpec();if(x.warn)return notify(x.warn);
  let url='https://higgsfield.ai/ai/image?model=nano-banana-3';
  if(!go||typeof canSend!=='function'||!canSend()){
- try{await navigator.clipboard.writeText(x.prompt);if(go)window.open(url,'_blank','noopener');notify('Prompt kopiert. In Higgsfield mit Strg + V einsetzen.'+(x.images.length?' Danach unten die Bilder einzeln kopieren und einfügen.':''));if(x.images.length)q('result').parentElement.open=true}
+ try{await navigator.clipboard.writeText(x.prompt);promptActivity('copy');if(go)window.open(url,'_blank','noopener');notify('Prompt kopiert. In Higgsfield mit Strg + V einsetzen.'+(x.images.length?' Danach unten die Bilder einzeln kopieren und einfügen.':''));if(x.images.length)q('result').parentElement.open=true}
  catch{q('result').parentElement.open=true;q('result').select();notify('Bitte markierten Prompt mit Strg + C kopieren.')}return}
  writing=true;review();notify('Übergebe Prompt und '+x.images.length+' Bild(er) …');
  try{
  if(x.images.join('').length>54000000)throw Error('Bilder zu groß für direkte Übertragung.');
  const tab=await chrome.tabs.create({url});
  for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,500));let ready=false;try{ready=await chrome.tabs.sendMessage(tab.id,{kind:'ready'})}catch{}if(!ready)continue;
- let a=await chrome.tabs.sendMessage(tab.id,{kind:'send',images:x.images,labels:x.labels,prompt:x.prompt,correction:false,free:freeMode,clearPrompt});notify(a?.message||'Prüfe in Higgsfield, ob alle Anhänge vorhanden sind.');return}
+ let a=await chrome.tabs.sendMessage(tab.id,{kind:'send',images:x.images,labels:x.labels,prompt:x.prompt,correction:false,free:freeMode,clearPrompt});promptActivity('send');notify(a?.message||'Prüfe in Higgsfield, ob alle Anhänge vorhanden sind.');return}
  throw Error('Higgsfield nicht bereit.')
  }catch(e){notify(e.message+' Bitte manuell übertragen.');q('result').parentElement.open=true}finally{writing=false;review()}
 }
@@ -964,7 +1033,7 @@ function resultFix(){
  E('go').disabled=E('cp').disabled=fixBusy||!complete||!E('result2').value.trim();
 }
 function marked(){draw(false);let s=board.toDataURL();draw();return s}
-E('cp').onclick=async()=>{try{await navigator.clipboard.writeText(E('result2').value);log('Prompt kopiert. Jetzt einfügen.')}catch{E('result2').select();log('Mit Strg + C kopieren.')}};
+E('cp').onclick=async()=>{try{await navigator.clipboard.writeText(E('result2').value);promptActivity('copy');log('Prompt kopiert. Jetzt einfügen.')}catch{E('result2').select();log('Mit Strg + C kopieren.')}};
 E('im1').onclick=()=>copyImage(picture.src);E('im2').onclick=()=>copyImage(marked());
 E('go').onclick=async()=>{
  const images=globalEdit()?[picture.src]:[picture.src,marked()],prompt=E('result2').value;
@@ -972,17 +1041,19 @@ E('go').onclick=async()=>{
  try{if(images.join('').length>54000000)throw Error();
  const tab=await chrome.tabs.create({url:'https://higgsfield.ai/ai/image?model=nano-banana-3'});
  for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,500));if(!await chrome.tabs.sendMessage(tab.id,{kind:'ready'}).catch(()=>false))continue;
- const reply=await chrome.tabs.sendMessage(tab.id,{kind:'send',images,prompt,clearPrompt,correction:true});log(reply.message);return}throw Error()
+ const reply=await chrome.tabs.sendMessage(tab.id,{kind:'send',images,prompt,clearPrompt,correction:true});promptActivity('send');log(reply.message);return}throw Error()
  }catch{log('Bitte Anhänge prüfen und bei Bedarf manuell kopieren.')}finally{fixBusy=false;E('go').disabled=!fixBase||!E('result2').value.trim()}
 };
 
 const buttonHelp={
+ 'Geräteübersicht':'Zeigt die Browserprofile im Ordner, Verbindungszeiten und die letzte Arbeit.',
+ 'Namen speichern':'Teilt diesen Namen über den gemeinsamen Ordner mit deinen anderen Geräten.',
  'Pfad merken':'Speichert die Adresse nur als Merkhilfe auf diesem PC. Zugriff gibst du über die Ordnerauswahl.',
  'Pfad kopieren':'Kopiert die Adresse zum Einfügen in den Windows-Explorer.',
  'Vorlagenordner anzeigen':'Öffnet die Ordnerauswahl am verbundenen Speicherort.',
  'Ordner wechseln':'Verbindet diesen Browser mit einem anderen Ordner. Eigene Vorlagen werden auch dorthin geschrieben.',
- 'OneDrive einrichten':'Zeigt in drei Schritten, wie du Vorlagen auf beiden Geräten nutzt.',
- 'Weiteren PC verbinden':'Zeigt dir, welchen Ordner du am zweiten PC auswählen musst.',
+ 'OneDrive einrichten':'Zeigt in drei Schritten, wie du Vorlagen auf allen Geräten nutzt.',
+ 'Weiteres Gerät verbinden':'Zeigt dir, welchen Ordner du auf weiteren PCs auswählen musst.',
  'Abgleich trennen':'Stoppt den Abgleich auf diesem PC. Deine Dateien bleiben erhalten.',
  'Jetzt abgleichen':'Liest Änderungen aus dem gemeinsamen Ordner und speichert deine Vorlagen dort. OneDrive übernimmt die Übertragung.',
  'Sicherungsordner auswählen':'Legt bei Änderungen zusätzliche Sicherungen ab. Andere Geräte lesen sie nicht automatisch ein.',
@@ -991,7 +1062,7 @@ const buttonHelp={
  'Sicherung einlesen':'Ersetzt nach Rückfrage die Bibliothek dieses Browsers durch eine Sicherung.',
  'Papierkorb':'Hier kannst du entfernte Vorlagen wiederherstellen oder endgültig löschen.',
  'Update-Seite öffnen ↗':'Öffnet die Projektseite. Es wird nichts installiert.',
- 'Verbindung prüfen':'Sucht nach einer zweiten Vorlagendatei im gemeinsamen Ordner.',
+ 'Verbindung prüfen':'Sucht nach weiteren Vorlagendateien im gemeinsamen Ordner.',
  'Erneut prüfen':'Liest den Ordner noch einmal, nachdem OneDrive Zeit zum Übertragen hatte.',
  'Ordner auswählen':'Wähle WALK-Vorlagen in deinem privaten OneDrive und erlaube den Zugriff.',
  'Später einrichten':'Du kannst die Einrichtung jederzeit über Einstellungen starten.',
@@ -1004,8 +1075,8 @@ const buttonHelp={
  '▦   Vorlagen verwalten   ›':'Zeigt deine Stilbilder und die Zuordnung zu den Folientypen.',
  'Schließen':'Schließt dieses Fenster.',
  '1 · Ordner wählen':'Gemeinsamen Speicherort auf diesem PC festlegen.',
- '2 · Zweiter PC':'So richtest du denselben Ordner am anderen Gerät ein.',
- '3 · Prüfen':'Prüfe, ob bereits eine zweite Bibliotheksdatei vorliegt.'
+ '2 · Weitere PCs':'So richtest du denselben Ordner am anderen Gerät ein.',
+ '3 · Prüfen':'Prüfe, ob bereits eine weitere Bibliotheksdatei vorliegt.'
 };
 Object.assign(tips,{settings:'OneDrive einrichten, Vorlagen verwalten oder Sicherungen öffnen.',saveType:'Legt einen Folientyp mit dem gewählten Stil und Aufbau an.',deltype:'Verschiebt den Folientyp auf diesem Gerät in den Papierkorb.',delstyle:'Entfernt diesen Stil nur auf diesem Gerät. Im Papierkorb kannst du ihn wiederherstellen.',trash:buttonHelp.Papierkorb});
 let timer;function hide(){clearTimeout(timer);q('tooltip').hidden=true}
@@ -1028,7 +1099,7 @@ root.addEventListener('mouseover',tip);root.addEventListener('focusin',tip);for(
  if(cache)try{
   device=await read('syncDevice');
   if(!device){const id=crypto.randomUUID();await write('syncDevice',id);device=id}
-  sharedDir=await read('sharedDir');syncPath=await read('syncPath')||'';dirty=true
+  profile=cleanProfile(await read('walkProfile'));sharedDir=await read('sharedDir');syncPath=await read('syncPath')||'';dirty=true
  }catch{sharedDir=null}
  document.body.classList.add('w21open');root.hidden=false;nav('slide');folderInfo();
  if(cache&&device){
