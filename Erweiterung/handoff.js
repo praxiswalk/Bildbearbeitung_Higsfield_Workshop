@@ -22,39 +22,14 @@ async function setChoice(options,want){
  choices[0].click();await wait(300);return controls().some(c=>clean(label(c))===want)
  }return false
 }
-let pendingFiles=[],retryText='',humanEdit=false;
-for(const event of ['keydown','paste','drop','compositionstart','cut'])document.addEventListener(event,e=>{
- if(e.isTrusted&&e.target.closest?.(area))humanEdit=true
+let humanEdit=false;
+for(const event of ['keydown','paste','drop','compositionstart','cut','pointerdown'])document.addEventListener(event,e=>{
+ if(!e.isTrusted)return;
+ const el=editor();if(e.target.closest?.(area)||event==='pointerdown'&&el&&group(el)?.contains(e.target))humanEdit=true
 },true);
 function note(message){
  let n=document.getElementById('walk-note');if(!n){n=document.createElement('div');n.id='walk-note';n.style.cssText='position:fixed;top:12px;right:14px;max-width:385px;background:#153e47;color:white;padding:16px;border-radius:12px;box-shadow:0 6px 26px #0004;z-index:2147483647;font:15px/1.5 system-ui';document.body.append(n)}
- n.textContent='WALK 2.11.0 · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();if(pendingFiles.length){
- const line=document.createElement('div');line.textContent='Fehlende Bilder kannst du hier ins Promptfeld ziehen.';n.append(line);
- pendingFiles.forEach(f=>{const i=f.name.startsWith('WALK-02-')?1:0;
- const b=document.createElement('span');b.draggable=true;b.textContent='Bild '+(i+1)+' ↗';b.style.cssText='display:inline-block;background:white;color:#153e47;padding:6px;margin:6px;cursor:grab;border-radius:4px';
- b.ondragstart=e=>{e.dataTransfer.items.add(f);e.dataTransfer.effectAllowed='copy'};n.append(b);
- const retry=document.createElement('button');retry.type='button';retry.textContent='Bild '+(i+1)+' einzeln einfügen';retry.style.cssText='color:white;text-decoration:underline';
- retry.onclick=async()=>{
-  const el=editor();if(!model()||!el){line.textContent='Nano Banana 3 und Promptfeld prüfen.';return}
-  retry.disabled=true;const before=previews(el);
-  try{
-   el.focus();
-   if(!dropImages(el,[f]))el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:batch([f]),bubbles:true,cancelable:true,composed:true}));
-   if(await check(before,1)){pendingFiles=pendingFiles.filter(x=>x!==f);note('Neue Vorschau für '+f.name+' erkannt. Prompt und Reihenfolge prüfen.')}else line.textContent='Keine neue Vorschau erkannt. Bild bitte direkt hineinziehen.'
-  }catch{line.textContent='Bild bitte direkt hineinziehen.'}finally{retry.disabled=false}
- };n.append(retry)
- })
-}
-if(retryText&&!same(value(editor()),retryText)){
- const retry=document.createElement('button');retry.type='button';retry.textContent='Nur Prompt erneut einsetzen';
- retry.style.cssText='display:block;background:white;color:#153e47;padding:8px;margin-top:8px;border-radius:6px;cursor:pointer';
- retry.onclick=async()=>{
-  retry.disabled=true;humanEdit=false;
-  try{const ok=await insertPrompt(retryText,true);retry.textContent=ok?'Prompt eingesetzt ✓':'Nicht bestätigt · erneut versuchen';retry.disabled=ok}
-  catch{retry.disabled=false}
- };
- n.append(retry)
-}
+ n.textContent='WALK 2.12.0 · '+message;const close=document.createElement('button');close.textContent='Schließen';close.style.cssText='display:block;color:white;text-decoration:underline;margin-top:8px';close.onclick=()=>n.remove();
 n.append(close);return {message}
 }
 function setText(el,t){
@@ -78,14 +53,25 @@ function dropImages(el,files){
 }
 const model=()=>target()&&/nano\s*banana\s*3\b/i.test(document.body.innerText);
 const group=el=>el.closest('form,[role=form],[data-testid*="composer" i],[data-testid*="prompt-container" i]')||el.parentElement?.parentElement||el.parentElement;
-function previews(el){
+function composer(el){
  let area=group(el);
  for(let p=el.parentElement,i=0;p&&i<7&&p!==document.body;p=p.parentElement,i++){
   if(p.querySelector?.('button,[role=button]')&&/nano\s*banana\s*3/i.test(p.innerText||'')){area=p;break}
  }
- return new Set([...area.querySelectorAll('img')].filter(e=>visible(e)&&!e.closest('#walk-note')&&!/avatar|logo|icon/i.test(e.alt||'')&&e.getBoundingClientRect().width>=28).map(e=>e.currentSrc||e.src).filter(Boolean))
+ return area&&area!==document.body&&area!==document.documentElement?area:null
 }
-function added(before,el){return [...previews(el)].filter(x=>!before.has(x)).length}
+function thumbnails(el){
+ const box=composer(el);if(!box)return [];
+ return [...box.querySelectorAll('img,video[poster],[style*="background-image"]')].filter(e=>{
+  if(!visible(e)||e.closest('#walk-note')||/avatar|logo|icon/i.test(e.alt||''))return false;
+  const r=e.getBoundingClientRect();
+  return r.width>=28&&r.height>=28&&(e.tagName==='IMG'||e.poster||/url\(/.test(e.style.backgroundImage))
+ })
+}
+function previews(el){
+ return thumbnails(el).map(e=>e.currentSrc||e.src||e.poster||e.style.backgroundImage||'loading')
+}
+function added(before,el){return previews(el).length-before.length}
 function inputFor(el,n){
  const area=group(el);
  const list=[...document.querySelectorAll('input[type=file]:not([disabled])')].filter(e=>{
@@ -138,7 +124,7 @@ async function insertPrompt(prompt,clear){
   await wait(attempt?350:200);
   let el=editor();if(humanEdit||!model())return false;
   if(!el)continue;
-  if(!same(value(el),prompt)){
+  if(!contentMatches(value(el),prompt)){
    try{
     if(clear&&value(el)){
      selectText(el);
@@ -146,7 +132,7 @@ async function insertPrompt(prompt,clear){
      else setText(el,'');
      await wait(140);
      el=editor();if(humanEdit||!model())return false;
-     if(!el)continue;
+     if(!el||value(el))continue;
     }
     selectText(el);
     if(attempt===1&&el.isContentEditable){
@@ -156,12 +142,72 @@ async function insertPrompt(prompt,clear){
    }catch{continue}
   }
   await wait(450);
-  if(same(value(editor()),prompt)){
+  if(contentMatches(value(editor()),prompt)){
    await wait(550);
-   if(model()&&same(value(editor()),prompt))return true
+   if(model()&&contentMatches(value(editor()),prompt))return true
   }
  }
  return false
+}
+
+// Only remove reference chips from this new tab's own composer, never gallery items.
+function removal(el){
+ const box=composer(el);
+ if(!box||box.getBoundingClientRect().height>Math.max(740,window.innerHeight*.88)||!box.contains(el)||box.querySelector('[role=grid],article')||box.closest('[role=dialog]'))return null;
+ const images=thumbnails(el);
+ const buttons=[...box.querySelectorAll('button,[role=button]')].filter(b=>{
+  if(b.disabled||b.getAttribute('aria-disabled')==='true'||b.closest('a,article,[role=dialog]')||b.form&&b.type==='submit'||!b.getClientRects().length)return false;
+  const text=[label(b),b.dataset.testid,b.querySelector('svg title')?.textContent].filter(Boolean).join(' ').trim();
+  if(/generate|generier|submit|credit|kauf|gallery|history|verlauf|projekt|asset|account|mask|prompt|canvas|library|permanent|job|delete forever/i.test(text))return false;
+  const specific=/^(?:remove|clear)[\s_-]*(?:all[\s_-]*)?(?:reference[\s_-]*)?(?:images?|references?|attachments?|uploads?|files?)\b|^(?:alle )?(?:referenzbilder|referenzbild|bilder|bild|anhänge|anhang|referenzen|referenz) (?:entfernen|leeren)/i.test(text);
+  if(specific&&!/delete|löschen|from library|aus bibliothek/i.test(text)&&!b.closest('[data-testid*="gallery" i]'))return true;
+  if(text&&!/^(?:remove|entfernen|delete|löschen|clear|×|x)$/i.test(text))return false;
+  const trash=b.querySelector('svg[data-icon*="trash" i],svg[class*="trash" i],[class*="trash" i],svg[data-lucide*="trash" i]');
+  const cross=b.querySelector('svg.lucide-x,svg[data-icon="x"],svg[data-icon="close"]');
+  if(!text&&!trash&&!cross)return false;
+  for(let p=b.parentElement;p&&p!==box&&!p.contains(el);p=p.parentElement){
+   const count=images.filter(img=>p.contains(img)).length;
+   if(count&&p.getBoundingClientRect().height<=200&&(trash||count===1))return true
+  }
+  return false
+ });
+ return buttons[0]||null
+}
+function guard(){
+ const el=editor();
+ if(humanEdit||!model()||!el||!composer(el)||document.querySelector('[role=dialog][aria-modal=true]'))throw Error('Eingabe nicht eindeutig oder manuell geändert. Übergabe gestoppt.');
+ return el
+}
+async function freshComposer(){
+ let stable=0,last='',clears=0;
+ for(let i=0;i<48;i++){
+  await wait(250);
+  const el=guard(),pics=previews(el),field=inputFor(el,1);
+  const stamp=JSON.stringify([pics,value(el),field?.files.length||0]);
+  stable=stamp===last?stable+1:0;last=stamp;
+  if(stable<4)continue;
+  if(pics.length||field?.files.length){
+   const remove=removal(el);
+   if(!remove)throw Error('Alte Anhänge nicht sicher entfernbar. Keine neuen Bilder hinzugefügt.');
+   remove.click();
+   let done=false;
+   for(let j=0;j<20;j++){
+    await wait(200);
+    const current=guard(),n=previews(current).length;
+    if(n<pics.length||!n&&!inputFor(current,1)?.files.length){done=true;break}
+   }
+   if(!done)throw Error('Alte Anhänge noch vorhanden. Keine neuen Bilder hinzugefügt.');
+   last='';stable=0;continue
+  }
+  if(value(el)){
+   if(++clears>2)throw Error('Higgsfield stellt alten Text wieder her. Übergabe gestoppt.');
+   selectText(el);
+   if(el.tagName==='TEXTAREA')setText(el,'');else document.execCommand('delete',false);
+   last='';stable=0;continue
+  }
+  return
+ }
+ throw Error('Der alte Entwurf ist noch aktiv. Keine neuen Bilder hinzugefügt.')
 }
 let used=false;
 async function send(m){
@@ -171,72 +217,37 @@ async function send(m){
  for(let i=0;i<60;i++){if(!target())return note('Bitte Modell prüfen.');el=editor();if(el&&model())break;await wait(350)}
  if(!el||!model()||controls().some(b=>/^nano banana (pro|2)\b/i.test(label(b))))return note('Nano Banana 3 oder Promptfeld nicht eindeutig erkannt. Keine Übergabe.');
  if(!m.prompt?.trim())return note('Leerer Prompt. Keine Übergabe.');
- const files=filesFor(m);retryText=m.prompt;
-
+ const files=filesFor(m);
  if(!m.free){
-  await setChoice(['auto','1:1','3:4','4:3','2:3','3:2','9:16','16:9','5:4','4:5','21:9'],'16:9');
-  await setChoice(['1k','2k','4k','8k'],'2k')
+  guard();await setChoice(['auto','1:1','3:4','4:3','2:3','3:2','9:16','16:9','5:4','4:5','21:9'],'16:9');
+  guard();await setChoice(['1k','2k','4k','8k'],'2k')
  }
- // The prompt and image transfers have separate checks.
- await insertPrompt(m.prompt,m.clearPrompt);
- if(humanEdit)return note('Du bearbeitest das Feld. Automatische Übergabe gestoppt.');
- if(!files.length)return note(promptStatus(m.prompt)+'Keine Bilder angefordert.');
- el=editor();
- if(!model()||!el)return note('Modell oder Eingabefeld gewechselt. Keine Bilder gesendet.');
- const initial=previews(el),snapshot=value(el);
- if(inputFor(el,files.length)?.files.length||initial.size){
-  const result=note(promptStatus(m.prompt)+'Mögliche alte Anhänge erkannt. Entferne unerwünschte Bilder und prüfe die Auswahl.');
-  const next=document.createElement('button');next.type='button';next.textContent='Neue Bilder hinzufügen';
-  next.style.cssText='display:block;background:white;color:#153e47;padding:8px;margin-top:8px;border-radius:6px;cursor:pointer';
-  next.onclick=async()=>{
-   next.disabled=true;const current=editor();
-   if(!model()||!current||(!same(value(current),snapshot)&&!contentMatches(value(current),m.prompt))){note('Eingabe geändert. Übergabe bitte in WALK neu starten.');return}
-   try{await deliver(m,files,previews(current),value(current))}catch{note('Übergabe unterbrochen. Bitte Bilder prüfen.')}
-  };
-  document.getElementById('walk-note')?.append(next);
-  return result
- }
- return deliver(m,files,initial,snapshot)
-}
-async function deliver(m,files,initial,snapshot){
- let el;
- const roles=(m.correction?['Original','Markierungen']:m.labels||[]).slice(0,files.length);
- let delivered=0;
+ await freshComposer();
+ if(!await insertPrompt(m.prompt,true))return note('Prompt nicht eindeutig ersetzt. Keine Bilder hinzugefügt.');
+ const expected=()=>contentMatches(value(guard()),m.prompt);
+ const stop='Die Anhänge stimmen nicht mit dem Auftrag überein. Übergabe gestoppt. Bitte vor dem Generieren prüfen.';
  for(let i=0;i<files.length;i++){
-  el=editor();if(!model()||!el)return note('Eingabefeld gewechselt. Bitte Anhänge prüfen.');
-  if(humanEdit)return note('Eingabe geändert. Bitte Anhänge prüfen.');
-  if(!same(value(el),snapshot)&&!contentMatches(value(el),m.prompt)){
-   await insertPrompt(m.prompt,m.clearPrompt);el=editor();
-   if(humanEdit||!el||!model())return note('Eingabe geändert. Bitte Anhänge prüfen.')
-  }
-  if(added(initial,el)>i)break;
+  el=guard();
   const before=previews(el);
-  note('Bild '+(i+1)+' von '+files.length+' · '+(roles[i]||'Bild')+' wird eingefügt …');
+  if(before.length!==i||!i&&inputFor(el,1)?.files.length||!expected())return note(stop);
   el.focus();
   const file=files[i];
-  // Same single-file path as the individual insert button.
   if(!dropImages(el,[file])){
    const field=inputFor(el,1);
    if(field&&!field.files.length)submitFiles(field,[file]);
    else el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:batch([file]),bubbles:true,cancelable:true,composed:true}))
   }
-  if(!await check(before,1))break;
-  await wait(550);
-  const updated=editor();
-  if(!updated||!model()||added(initial,updated)!==i+1)break;
-  delivered=i+1
+  if(await check(before,1)!==1)return note(stop);
+  await wait(700);
+  if(previews(guard()).length!==i+1)return note(stop);
+  if(!expected()&&!await insertPrompt(m.prompt,true))return note('Prompt nach Upload verändert. Übergabe gestoppt.')
  }
- el=editor();if(!el||!model())return note('Modell oder Eingabe prüfen.');
- if(!humanEdit&&!same(value(el),m.prompt))await insertPrompt(m.prompt,m.clearPrompt);
- const observed=added(initial,editor()||el);
- const ok=observed===files.length&&delivered===files.length;
- pendingFiles=ok?[]:files.slice(Math.min(observed,delivered));
- const result=ok?observed+' von '+files.length+' neuen Bildvorschauen erkannt. '+roles.join(' → ')+'. Reihenfolge und Preis prüfen.':
- 'Bildvorschauen nicht eindeutig bestätigt. Vor dem erneuten Einfügen prüfen, welche Bilder fehlen.';
- return note(promptStatus(m.prompt)+result)
+ await wait(900);
+ if(previews(guard()).length!==files.length||!expected())return note(stop);
+ return {message:'Neuer Tab · '+promptStatus(m.prompt)+files.length+' Bildvorschau(en). Reihenfolge und Preis prüfen.'}
 }
 chrome.runtime.onMessage.addListener((m,s,reply)=>{if(s.id!==chrome.runtime.id||s.url!==chrome.runtime.getURL('walk.html'))return;
- if(m.kind==='ready'){reply(target());return}
- if(m.kind==='send'){send(m).then(reply).catch(()=>reply(note('Übergabe unterbrochen. Bitte Bilder und Text manuell prüfen.')));return true}
+ if(m.kind==='ready'){reply(target()&&!used?'walk-fresh-2.12':false);return}
+ if(m.kind==='send'){send(m).then(reply).catch(e=>reply(note(e.message||'Übergabe unterbrochen. Bitte Bilder und Text prüfen.')));return true}
 })
 })();
