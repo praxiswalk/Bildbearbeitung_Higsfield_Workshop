@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.4.0 · 02.01.2027 · Chrome-Erweiterung**
+**2.4.1 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -41,6 +41,8 @@ Jeder Browser schreibt eine eigene Datei. Neue Bilder, Typen und noch fehlende S
 Bei bestehendem Zugriff speichert WALK die Programmdateien einmal je Version in einem eigenen Unterordner. Die bisherige OneDrive-Sicherung ist weiterhin separat verfügbar. „Sicherung einlesen“ ersetzt die Bibliothek und ist für den Abgleich nicht nötig.
 
 ## Versionsstand
+
+- **2.4.1 · 02.01.2027** – Wähle den Ordner WALK-Generator-Nano-Banana-3 oder direkt seinen Unterordner WALK-Vorlagen. Beide führen zum selben Vorlagenordner. In den Einstellungen öffnet „Vorlagenordner anzeigen“ die Ordnerauswahl am gespeicherten Ort. Der optionale Windows-Pfad ist eine lokale Merkhilfe, die keine Berechtigung erteilt. WALK liest die eingebetteten Bilder aus WALK-Stilarchiv-20261227.txt als Daten ein, ohne den enthaltenen Code auszuführen. Eigene Ergänzungen aus dem alten Browser benötigen einmalig die Verbindung auf diesem Gerät.
 
 - **2.4.0 · 02.01.2027** – Gemeinsamer Vorlagenordner mit automatischer Ergänzung, lokaler Programmkopie und Korrektur von maskierten Umlauten in Stilnamen.
 
