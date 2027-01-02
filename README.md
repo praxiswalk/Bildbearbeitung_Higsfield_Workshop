@@ -1,14 +1,24 @@
 # WALK · Bildwerkstatt
 
-**2.7.0 · 02.01.2027 · Chrome-Erweiterung**
+**2.8.0 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
+
+## Folientypen und Stilvarianten
+
+In **Folien-Update mit Referenzbild** und **Text oder Tabelle als Bild** zuerst den Folientyp wählen. Bei mehreren passenden Stilen erscheint eine anklickbare Bildleiste. Pro Auftrag wird ein Stil verwendet. Der Stern im Menü markiert den Standard. Unter „Andere Stilvorlagen“ bleiben die weiteren Bilder zugänglich.
+
+Unter **Vorlagen verwalten** filtert die Liste nach Folientyp. Bereits vorhandene Bilder werden anhand der bisherigen Zuordnung und des Namens gruppiert. „Aufzählung“ zeigt auch die Variante mit fünf Spalten und zwei Reihen. Einzutragende Zuordnungen haben Vorrang vor den Namensvorschlägen.
+
+- **Kopieren und bearbeiten** ist beim Auswählen eines Stils voreingestellt. Ändere Name, Bild oder Prompt und speichere die Variante. Der bisherige Standard bleibt erhalten, sofern du das Häkchen für den Standard nicht setzt.
+- **Original bearbeiten** ändert den ausgewählten Eintrag. So lässt sich auch die Zuordnung zu einem Folientyp anpassen.
+- **Leer beginnen** startet ohne Bild. Über **Neuer Folientyp** kannst du ein Aufbaumuster ansehen und die Anleitung anpassen. „Gleich eine Stilvorlage dazu erstellen“ ist vorausgewählt. Nach dem Anlegen des Typs speicherst du den bearbeiteten Stil im Editor. Ohne das Häkchen wird der Typ allein angelegt.
 
 ## Vorlagen verwalten
 
 Wähle eine Vorschau in der Liste oder klicke auf **Neue Stilvorlage**. Du kannst ein Bild auswählen, ablegen oder mit Strg + V einfügen. Name, Folientyp und der zusätzliche Prompt lassen sich direkt bearbeiten. Der Stift neben dem Folientyp öffnet dessen Aufbau. Änderungen am Folientyp gelten für alle zugehörigen Folien im Projekt.
 
-- **Speichern** aktualisiert die Vorlage im geöffneten Projekt. Mit dem Häkchen „Standard“ wird der Stil für den gewählten Typ vorausgewählt.
+- **Änderungen speichern** aktualisiert im Modus „Original bearbeiten“ die Vorlage im geöffneten Projekt. Mit dem Häkchen „Standard“ wird der Stil für den gewählten Typ vorausgewählt.
 - **Auch im Musterprojekt speichern** überträgt zusätzlich die Vorlage mit Bild, Prompt und zugehörigem Folientyp. Ein angehaktes Standardfeld wird beim normalen Speichern mit übernommen. Andere bestehende Projekte behalten ihren Stand. Im Musterprojekt selbst speicherst du direkt.
 - **Als Kopie speichern** erzeugt eine Variante und lässt den bisherigen Standard bestehen. Auch bei gleichem Bild kann jede Kopie einen eigenen Prompt haben.
 - **Übertragen** erlaubt die gezielte Übernahme durch ein bestehendes anderes Projekt. Vorher Änderungen speichern.
@@ -72,6 +82,8 @@ WALK schreibt pro Profil eine kleine Datei WALK-Geraet-…json in den gemeinsame
 Als Arbeit zählen das Bearbeiten von Vorlagen, Speichern von Standards, Importieren, Wiederherstellen der Bibliothek, Kopieren von Prompts über WALK und Anfordern einer Übergabe an Higgsfield. Reines Öffnen und Abgleichen zählen nicht.
 
 ## Versionsstand
+
+- **2.8.0 · 02.01.2027** – Mehrere Stile pro Folientyp, Kopiermodus, Typfilter, Layoutmuster und editierbare Anleitungen.
 
 - **2.7.0 · 02.01.2027** – Durchsuchbare Bildliste, direkter Editor, Vorlagenprompts und optionale Übernahme ins Musterprojekt.
 
