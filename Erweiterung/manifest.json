@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WALK · Bildwerkstatt",
-  "version": "2.13.1",
+  "version": "2.14.0",
   "description": "Bereitet Folien in Higgsfield und auf Wunsch Ideenfragen mit Bildern in ChatGPT-Projekten vor. Du sendest selbst.",
   "action": {
     "default_title": "WALK öffnen"
