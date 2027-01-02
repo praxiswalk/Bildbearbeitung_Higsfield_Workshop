@@ -1,20 +1,20 @@
 # WALK · Bildwerkstatt
 
-**2.4.2 · 02.01.2027 · Chrome-Erweiterung**
+**2.5.0 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
 ## Einmal einrichten
 
-1. Falls du 2.1 nutzt, sichere dort unter **Einstellungen → Bibliothek herunterladen** deine Vorlagen. Lege die Sicherung außerhalb dieses öffentlichen Projektordners ab.
+1. Falls du 2.1 nutzt, sichere dort unter **Einstellungen → Sicherung und Papierkorb → Bibliothek herunterladen** deine Vorlagen. Lege die Sicherung außerhalb dieses öffentlichen Projektordners ab.
 2. In GitHub Desktop **File → Clone repository** wählen, dieses Repository auswählen und **Clone** anklicken. Über **Show in Explorer** findest du den Ordner. Alternativ über **Code → Download ZIP** herunterladen und entpacken.
 3. In Chrome `chrome://extensions` öffnen und oben rechts den Entwicklermodus einschalten.
 4. **Entpackte Erweiterung laden** anklicken und den Unterordner **Erweiterung** mit der Datei `manifest.json` auswählen. Diesen Ordner am selben Ort lassen.
-5. Über das Puzzleteil **WALK · Bildwerkstatt** öffnen. Unter **Einstellungen → Sicherung einlesen** kannst du eine Bibliothek aus 2.1 importieren. Zuordnungen der Folientypen bitte prüfen. Behalte deine alte Installation als Reserve.
+5. Über das Puzzleteil **WALK · Bildwerkstatt** öffnen. Unter **Einstellungen → Sicherung und Papierkorb → Sicherung einlesen** kannst du eine Bibliothek aus 2.1 importieren. Zuordnungen der Folientypen bitte prüfen. Behalte deine alte Installation als Reserve.
 
 ## Referenzbilder übernehmen
 
-Unter **Vorlagen verwalten → Alte Bilder übernehmen** die generator.js aus dem bisherigen Erweiterungsordner auswählen. Auch HTML-Dateien, JSON-Sicherungen oder mehrere PNG-, JPG- und WebP-Bilder sind möglich. WALK sucht lokal nach eingebetteten Bilddaten und führt den Dateiinhalt nicht aus. Namen und Vorschauen prüfen, unerwünschte Bilder abwählen und **Auswahl speichern** anklicken. Bereits vorhandene identische Bilddaten werden übersprungen. Dieser Import ergänzt nur Bilder. Zuordnungen über **Als Standard** setzen. Bilder, die ausschließlich im Speicher der alten Erweiterung liegen, benötigen eine Sicherung mit Bilddaten.
+Unter **Vorlagen verwalten → Weitere Aktionen → Alte Bilder übernehmen** die generator.js aus dem bisherigen Erweiterungsordner auswählen. Auch HTML-Dateien, JSON-Sicherungen oder mehrere PNG-, JPG- und WebP-Bilder sind möglich. WALK sucht lokal nach eingebetteten Bilddaten und führt den Dateiinhalt nicht aus. Namen und Vorschauen prüfen, unerwünschte Bilder abwählen und **Auswahl speichern** anklicken. Bereits vorhandene identische Bilddaten werden übersprungen. Dieser Import ergänzt nur Bilder. Zuordnungen über **Als Standard** setzen. Bilder, die ausschließlich im Speicher der alten Erweiterung liegen, benötigen eine Sicherung mit Bilddaten.
 
 **Ohne Referenzbild** bleibt verfügbar. Wähle **Automatisch** als Folientyp für einen vom Inhalt abhängigen Aufbau. Mit **Ohne Bild als Standard** löst du eine frühere Stilzuordnung für den ausgewählten Folientyp.
 
@@ -32,15 +32,17 @@ In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken
 ## Gemeinsame Vorlagen für Chrome und Edge
 
 1. Aktualisiere die Erweiterung auf beiden Geräten im bisherigen Ordner. Lade WALK auf der Erweiterungsseite neu und öffne die Bildwerkstatt erneut.
-2. Beginne im Browser mit den vollständigen Stilbildern. Unter **Einstellungen → Vorlagen auf mehreren Geräten → OneDrive-Ordner verbinden** einen eigenen privaten OneDrive-Unterordner außerhalb des Git-Projekts auswählen. Der Browser benötigt Lese- und Schreibzugriff.
+2. Beginne im Browser mit den vollständigen Stilbildern. Unter **Einstellungen → OneDrive einrichten → Ordner auswählen** einen eigenen privaten OneDrive-Unterordner außerhalb des Git-Projekts auswählen. Der Browser benötigt Lese- und Schreibzugriff.
 3. Warte, bis OneDrive die Datei WALK-Stile-…json synchronisiert hat. Wähle im zweiten Browser denselben synchronisierten Ordner. Bei Bedarf „Jetzt abgleichen“ wählen.
 4. Bei sichtbarer Bildwerkstatt erfolgt der Abgleich jede Minute sowie beim Öffnen, bei Rückkehr zum Tab und beim Speichern. OneDrive überträgt die Dateien zwischen den Geräten. Der Status bestätigt den lokalen Ordnerzugriff, nicht die Cloudübertragung.
 
-Jeder Browser schreibt eine eigene Datei. Aktualisiere beide Browser. Ab 2.4.2 werden auch geänderte Standards, umbenannte und ersetzte Stilbilder abgeglichen. Die jüngste Änderung pro Eintrag zählt. Halte die Geräteuhren synchron. Bei abweichenden alten Standards auf dem gewünschten Gerät einmal „Als Standard“ anklicken. Ein gerade bearbeiteter Entwurf behält seine Auswahl. Wähle den Folientyp erneut, um den neuen Standard zu sehen. Für den Offlinebetrieb bleibt eine lokale Bibliothek erhalten. Löschen bleibt lokal. Beim Trennen bleiben Dateien im Ordner. Keine Patienteninformationen oder privaten Vorlagen in GitHub speichern.
+Jeder Browser schreibt eine eigene Datei. Aktualisiere beide Browser. Ab 2.4.2 werden auch geänderte Standards, umbenannte und ersetzte Stilbilder abgeglichen. Die jüngste Änderung pro Eintrag zählt. Halte die Geräteuhren synchron. Bei abweichenden alten Standards auf dem gewünschten Gerät einmal „Als Standard speichern“ anklicken. Ein gerade bearbeiteter Entwurf behält seine Auswahl. Wähle den Folientyp erneut, um den neuen Standard zu sehen. Für den Offlinebetrieb bleibt eine lokale Bibliothek erhalten. Löschen bleibt lokal. Beim Trennen bleiben Dateien im Ordner. Keine Patienteninformationen oder privaten Vorlagen in GitHub speichern.
 
 Bei bestehendem Zugriff speichert WALK die Programmdateien einmal je Version in einem eigenen Unterordner. Die bisherige OneDrive-Sicherung ist weiterhin separat verfügbar. „Sicherung einlesen“ ersetzt die Bibliothek und ist für den Abgleich nicht nötig.
 
 ## Versionsstand
+
+- **2.5.0 · 02.01.2027** – Bebilderte OneDrive-Einrichtung, Ordnerstatus, große Hilfetexte und kompakte Vorlagenverwaltung. „Verbindung prüfen“ sucht nach einer weiteren lesbaren Bibliotheksdatei. Das kann auch eine ältere Datei sein. Vergleiche deshalb ein geändertes Stilbild auf beiden Geräten.
 
 - **2.4.2 · 02.01.2027** – Gemeinsame Standards und Änderungen an Stilbildern. Unter „Vorlagen verwalten“ stehen der Ordnerstatus und der direkte Zugang zur Verbindung.
 
