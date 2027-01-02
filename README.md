@@ -1,12 +1,12 @@
 # WALK · Bildwerkstatt
 
-**2.10.0 · 02.01.2027 · Chrome-Erweiterung**
+**2.10.1 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
 ## Folientypen und Stilvarianten
 
-In **Folien-Update mit Referenzbild** und **Text oder Tabelle als Bild** zuerst den Folientyp wählen. Bei mehreren passenden Stilen erscheint eine anklickbare Bildleiste. Pro Auftrag wird ein Stil verwendet. Der Stern im Menü markiert den Standard. Unter „Andere Stilvorlagen“ bleiben die weiteren Bilder zugänglich.
+In **Folien-Update mit Referenzbild** und **Text oder Tabelle als Bild** zuerst den Folientyp wählen. Bei mehreren passenden Stilen erscheint eine anklickbare Bildleiste. Pro Auftrag wird ein Stil verwendet. Der Stern im Menü markiert den Standard. Die übrigen Stile sind alphabetisch nach Folientyp gruppiert. Jeder Stil erscheint einmal. Zusätzliche Zuordnungen stehen beim Namen. „Ohne Zuordnung“ erscheint am Ende, wenn freie Stile vorhanden sind. Die Auswahl eines anderen Stils ändert den Folientyp nicht.
 
 Unter **Vorlagen verwalten** filtert die Liste nach Folientyp. Bereits vorhandene Bilder werden anhand der bisherigen Zuordnung und des Namens gruppiert. „Aufzählung“ zeigt auch die Variante mit fünf Spalten und zwei Reihen. Einzutragende Zuordnungen haben Vorrang vor den Namensvorschlägen.
 
@@ -97,6 +97,8 @@ WALK schreibt pro Profil eine kleine Datei WALK-Geraet-…json in den gemeinsame
 Als Arbeit zählen das Bearbeiten von Vorlagen, Speichern von Standards, Importieren, Wiederherstellen der Bibliothek, Kopieren von Prompts über WALK und Anfordern einer Übergabe an Higgsfield. Reines Öffnen und Abgleichen zählen nicht.
 
 ## Versionsstand
+
+- **2.10.1 · 02.01.2027** – Stilauswahl nach Folientyp gruppiert und Namen importierter Vorlagen besser erkannt.
 
 - **2.10.0 · 02.01.2027** – Organisation in Spalten, Ordnern und Listen, Mehrfachzuordnung, Kurzbeschreibungen und Projektabgleich.
 
