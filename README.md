@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.9.0 · 02.01.2027 · Chrome-Erweiterung**
+**2.10.0 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -16,7 +16,14 @@ Unter **Vorlagen verwalten** filtert die Liste nach Folientyp. Bereits vorhanden
 
 ## Vorlagen verwalten
 
-Oben rechts gibt es drei Reiter.
+**Organisieren** öffnet sich in A · Spalten. B · Ordner zeigt links die Folientypen und rechts die Bilder. C · Liste fasst die Stile kompakt zusammen. Suche nach Namen oder Kurzbeschreibung.
+
+- Ziehe eine Karte in den Zieltyp. Zum seitlichen Scrollen ziehe sie an den Bildschirmrand der Spaltenansicht. Mit Strg beim Ablegen verknüpfst du denselben Stil zusätzlich. Änderungen am Stil gelten für alle seine Verknüpfungen.
+- Alternativ Häkchen setzen, Ziel wählen und verschieben, zusätzlich zuordnen oder unabhängig kopieren. Pro Stil ist eine Ausgangszuordnung gleichzeitig auswählbar. „Zuordnung entfernen“ löst nur diese Verknüpfung.
+- Der Stern setzt oder entfernt den Projektstandard eines Typs. Der Stift öffnet den jeweiligen Editor. Kurzbeschreibungen dienen der Orientierung und bleiben außerhalb des Prompts.
+- Der Papierkorb am Spaltenkopf entfernt den Typ auf verbundenen Geräten dieses Projekts. Alle Stilbilder bleiben erhalten. Stile ohne weiteren Typ erscheinen unter „Ohne Zuordnung“. Stelle den Typ auf dem Gerät wieder her, auf dem du ihn gelöscht hast.
+
+Unter **Erstellen & bearbeiten** gibt es drei Reiter.
 
 - **Stilvorlage + Folientyp** öffnet sich zuerst. Hier kannst du einen Stil zuordnen, den Standard setzen oder über den Stift den Typ bearbeiten.
 - **Nur Stilvorlage** zeigt Bild, Name und Prompt. Neue Stile und Kopien bleiben ohne feste Zuordnung. Beim Bearbeiten des Originals bleibt seine Zuordnung erhalten.
@@ -77,7 +84,7 @@ In GitHub Desktop **Fetch origin** und bei Änderungen **Pull origin** anklicken
 3. Warte, bis OneDrive die Datei WALK-Stile-…json synchronisiert hat. Wähle in jedem weiteren Browser denselben synchronisierten Ordner. Bei Bedarf „Jetzt abgleichen“ wählen.
 4. Bei sichtbarer Bildwerkstatt erfolgt der Abgleich jede Minute sowie beim Öffnen, bei Rückkehr zum Tab und beim Speichern. OneDrive überträgt die Dateien zwischen den Geräten. Der Status bestätigt den lokalen Ordnerzugriff, nicht die Cloudübertragung.
 
-Jeder Browser schreibt eine eigene Datei. Aktualisiere alle Browser. Ab 2.4.2 werden auch geänderte Standards, umbenannte und ersetzte Stilbilder abgeglichen. Die jüngste Änderung pro Eintrag zählt. Halte die Geräteuhren synchron. Bei abweichenden alten Standards auf dem gewünschten Gerät einmal „Als Standard speichern“ anklicken. Ein gerade bearbeiteter Entwurf behält seine Auswahl. Wähle den Folientyp erneut, um den neuen Standard zu sehen. Für den Offlinebetrieb bleibt eine lokale Bibliothek erhalten. Löschen bleibt lokal. Beim Trennen bleiben Dateien im Ordner. Keine Patienteninformationen oder privaten Vorlagen in GitHub speichern.
+Jeder Browser schreibt eine eigene Datei. Aktualisiere alle Browser. Ab 2.4.2 werden auch geänderte Standards, umbenannte und ersetzte Stilbilder abgeglichen. Die jüngste Änderung pro Eintrag zählt. Halte die Geräteuhren synchron. Bei abweichenden alten Standards auf dem gewünschten Gerät einmal „Als Standard speichern“ anklicken. Ein gerade bearbeiteter Entwurf behält seine Auswahl. Wähle den Folientyp erneut, um den neuen Standard zu sehen. Für den Offlinebetrieb bleibt eine lokale Bibliothek erhalten. Das Entfernen und Wiederherstellen von Folientypen wird abgeglichen. Der Papierkorb und das Löschen einzelner Stilbilder bleiben lokal. Beim Trennen bleiben Dateien im Ordner. Keine Patienteninformationen oder privaten Vorlagen in GitHub speichern.
 
 Bei bestehendem Zugriff speichert WALK die Programmdateien einmal je Version in einem eigenen Unterordner. Die bisherige OneDrive-Sicherung ist weiterhin separat verfügbar. „Sicherung einlesen“ ersetzt die Bibliothek und ist für den Abgleich nicht nötig.
 
@@ -90,6 +97,8 @@ WALK schreibt pro Profil eine kleine Datei WALK-Geraet-…json in den gemeinsame
 Als Arbeit zählen das Bearbeiten von Vorlagen, Speichern von Standards, Importieren, Wiederherstellen der Bibliothek, Kopieren von Prompts über WALK und Anfordern einer Übergabe an Higgsfield. Reines Öffnen und Abgleichen zählen nicht.
 
 ## Versionsstand
+
+- **2.10.0 · 02.01.2027** – Organisation in Spalten, Ordnern und Listen, Mehrfachzuordnung, Kurzbeschreibungen und Projektabgleich.
 
 - **2.9.0 · 02.01.2027** – Drei Reiter, eigene Folientypliste und direktes Löschen eines Typs unter Erhalt der Stile.
 
