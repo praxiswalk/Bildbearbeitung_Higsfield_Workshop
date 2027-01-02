@@ -1,6 +1,6 @@
 # WALK · Bildwerkstatt
 
-**2.13.0 · 02.01.2027 · Chrome-Erweiterung**
+**2.13.1 · 02.01.2027 · Chrome-Erweiterung**
 
 Folien mit Referenzbild überarbeiten, Texte oder Tabellen als Bild aufbereiten, eigene Bildideen entwickeln, Bildbereiche korrigieren und Vorlagen verwalten. Die Bildwerkstatt erstellt den Prompt. Die eigentliche Bildgenerierung erfolgt in Higgsfield.
 
@@ -120,6 +120,8 @@ WALK schreibt pro Profil eine kleine Datei WALK-Geraet-…json in den gemeinsame
 Als Arbeit zählen das Bearbeiten von Vorlagen, Speichern von Standards, Importieren, Wiederherstellen der Bibliothek, Kopieren von Prompts über WALK und Anfordern einer Übergabe an Higgsfield. Reines Öffnen und Abgleichen zählen nicht.
 
 ## Versionsstand
+
+- **2.13.1 · 02.01.2027** – Das Häkchen „Kreativmodus“ öffnet die vier Vorschläge und die ChatGPT-Optionen im Einzelbild und im Vergleichsmodus.
 
 - **2.13.0 · 02.01.2027** – Projektinfos, eigene ChatGPT-Verknüpfung pro Projekt und Entwurf mit Bildern im Kreativmodus.
 
